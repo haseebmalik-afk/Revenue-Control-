@@ -1,0 +1,17 @@
+{
+ "_doc": [
+  "Day-5 (reporting day) client values that are NOT taken from the ROI dashboard extract, with the reason.",
+  "Keys: client -> stream (perf|inf) -> month index 1..11 -> AED value.",
+  "Ounass Jan-Sep: the dashboard was restated to invoiced figures after closing; the real reporting-day value is the tracked figure held in the consolidated income sheet. Only the total is known, so perf = total - influencer FF.",
+  "Ounass Oct/Nov: performance unconfirmed from the sheet; FF already invoiced on reporting day (Invoice = Tracked).",
+  "Level Shoes INF Jan/Feb: keep the sheet values (they equal P&L Cost Plus); April is a true posting error so the ROI value stands."
+ ],
+ "Ounass": {
+  "total": {"1": 620534, "2": 531379, "3": 1038233, "4": 591559, "5": 297750, "6": 294806, "7": 353502, "8": 224134, "9": 284181},
+  "perf":  {"10": 326759, "11": 498464},
+  "inf":   {"10": 48400, "11": 67200}
+ },
+ "Level Shoes": {
+  "inf": {"1": 37480, "2": 13800}
+ }
+}

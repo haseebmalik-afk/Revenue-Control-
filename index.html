@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue Control 2026</title>
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--line:#e3e6ea;--text:#191919;--muted:#666;--soft:#8a8f98;--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#008a17;--bad:#c62828;--accent:#1f3b63;--row:#fafbfc}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.45}
+header{background:var(--accent);color:#fff;padding:18px 28px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.2px}
+header .sub{opacity:.8;font-size:12.5px}
+nav{background:var(--surface);border-bottom:1px solid var(--line);padding:0 28px;display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+main{padding:20px 28px 60px;max-width:1500px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:21px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .h{font-size:11.5px;color:var(--soft);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:600}
+.card p.note{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 12px}
+.pills{display:flex;gap:4px;flex-wrap:wrap}
+.pills button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px;color:var(--muted)}
+.pills button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+input.search{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;min-width:220px}
+select{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;background:#fff}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:12px;background:#f8f9fb;position:sticky;top:0;z-index:1}
+th.l,td.l{text-align:left}
+tr.total td{font-weight:600;background:#f3f5f8;border-top:2px solid #cfd4db}
+tr.sub td{color:var(--muted);background:var(--row)}
+tr.head td{font-weight:600;background:#eef1f5}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f1f6fd}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.tag.mt{border-color:#b9d3f3;color:#1e5fb0;background:#eef5fd}
+.tag.roas{border-color:#f7c9ae;color:#b1521b;background:#fff3ec}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.lines{background:var(--row);font-size:12px}
+.lines td{white-space:normal;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:4px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg text{font-family:inherit}
+.tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;display:none;z-index:9}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;margin:6px 0}
+ul.rules{margin:6px 0 0 18px;padding:0}
+ul.rules li{margin:3px 0}
+.flag{padding:5px 0;border-bottom:1px dashed var(--line)}
+.flag b{font-weight:600;color:var(--accent);margin-right:6px;text-transform:uppercase;font-size:11px}
+</style>
+</head>
+<body>
+<header><h1>Revenue Control 2026</h1><span class="sub" id="asof"></span></header>
+<nav id="nav"></nav>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <section id="view"></section>
+</main>
+<div class="tip" id="tip"></div>
+<script src="data/data.js"></script>
+<script>
+const D = window.DATA; const MON = D.meta.months; const NM = MON.length;
+const fmt = v => { if (v == null || isNaN(v)) return ''; const r = Math.round(v); if (r === 0) return '–'; return r < 0 ? '(' + Math.abs(r).toLocaleString() + ')' : r.toLocaleString(); };
+const cls = v => Math.round(v) < 0 ? 'neg' : '';
+const pct = v => (v * 100).toFixed(1) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum = (a, f) => a.reduce((s, x) => s + (f ? f(x) : x), 0);
+const TABS = [['d5', 'D5 Numbers'], ['income', 'Consolidated income sheet'], ['var', 'Variances 2026'], ['pnl', 'P&L to Gross Profit'], ['model', 'Moontech revenue model'], ['notes', 'Rules & review']];
+let state = { tab: 'd5', m: NM - 1, q: '', mt: 'all', open: {} };
+document.getElementById('asof').textContent = `Jan–Nov 2026 · AED, VAT-exclusive · receivables as of ${D.meta.as_of} · built ${D.meta.generated}`;
+
+function nav() {
+  document.getElementById('nav').innerHTML = TABS.map(([k, n]) => `<button class="${state.tab === k ? 'on' : ''}" onclick="go('${k}')">${n}</button>`).join('');
+}
+function go(t) { state.tab = t; state.q = ''; render(); }
+function kpis() {
+  const T = D.income.map(m => m.totals);
+  const d5 = sum(T, t => t.d5), trk = sum(T, t => t.tracked), unc = sum(T, t => t.unconfirmed), inv = sum(T, t => t.invoiced), v = sum(T, t => t.variance);
+  const plug = sum(D.bridge, b => b.plug), smt = sum(D.pnl.moontech, p => p.sales), sit = sum(D.pnl.itcan, p => p.sales);
+  const cur = sum(D.pnl.moontech, p => p.current_sales) + sum(D.pnl.itcan, p => p.current_sales);
+  document.getElementById('kpis').innerHTML = [
+    ['D5 client-wise YTD', fmt(d5), 'reporting-day numbers, Jan–Nov'],
+    ['Tracked (invoiced months)', fmt(trk), `${pct(trk / d5)} of D5`],
+    ['Still unconfirmed', fmt(unc), 'not yet invoiced'],
+    ['Invoiced YTD', fmt(inv), 'against Jan–Nov service months'],
+    ['Variances YTD', fmt(v), 'Invoice − Tracked'],
+    ['Plug required YTD', fmt(plug), 'channel total − D5, 50/50'],
+    ['Sales to GP YTD', fmt(smt + sit), `Moontech ${fmt(smt)} · ITCAN ${fmt(sit)} · live sheet ${fmt(cur)}`],
+  ].map(([l, v, h]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="h">${h}</div></div>`).join('');
+}
+function monthPills(withYtd) {
+  return `<div class="pills">${MON.map((m, i) => `<button class="${state.m === i ? 'on' : ''}" onclick="setM(${i})">${m}</button>`).join('')}${withYtd ? `<button class="${state.m === -1 ? 'on' : ''}" onclick="setM(-1)">YTD</button>` : ''}</div>`;
+}
+function setM(i) { state.m = i; render(); }
+function setQ(v) { state.q = v.toLowerCase(); render(true); }
+function setMt(v) { state.mt = v; render(); }
+const tag = r => (r.type === 'ROAS' ? '<span class="tag roas">ROAS</span>' : '') + (r.mt && r.type !== 'ROAS' ? '<span class="tag mt">MT only</span>' : '');
+const matchQ = name => !state.q || name.toLowerCase().includes(state.q);
+
+// ---------------- 1. D5
+function viewD5() {
+  const CH = ['Postpaid Clients', 'Prepaid Clients', 'INF Marketing Clients', 'CPX CLIENTS', 'Coupon Rush Clients', 'Code 71 Clients', 'Digital Marketing Clients', 'Unassigned'];
+  const SH = { 'Postpaid Clients': 'Moon (Postpaid)', 'Prepaid Clients': 'INF MP (Prepaid)', 'INF Marketing Clients': 'Cost Plus (INF)', 'CPX CLIENTS': 'CPX', 'Coupon Rush Clients': 'Coupon Rush', 'Code 71 Clients': 'Code 71', 'Digital Marketing Clients': 'Digital FF', 'Unassigned': 'Unassigned' };
+  let rows, byc, tot, label;
+  if (state.m >= 0) { const M = D.d5[state.m]; rows = M.rows; byc = M.by_channel; tot = M.total; label = MON[state.m] + ' 2026'; }
+  else {
+    const agg = {}; byc = {}; tot = 0;
+    D.d5.forEach(M => M.rows.forEach(r => { const a = agg[r.client] ||= { client: r.client, type: r.type, mt: r.mt, channels: {}, total: 0 }; a.total += r.total; for (const [c, v] of Object.entries(r.channels)) { a.channels[c] = (a.channels[c] || 0) + v; byc[c] = (byc[c] || 0) + v; } tot += r.total; }));
+    rows = Object.values(agg).sort((a, b) => Math.abs(b.total) - Math.abs(a.total)); label = 'YTD Jan–Nov 2026';
+  }
+  const b = state.m >= 0 ? D.bridge[state.m] : { channel_total: sum(D.bridge, x => x.channel_total), d5_total: sum(D.bridge, x => x.d5_total), plug: sum(D.bridge, x => x.plug) };
+  const shown = rows.filter(r => matchQ(r.client) && (state.mt === 'all' || (state.mt === 'mt' ? r.mt : !r.mt)));
+  return `<div class="card"><h2>D5 Numbers — client-wise unconfirmed on reporting day · ${label}</h2>
+  <p class="note">Every client's number as reported on day 5/6 (ROI dashboard extract, with the Ounass and Level Shoes INF reporting-day values restored). This is the list the P&L channel lines must reconcile to: channel total ${fmt(b.channel_total)} − D5 total ${fmt(b.d5_total)} = plug ${fmt(b.plug)}.</p>
+  <div class="toolbar">${monthPills(true)}<input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"><select onchange="setMt(this.value)"><option value="all" ${state.mt==='all'?'selected':''}>All clients</option><option value="mt" ${state.mt==='mt'?'selected':''}>Moontech-only (ROAS + Ounass)</option><option value="non" ${state.mt==='non'?'selected':''}>Shared 50/50 clients</option></select><span class="muted small">${shown.length} clients</span></div>
+  <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Client</th><th class="l">Type</th>${CH.map(c => `<th>${SH[c]}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${shown.map((r, i) => `<tr><td class="l muted">${i + 1}</td><td class="l">${esc(r.client)}${tag(r)}</td><td class="l muted">${r.type}</td>${CH.map(c => `<td class="${cls(r.channels[c] || 0)}">${fmt(r.channels[c] || 0)}</td>`).join('')}<td class="${cls(r.total)}"><b>${fmt(r.total)}</b></td></tr>`).join('')}
+  <tr class="total"><td></td><td class="l">Total (all clients)</td><td></td>${CH.map(c => `<td>${fmt(byc[c] || 0)}</td>`).join('')}<td>${fmt(tot)}</td></tr>
+  </tbody></table></div></div>`;
+}
+
+// ---------------- 2. Income sheet
+function viewIncome() {
+  let rows, T, label;
+  if (state.m >= 0) { const M = D.income[state.m]; rows = M.rows; T = M.totals; label = MON[state.m] + ' 2026'; }
+  else {
+    const agg = {}; T = { d5: 0, unconfirmed: 0, tracked: 0, invoiced: 0, variance: 0 };
+    D.income.forEach((M, mi) => M.rows.forEach(r => { const a = agg[r.client] ||= { client: r.client, type: r.type, mt: r.mt, d5: 0, unconfirmed: 0, tracked: 0, invoiced: 0, variance: 0, lines: [] }; for (const k of ['d5', 'unconfirmed', 'tracked', 'invoiced', 'variance']) { a[k] += r[k]; T[k] += r[k]; } a.lines.push(...r.lines.map(l => ({ ...l, mon: MON[mi] }))); }));
+    rows = Object.values(agg).map(a => ({ ...a, status: a.unconfirmed > 0.5 ? (a.tracked > 0.5 ? 'Partially invoiced' : 'Not invoiced') : 'Tracked' })).sort((a, b) => (Math.abs(b.d5) + Math.abs(b.invoiced)) - (Math.abs(a.d5) + Math.abs(a.invoiced))); label = 'YTD Jan–Nov 2026';
+  }
+  const shown = rows.filter(r => matchQ(r.client) && (state.mt === 'all' || (state.mt === 'mt' ? r.mt : !r.mt)));
+  const line = (l, i) => `<tr class="lines"><td></td><td class="l" colspan="3">${l.mon ? '<b>' + l.mon + '</b> · ' : ''}${esc(l.inv)} · ${esc(l.date || '')} · ${esc(l.desc)}${l.note ? ' <i>— ' + esc(l.note) + '</i>' : ''}</td><td colspan="3" class="l muted">${esc(l.status)}</td><td class="${cls(l.amount)}">${fmt(l.amount)}</td><td></td><td></td></tr>`;
+  return `<div class="card"><h2>Consolidated income sheet as of today · ${label}</h2>
+  <p class="note">D5 adjusted for everything invoiced since (receivables tabs 2026, KSA-Entity, Moon Tech-Entity). Unconfirmed + Tracked always equals D5; Variance = Invoice − Tracked. Click a row to see the invoices behind it.</p>
+  <div class="toolbar">${monthPills(true)}<input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"><select onchange="setMt(this.value)"><option value="all" ${state.mt==='all'?'selected':''}>All clients</option><option value="mt" ${state.mt==='mt'?'selected':''}>Moontech-only (ROAS + Ounass)</option><option value="non" ${state.mt==='non'?'selected':''}>Shared 50/50 clients</option></select><span class="muted small">${shown.length} rows</span></div>
+  <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Client</th><th class="l">Type</th><th class="l">Status</th><th>D5</th><th>Unconfirmed</th><th>Tracked</th><th>Invoiced</th><th>Variance</th><th>Var. to Moontech</th><th>Var. to ITCAN</th></tr></thead><tbody>
+  ${shown.map((r, i) => { const id = label + '|' + r.client; const open = state.open[id]; return `<tr class="click" onclick="toggle('${esc(id).replace(/'/g, "\\'")}')"><td class="l muted">${i + 1}</td><td class="l">${esc(r.client)}${tag(r)}</td><td class="l muted">${r.type}</td><td class="l muted">${r.status}</td><td>${fmt(r.d5)}</td><td>${fmt(r.unconfirmed)}</td><td>${fmt(r.tracked)}</td><td>${fmt(r.invoiced)}</td><td class="${cls(r.variance)}"><b>${fmt(r.variance)}</b></td><td class="${cls(r.variance)}">${fmt(r.mt ? r.variance : r.variance / 2)}</td><td class="${cls(r.variance)}">${fmt(r.mt ? 0 : r.variance / 2)}</td></tr>${open ? (r.lines.length ? r.lines.map(line).join('') : '<tr class="lines"><td></td><td class="l" colspan="10">No invoice for this month yet.</td></tr>') : ''}`; }).join('')}
+  <tr class="total"><td></td><td class="l">Total</td><td></td><td></td><td>${fmt(T.d5)}</td><td>${fmt(T.unconfirmed)}</td><td>${fmt(T.tracked)}</td><td>${fmt(T.invoiced)}</td><td class="${cls(T.variance)}">${fmt(T.variance)}</td><td>${fmt(sum(rows, r => r.mt ? r.variance : r.variance / 2))}</td><td>${fmt(sum(rows, r => r.mt ? 0 : r.variance / 2))}</td></tr>
+  </tbody></table></div></div>`;
+}
+function toggle(id) { state.open[id] = !state.open[id]; render(true); }
+
+// ---------------- charts (inline SVG, 2 series)
+function barChart(id, labels, series, colors, names) {
+  const W = 760, H = 230, L = 70, R = 10, T = 14, B = 28; const n = labels.length;
+  const all = series.flat(); const mx = Math.max(0, ...all), mn = Math.min(0, ...all); const span = (mx - mn) || 1;
+  const y = v => T + (mx - v) / span * (H - T - B); const gw = (W - L - R) / n; const bw = Math.min(26, (gw - 10) / series.length);
+  let ticks = ''; const step = niceStep(span / 4);
+  for (let v = Math.ceil(mn / step) * step; v <= mx; v += step) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea"/><text x="${L - 6}" y="${y(v) + 4}" font-size="10" fill="#8a8f98" text-anchor="end">${(v / 1000).toLocaleString()}k</text>`;
+  let bars = '';
+  labels.forEach((lb, i) => {
+    series.forEach((s, j) => { const v = s[i]; const x = L + gw * i + (gw - bw * series.length - 2 * (series.length - 1)) / 2 + j * (bw + 2); const y0 = y(0), y1 = y(v); bars += `<rect x="${x}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.max(1, Math.abs(y0 - y1))}" rx="3" fill="${colors[j]}" data-t="${lb} · ${names[j]}: ${fmt(v)}"/>`; });
+    bars += `<text x="${L + gw * i + gw / 2}" y="${H - 8}" font-size="11" fill="#666" text-anchor="middle">${lb}</text>`;
+  });
+  return `<div class="legend">${names.map((nm, j) => `<span><i style="background:${colors[j]}"></i>${nm}</span>`).join('')}</div><svg id="${id}" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">${ticks}<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#999"/>${bars}</svg>`;
+}
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); const f = x / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+document.addEventListener('mousemove', e => { const t = e.target.closest('[data-t]'); const tip = document.getElementById('tip'); if (t) { tip.style.display = 'block'; tip.textContent = t.dataset.t; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; } else tip.style.display = 'none'; });
+
+// ---------------- 3. Variances
+function viewVar() {
+  const V = D.variances.months; const tot = k => sum(V, v => v[k]);
+  const rows = D.variances.rows.filter(r => matchQ(r.client) && (state.m < 0 || r.m === state.m + 1));
+  const agg = {}; rows.forEach(r => { const a = agg[r.client] ||= { client: r.client, type: r.type, mt: r.mt, invoiced: 0, tracked: 0, variance: 0 }; a.invoiced += r.invoiced; a.tracked += r.tracked; a.variance += r.variance; });
+  const cl = Object.values(agg).sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance));
+  return `<div class="card"><h2>Variances 2026 — one page</h2>
+  <p class="note">Invoice vs Tracked by month. Moontech-only rows (ROAS clients + Ounass) flow 100% to Moontech; every other client's variance is split 50/50 between Moontech and ITCAN (CPX & MARS). "Live sheet" columns show what the current P&L carries.</p>
+  <div class="scroll" style="max-height:none"><table><thead><tr><th class="l">Month</th><th>Invoiced</th><th>Tracked</th><th>Variance</th><th>of which MT-only</th><th>of which shared</th><th>→ Moontech</th><th>→ ITCAN</th><th class="muted">Live sheet Moontech</th><th class="muted">Live sheet ITCAN</th><th>Δ Moontech</th><th>Δ ITCAN</th></tr></thead><tbody>
+  ${V.map(v => `<tr><td class="l">${v.m}</td><td>${fmt(v.invoiced)}</td><td>${fmt(v.tracked)}</td><td class="${cls(v.variance)}"><b>${fmt(v.variance)}</b></td><td class="${cls(v.variance_mt)}">${fmt(v.variance_mt)}</td><td class="${cls(v.variance_non_mt)}">${fmt(v.variance_non_mt)}</td><td class="${cls(v.to_moontech)}">${fmt(v.to_moontech)}</td><td class="${cls(v.to_itcan)}">${fmt(v.to_itcan)}</td><td class="muted">${fmt(v.current_moontech)}</td><td class="muted">${fmt(v.current_itcan)}</td><td class="${cls(v.to_moontech - v.current_moontech)}">${fmt(v.to_moontech - v.current_moontech)}</td><td class="${cls(v.to_itcan - v.current_itcan)}">${fmt(v.to_itcan - v.current_itcan)}</td></tr>`).join('')}
+  <tr class="total"><td class="l">YTD</td><td>${fmt(tot('invoiced'))}</td><td>${fmt(tot('tracked'))}</td><td class="${cls(tot('variance'))}">${fmt(tot('variance'))}</td><td>${fmt(tot('variance_mt'))}</td><td>${fmt(tot('variance_non_mt'))}</td><td>${fmt(tot('to_moontech'))}</td><td>${fmt(tot('to_itcan'))}</td><td class="muted">${fmt(tot('current_moontech'))}</td><td class="muted">${fmt(tot('current_itcan'))}</td><td class="${cls(tot('to_moontech') - tot('current_moontech'))}">${fmt(tot('to_moontech') - tot('current_moontech'))}</td><td class="${cls(tot('to_itcan') - tot('current_itcan'))}">${fmt(tot('to_itcan') - tot('current_itcan'))}</td></tr>
+  </tbody></table></div>
+  <div style="margin-top:16px">${barChart('vchart', MON, [V.map(v => v.to_moontech), V.map(v => v.to_itcan)], ['#257de0', '#f47230'], ['Variance to Moontech', 'Variance to ITCAN'])}</div></div>
+  <div class="card"><h2>Variances by client</h2><p class="note">Invoice − Tracked per client. Pick a month or YTD.</p>
+  <div class="toolbar">${monthPills(true)}<input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"></div>
+  <div class="scroll"><table><thead><tr><th class="l">Client</th><th class="l">Type</th><th>Invoiced</th><th>Tracked</th><th>Variance</th><th>→ Moontech</th><th>→ ITCAN</th></tr></thead><tbody>
+  ${cl.map(r => `<tr><td class="l">${esc(r.client)}${tag(r)}</td><td class="l muted">${r.type}</td><td>${fmt(r.invoiced)}</td><td>${fmt(r.tracked)}</td><td class="${cls(r.variance)}"><b>${fmt(r.variance)}</b></td><td class="${cls(r.variance)}">${fmt(r.mt ? r.variance : r.variance / 2)}</td><td class="${cls(r.variance)}">${fmt(r.mt ? 0 : r.variance / 2)}</td></tr>`).join('')}
+  <tr class="total"><td class="l">Total</td><td></td><td>${fmt(sum(cl, r => r.invoiced))}</td><td>${fmt(sum(cl, r => r.tracked))}</td><td>${fmt(sum(cl, r => r.variance))}</td><td>${fmt(sum(cl, r => r.mt ? r.variance : r.variance / 2))}</td><td>${fmt(sum(cl, r => r.mt ? 0 : r.variance / 2))}</td></tr></tbody></table></div></div>`;
+}
+
+// ---------------- 4. P&L
+function pnlTable(P, name) {
+  const chs = Object.keys(P[0].channels), costs = Object.keys(P[0].costs);
+  const row = (label, f, c = '') => `<tr class="${c}"><td class="l">${label}</td>${P.map(p => { const v = f(p); return `<td class="${cls(v)}">${fmt(v)}</td>`; }).join('')}<td class="${cls(sum(P, f))}">${fmt(sum(P, f))}</td></tr>`;
+  return `<div class="card"><h2>${name}</h2><div class="scroll" style="max-height:none"><table><thead><tr><th class="l">AED</th>${MON.map(m => `<th>${m}</th>`).join('')}<th>YTD</th></tr></thead><tbody>
+  <tr class="head"><td class="l" colspan="${NM + 2}">Channel lines (static, as reported on day 5)</td></tr>
+  ${chs.map(c => row(c, p => p.channels[c])).join('')}
+  ${row('Channel total', p => p.channel_total, 'sub')}
+  ${row('Plug (channel total − D5, 50% share)', p => -p.plug)}
+  ${row('Variances – shared clients (50%)', p => p.variances_split)}
+  ${P[0].variances_mt !== undefined && name.startsWith('Moontech') ? row('Variances – MT-only clients (100%)', p => p.variances_mt) : ''}
+  ${row('Sales', p => p.sales, 'total')}
+  <tr class="head"><td class="l" colspan="${NM + 2}">Cost of sales (as per Live sheet)</td></tr>
+  ${costs.map(c => row(c, p => p.costs[c])).join('')}
+  ${row('Cost of sales', p => p.cost_total, 'sub')}
+  ${row('Gross profit', p => p.gross_profit, 'total')}
+  <tr><td class="l muted">GPM</td>${P.map(p => `<td class="muted">${pct(p.gpm)}</td>`).join('')}<td class="muted">${pct(sum(P, p => p.gross_profit) / sum(P, p => p.sales))}</td></tr>
+  <tr class="head"><td class="l" colspan="${NM + 2}">Compared with the Live sheet today</td></tr>
+  ${row('Sales – Live sheet', p => p.current_sales, 'sub')}
+  ${row('Δ Sales (corrected − live)', p => p.sales - p.current_sales)}
+  ${row('Gross profit – Live sheet', p => p.current_gp, 'sub')}
+  ${row('Δ Gross profit', p => p.gross_profit - p.current_gp)}
+  </tbody></table></div></div>`;
+}
+function viewPnl() {
+  const B = D.bridge;
+  return `<div class="card"><h2>P&L to Gross Profit — corrected</h2><p class="note">Channel lines are the static day-5 numbers from the Live P&L. The plug is recomputed as channel total − D5 client-wise total and split 50/50; variances come from the Variances tab (MT-only to Moontech, the rest 50/50). Costs are carried as they stand in the Live sheet.</p>
+  <div class="scroll" style="max-height:none"><table><thead><tr><th class="l">Plug bridge</th>${MON.map(m => `<th>${m}</th>`).join('')}<th>YTD</th></tr></thead><tbody>
+  <tr><td class="l">Channel total (Moontech + ITCAN)</td>${B.map(b => `<td>${fmt(b.channel_total)}</td>`).join('')}<td>${fmt(sum(B, b => b.channel_total))}</td></tr>
+  <tr><td class="l">D5 client-wise total</td>${B.map(b => `<td>${fmt(b.d5_total)}</td>`).join('')}<td>${fmt(sum(B, b => b.d5_total))}</td></tr>
+  <tr class="total"><td class="l">Plug required</td>${B.map(b => `<td class="${cls(b.plug)}">${fmt(b.plug)}</td>`).join('')}<td>${fmt(sum(B, b => b.plug))}</td></tr></tbody></table></div></div>
+  ${pnlTable(D.pnl.moontech, 'Moontech')}${pnlTable(D.pnl.itcan, 'ITCAN (CPX & MARS)')}`;
+}
+
+// ---------------- 5. MT model
+function viewModel() {
+  const CH = ['Moon', 'INF MP', 'Cost Plus']; const rows = D.mt_model.filter(r => matchQ(r.client));
+  const tot = {}; CH.forEach(c => tot[c] = Array(NM).fill(0)); D.mt_model.forEach(r => { for (let m = 1; m <= NM; m++) { const v = r.months[m]; if (v) CH.forEach(c => tot[c][m - 1] += v[c]); } });
+  const rowTot = r => { const a = Array(NM).fill(0); for (let m = 1; m <= NM; m++) if (r.months[m]) a[m - 1] = CH.reduce((s, c) => s + r.months[m][c], 0); return a; };
+  const cell = v => `<td class="${cls(v)}">${fmt(v)}</td>`;
+  return `<div class="card"><h2>Revenue model Moontech 2026 — till November 2026</h2>
+  <p class="note">Moontech channels only (Moon = Postpaid, INF MP = Prepaid, Cost Plus = influencer fixed fee), client-wise on a tracked basis. Dashboard "Unassigned" is spread pro rata between Moon and INF MP. Ounass Jan–Sep is carried at invoiced value (excess over tracked split 60% Moon / 40% INF MP); Oct–Nov at tracked values with FF as Cost Plus. Click a client to expand by channel.</p>
+  <div class="toolbar"><input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"><span class="muted small">${rows.length} clients</span></div>
+  <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Client</th>${MON.map(m => `<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${rows.map((r, i) => { const t = rowTot(r); const open = state.open['mdl|' + r.client]; return `<tr class="click" onclick="toggle('mdl|${esc(r.client).replace(/'/g, "\\'")}')"><td class="l muted">${i + 1}</td><td class="l"><b>${esc(r.client)}</b>${r.mt ? '<span class="tag mt">MT</span>' : ''}</td>${t.map(cell).join('')}<td><b>${fmt(sum(t))}</b></td></tr>${open ? CH.map(c => `<tr class="sub"><td></td><td class="l">${c}</td>${MON.map((_, mi) => cell(r.months[mi + 1] ? r.months[mi + 1][c] : 0)).join('')}${cell(sum(MON, (_, mi) => r.months[mi + 1] ? r.months[mi + 1][c] : 0))}</tr>`).join('') : ''}`; }).join('')}
+  ${CH.map(c => `<tr class="sub"><td></td><td class="l">Total ${c}</td>${tot[c].map(cell).join('')}${cell(sum(tot[c]))}</tr>`).join('')}
+  <tr class="total"><td></td><td class="l">Total Moontech</td>${MON.map((_, mi) => cell(CH.reduce((s, c) => s + tot[c][mi], 0))).join('')}${cell(CH.reduce((s, c) => s + sum(tot[c]), 0))}</tr>
+  </tbody></table></div></div>`;
+}
+
+// ---------------- 6. notes
+function viewNotes() {
+  const F = D.flags; const kinds = [...new Set(F.map(f => f.kind))];
+  return `<div class="card"><h2>Rules applied</h2><ul class="rules">${D.meta.rules.split('\n').filter(l => l.trim()).map(l => `<li>${esc(l.replace(/^\s*[*-]\s*/, ''))}</li>`).join('')}</ul>
+  <p class="note" style="margin-top:10px">Assumptions to confirm: Souq.com is treated as a separate client with VAT stripped (not in the VAT-exclusive list); Alshaya LLC and Al Yasra group invoices are allocated pro rata to the brands' D5; ROAS invoices are matched on the service month in their description; refunds are netted against the month of the refunded invoice.</p></div>
+  <div class="card"><h2>Review list (${F.length})</h2><p class="note">Items the build could not settle by rule. Fix them in <code>build/inputs/invoice_overrides.json</code> or <code>client_map.json</code> and rebuild.</p>
+  ${kinds.map(k => `<details ${k === 'prior' || k === 'unmapped' ? 'open' : ''}><summary>${({ prior: 'Invoices spanning 2025 months', refund: 'Refunds', cancelled: 'Cancelled invoices (ignored)', dec: 'December 2026 service (outside scope)', override: 'Manual overrides applied', unmapped: 'Unmapped clients', parse: 'No service month in description', group: 'Group invoices without brand D5' })[k] || k} (${F.filter(f => f.kind === k).length})</summary>${F.filter(f => f.kind === k).map(f => `<div class="flag">${esc(f.msg)}</div>`).join('')}</details>`).join('')}</div>
+  <div class="card"><h2>Amounts assigned to 2025 service months (${fmt(sum(D.prior_year, p => p.amount))} AED)</h2><p class="note">Invoices (or the FIFO remainder of invoices) whose description names 2025 months. They are outside the 2026 P&L.</p>
+  <div class="scroll"><table><thead><tr><th class="l">Invoice</th><th class="l">Client</th><th class="l">Description</th><th>Amount</th><th class="l">Note</th></tr></thead><tbody>${D.prior_year.map(p => `<tr><td class="l">${esc(p.inv)}</td><td class="l">${esc(p.client)}</td><td class="l">${esc(p.desc)}</td><td>${fmt(p.amount)}</td><td class="l muted">${esc(p.note)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function render(keep) {
+  nav(); const v = { d5: viewD5, income: viewIncome, var: viewVar, pnl: viewPnl, model: viewModel, notes: viewNotes }[state.tab]();
+  const el = document.getElementById('view'); const sc = keep ? el.querySelector('.scroll')?.scrollTop : 0; const active = document.activeElement; const isSearch = active && active.classList.contains('search'); const pos = isSearch ? active.selectionStart : 0;
+  el.innerHTML = v; if (keep) { const s = el.querySelector('.scroll'); if (s) s.scrollTop = sc || 0; if (isSearch) { const i = el.querySelector('.search'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
+}
+kpis(); render();
+</script>
+</body>
+</html>
