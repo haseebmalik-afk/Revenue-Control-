@@ -4,7 +4,8 @@
   "Values: a string = dashboard client; {group:[...]} = group invoice allocated pro rata to the listed brands' open D5 balance for that month;",
   "a client not on the dashboard is still allowed (D5 = 0, the invoice flows to Variances). Matching is case-insensitive on the receivables name.",
   "roas_dual = clients that exist BOTH as commission clients (2026 tab) and as ROAS clients (Moon Tech tab): the ROAS invoices are kept on a separate '<client> MT' row.",
-  "roi_alias merges dashboard names that are the same client."
+  "roi_alias merges dashboard names that are the same client.",
+  "DigiZag FZ-LLC is the paying platform for the dashboard's 'GZ' clients (Noon GZ, Namshi GZ, 6th Street GZ, Dabdoob GZ, Reef, Al Habib) - its invoices are allocated pro rata to those clients' D5."
  ],
  "receivables_2026": {
   "Rakuten Adidas": "Adidas Rakuten",
@@ -18,9 +19,45 @@
   "GMG Digiserv LLC- Under Armour": "Under Armor",
   "Excellture DMCC - Basharacare": "Basharacare",
   "Armada Retail Concept -General Trading- Riva": "Riva",
-  "Alshaya LLC": {"group": ["Charlotte Tilbury", "H&M", "BBW", "Ulta Beauty", "Mothercare", "Victoria's Secret", "COS", "Footlocker", "American Eagle"]},
-  "Alshaya LLC -Partnerize": {"group": ["Charlotte Tilbury", "H&M", "BBW", "Ulta Beauty", "Mothercare", "Victoria's Secret", "COS", "Footlocker", "American Eagle"]},
-  "AL-shaya - Partnerize": {"group": ["Charlotte Tilbury", "H&M", "BBW", "Ulta Beauty", "Mothercare", "Victoria's Secret", "COS", "Footlocker", "American Eagle"]},
+  "Alshaya LLC": {
+   "group": [
+    "Charlotte Tilbury",
+    "H&M",
+    "BBW",
+    "Ulta Beauty",
+    "Mothercare",
+    "Victoria's Secret",
+    "COS",
+    "Footlocker",
+    "American Eagle"
+   ]
+  },
+  "Alshaya LLC -Partnerize": {
+   "group": [
+    "Charlotte Tilbury",
+    "H&M",
+    "BBW",
+    "Ulta Beauty",
+    "Mothercare",
+    "Victoria's Secret",
+    "COS",
+    "Footlocker",
+    "American Eagle"
+   ]
+  },
+  "AL-shaya - Partnerize": {
+   "group": [
+    "Charlotte Tilbury",
+    "H&M",
+    "BBW",
+    "Ulta Beauty",
+    "Mothercare",
+    "Victoria's Secret",
+    "COS",
+    "Footlocker",
+    "American Eagle"
+   ]
+  },
   "Loccitane- Allied Enterprise Incorporation": "Loccitane",
   "Metro Brazil FZCO - Metrobrazil": "Metro Brazil",
   "METRO BRAZIL FZCO": "Metro Brazil",
@@ -33,7 +70,15 @@
   "Triumph -Alyasra": "Triumph",
   "Allbirds -Alyasra": "Allbirds",
   "Ontime -Alyasra": "Ontime",
-  "Al Yasra Fashion General Trading Company": {"group": ["DKNY", "Cole Haan", "Banana Republic", "Triumph", "Allbirds"]},
+  "Al Yasra Fashion General Trading Company": {
+   "group": [
+    "DKNY",
+    "Cole Haan",
+    "Banana Republic",
+    "Triumph",
+    "Allbirds"
+   ]
+  },
   "Partnerize- Performance Horizon Group": "iHerb",
   "New Chic World (HK) Technology Ltd (Chicpoint)": "Chicpoint",
   "Level Shoes- Allied Enterprises LLC": "Level Shoes",
@@ -43,7 +88,16 @@
   "Google Ireland": "Google Ireland (Ad placement)",
   "Admitad International FZ-LLC": "Admitad",
   "Amazon- Afaq Q- Tech General Trading LLC": "Amazon",
-  "DigiZag FZ-LLC": "DigiZag",
+  "DigiZag FZ-LLC": {
+   "group": [
+    "Noon GZ",
+    "Namshi GZ",
+    "6th Street GZ",
+    "Dabdoob GZ",
+    "Reef",
+    "Al Habib"
+   ]
+  },
   "Squatwolf -Alpha Ecommerce FZ LLC": "Squatwolf",
   "Souq.com": "Souq.com",
   "Airalo": "Airalo",
@@ -62,19 +116,76 @@
   "Sahseh Digital Marketing LLC": "Sahseh"
  },
  "receivables_moontech_brand": {
-  "Golden Scent": "Goldenscent", "Right Bite": "Rightbite", "Sahseh": "Sahseh", "Book My Pet": "Bookmypet", "Alma": "Alma",
-  "Alma Home": "Alma Home", "Lawni": "Lawni", "Khan El Kaser": "Khan El Kaser", "Studio Earth": "Studio Earth", "Numero": "Numero eSIM",
-  "Pure N Bio": "Purenbio F&S", "Oneshot": "Oneshot", "DKNY": "DKNY MT", "All Birds": "Allbirds MT", "Kizik": "Kizik", "Izil": "Izil MT",
-  "Aiza": "AIZA", "Jetour": "Jetour", "Maison Safqa": "Maison Safqa", "Arte Madrid": "ARTE Madrid", "JustHype": "JustHype", "Reefi": "Reefi",
-  "Avantcha": "AVANTCHA", "Nysaa Beauty": "Nysaa Beauty", "Joli": "Joli", "Under 500": "Under 500", "Ejalo Beauty": "Ejalo Beauty",
-  "Transformative": "The Ayurveda Experience", "Metro Brazil": "Metro Brazil MT", "Laurus Aroma": "Laurus Aroma", "Blanco": "Blanco",
-  "Skinora": "Skinora", "HQtelecom": "Hqtelecomsa", "SuLinda": "Sulinda", "SHAYA": "SHAYA", "Wheels Bikes": "Wheels Bikes", "Bond": "BOND",
-  "Breth": "Breth", "Rite": "Rite", "Granroselle": "Granroselle", "RJ": "Rj", "Sobysora": "Sobysora", "Waterdrop": "Waterdrop",
-  "Nutrili": "Nutrili", "Airalo": "Airalo MT", "Slope Roastery": "Slope Roastery", "Claragroup": "Claragroup", "Sam Edelman": "Sam Edelman",
-  "Alifstores": "Alifstores", "Oud Saudi": "Oud Saudi", "Miskland": "Miskland", "Reskincare": "Reskincare"
+  "Golden Scent": "Goldenscent",
+  "Right Bite": "Rightbite",
+  "Sahseh": "Sahseh",
+  "Book My Pet": "Bookmypet",
+  "Alma": "Alma",
+  "Alma Home": "Alma Home",
+  "Lawni": "Lawni",
+  "Khan El Kaser": "Khan El Kaser",
+  "Studio Earth": "Studio Earth",
+  "Numero": "Numero eSIM",
+  "Pure N Bio": "Purenbio F&S",
+  "Oneshot": "Oneshot",
+  "DKNY": "DKNY MT",
+  "All Birds": "Allbirds MT",
+  "Kizik": "Kizik",
+  "Izil": "Izil MT",
+  "Aiza": "AIZA",
+  "Jetour": "Jetour",
+  "Maison Safqa": "Maison Safqa",
+  "Arte Madrid": "ARTE Madrid",
+  "JustHype": "JustHype",
+  "Reefi": "Reefi",
+  "Avantcha": "AVANTCHA",
+  "Nysaa Beauty": "Nysaa Beauty",
+  "Joli": "Joli",
+  "Under 500": "Under 500",
+  "Ejalo Beauty": "Ejalo Beauty",
+  "Transformative": "The Ayurveda Experience",
+  "Metro Brazil": "Metro Brazil MT",
+  "Laurus Aroma": "Laurus Aroma",
+  "Blanco": "Blanco",
+  "Skinora": "Skinora",
+  "HQtelecom": "Hqtelecomsa",
+  "SuLinda": "Sulinda",
+  "SHAYA": "SHAYA",
+  "Wheels Bikes": "Wheels Bikes",
+  "Bond": "BOND",
+  "Breth": "Breth",
+  "Rite": "Rite",
+  "Granroselle": "Granroselle",
+  "RJ": "Rj",
+  "Sobysora": "Sobysora",
+  "Waterdrop": "Waterdrop",
+  "Nutrili": "Nutrili",
+  "Airalo": "Airalo MT",
+  "Slope Roastery": "Slope Roastery",
+  "Claragroup": "Claragroup",
+  "Sam Edelman": "Sam Edelman",
+  "Alifstores": "Alifstores",
+  "Oud Saudi": "Oud Saudi",
+  "Miskland": "Miskland",
+  "Reskincare": "Reskincare"
  },
- "roas_dual": ["DKNY", "Allbirds", "Izil", "Metro Brazil", "Airalo"],
- "roi_alias": {"BLM": "Bloomingdales", "Justhype": "JustHype", "Justhype MT": "JustHype MT"},
- "moontech_only": ["Ounass"],
- "inf_split_clients": ["Level Shoes", "Ounass"]
+ "roas_dual": [
+  "DKNY",
+  "Allbirds",
+  "Izil",
+  "Metro Brazil",
+  "Airalo"
+ ],
+ "roi_alias": {
+  "BLM": "Bloomingdales",
+  "Justhype": "JustHype",
+  "Justhype MT": "JustHype MT"
+ },
+ "moontech_only": [
+  "Ounass"
+ ],
+ "inf_split_clients": [
+  "Level Shoes",
+  "Ounass"
+ ]
 }

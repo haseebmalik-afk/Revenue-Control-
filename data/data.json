@@ -1,6 +1,6 @@
 {
 "meta": {
-"generated": "2026-12-16 23:15 UTC",
+"generated": "2026-12-16 23:22 UTC",
 "as_of": "2026-12-16",
 "months": [
 "Jan",
@@ -17,7 +17,7 @@
 ],
 "scope": "Jan-Nov 2026",
 "currency": "AED (VAT-exclusive)",
-"invoices_used": 419,
+"invoices_used": 430,
 "rules": "(Finance rules, Dec 2026):\n  * D5 = client-wise numbers on reporting day. Channel total (Live P&L) - D5 total = plug, split 50/50.\n  * Commission clients: tracked when the service month named in the invoice description is invoiced.\n      - full month invoiced: Tracked = D5, Variance = Invoice - D5 (can be negative)\n      - partial invoice (\"(1-15)\", \"PART-1\", \"(I)\") below D5: Tracked = Invoice, remainder stays Unconfirmed\n      - one invoice for several months: FIFO - oldest open balance first; excess -> last month's variance.\n        Spans that include 2025 months: 2026 months filled FIFO, the excess belongs to 2025 (flagged).\n      - not invoiced: stays Unconfirmed.\n  * ROAS clients (Moon Tech - Entity tab): prepaid; Tracked = D5 once the month ends, Invoice = all invoices\n    for that month (service month from description), refunds reduce Invoice only.\n  * Variances: MT-only rows (ROAS + Ounass) 100% Moontech; others split 50/50 Moontech / ITCAN.\n  * All amounts AED, VAT-exclusive. KSA: SAR incl. 15% VAT -> /1.15 x 0.98. USD/AED pegged 3.6725.\n  * Status 'Unconfirmed' counts as invoiced; cancelled invoices are ignored. Dec-dated invoices for Jan-Nov count."
 },
 "d5": [
@@ -6811,7 +6811,7 @@
 "desc": "January till February 2026- Influencer Marketing",
 "amount": 37480.0,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "FIFO share of multi-month invoice · PDF checked: one campaign line 'January till 15th February 2026' (no month split on the invoice) - FIFO stands: Jan open balance first, remainder to Feb."
 }
 ]
 },
@@ -6967,6 +6967,35 @@
 "amount": 8923.25,
 "status": "Paid",
 "note": ""
+}
+]
+},
+{
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 6488.82,
+"unconfirmed": 0.0,
+"tracked": 6488.82,
+"invoiced": 9366.66,
+"variance": 2877.84,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 5496.04,
+"status": "Paid",
+"note": "pro-rata share (53.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 3870.62,
+"status": "Paid",
+"note": "pro-rata share (53.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -7139,6 +7168,35 @@
 ]
 },
 {
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"d5": 3139.39,
+"unconfirmed": 0.0,
+"tracked": 3139.39,
+"invoiced": 4531.73,
+"variance": 1392.34,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 2659.07,
+"status": "Paid",
+"note": "pro-rata share (25.6%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 1872.66,
+"status": "Paid",
+"note": "pro-rata share (25.6%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Cole Haan",
 "type": "Commission",
 "mt": false,
@@ -7158,18 +7216,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 6488.82,
-"unconfirmed": 6488.82,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Metro Brazil",
@@ -7226,6 +7272,35 @@
 "lines": []
 },
 {
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 1527.97,
+"unconfirmed": 0.0,
+"tracked": 1527.97,
+"invoiced": 2205.64,
+"variance": 677.67,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 1294.19,
+"status": "Paid",
+"note": "pro-rata share (12.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 911.44,
+"status": "Paid",
+"note": "pro-rata share (12.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Styli",
 "type": "Commission",
 "mt": false,
@@ -7268,18 +7343,6 @@
 ]
 },
 {
-"client": "6th Street GZ",
-"type": "Commission",
-"mt": false,
-"d5": 3139.39,
-"unconfirmed": 3139.39,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Souq.com",
 "type": "Commission",
 "mt": false,
@@ -7318,6 +7381,35 @@
 "amount": 1204.65,
 "status": "Paid",
 "note": "pro-rata share (7.0%) of group invoice Alshaya LLC"
+}
+]
+},
+{
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"d5": 993.21,
+"unconfirmed": 0.0,
+"tracked": 993.21,
+"invoiced": 1433.71,
+"variance": 440.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 841.25,
+"status": "Paid",
+"note": "pro-rata share (8.1%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 592.46,
+"status": "Paid",
+"note": "pro-rata share (8.1%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -7408,18 +7500,6 @@
 "lines": []
 },
 {
-"client": "Namshi GZ",
-"type": "Commission",
-"mt": false,
-"d5": 1527.97,
-"unconfirmed": 1527.97,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Anfasic",
 "type": "Commission",
 "mt": false,
@@ -7451,18 +7531,6 @@
 "note": "pro-rata share (3.4%) of group invoice Alshaya LLC"
 }
 ]
-},
-{
-"client": "Dabdoob GZ",
-"type": "Commission",
-"mt": false,
-"d5": 993.21,
-"unconfirmed": 993.21,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Airalo",
@@ -7672,6 +7740,35 @@
 "lines": []
 },
 {
+"client": "Al Habib",
+"type": "Commission",
+"mt": false,
+"d5": 87.0,
+"unconfirmed": 0.0,
+"tracked": 87.0,
+"invoiced": 125.59,
+"variance": 38.59,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 73.69,
+"status": "Paid",
+"note": "pro-rata share (0.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 51.9,
+"status": "Paid",
+"note": "pro-rata share (0.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Triumph",
 "type": "Commission",
 "mt": false,
@@ -7731,18 +7828,6 @@
 "mt": false,
 "d5": 97.77,
 "unconfirmed": 97.77,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
-"client": "Al Habib",
-"type": "Commission",
-"mt": false,
-"d5": 87.0,
-"unconfirmed": 87.0,
 "tracked": 0.0,
 "invoiced": 0.0,
 "variance": 0.0,
@@ -7823,12 +7908,29 @@
 "type": "Commission",
 "mt": false,
 "d5": 14.0,
-"unconfirmed": 14.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
+"unconfirmed": 0.0,
+"tracked": 14.0,
+"invoiced": 20.21,
+"variance": 6.21,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "January 2026 - performance marketing",
+"amount": 11.86,
+"status": "Paid",
+"note": "pro-rata share (0.1%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "January 2026 - performance marketing",
+"amount": 8.35,
+"status": "Paid",
+"note": "pro-rata share (0.1%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
 },
 {
 "client": "Ez hire",
@@ -7857,12 +7959,12 @@
 ],
 "totals": {
 "d5": 1308398.49,
-"unconfirmed": 23875.77,
-"tracked": 1284522.72,
-"invoiced": 1491513.42,
-"variance": 206990.7,
+"unconfirmed": 11625.38,
+"tracked": 1296773.11,
+"invoiced": 1509196.96,
+"variance": 212423.85,
 "variance_mt": 186407.05,
-"variance_non_mt": 20583.65
+"variance_non_mt": 26016.8
 }
 },
 {
@@ -7935,7 +8037,7 @@
 "desc": "January till February 2026- Influencer Marketing",
 "amount": 23920.0,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "FIFO share of multi-month invoice · PDF checked: one campaign line 'January till 15th February 2026' (no month split on the invoice) - FIFO stands: Jan open balance first, remainder to Feb."
 }
 ]
 },
@@ -8179,6 +8281,35 @@
 ]
 },
 {
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 7685.15,
+"unconfirmed": 0.0,
+"tracked": 7685.15,
+"invoiced": 9177.45,
+"variance": 1492.3,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "February 2026 - performance marketing",
+"amount": 6302.65,
+"status": "Paid",
+"note": "pro-rata share (60.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "February 2026 - performance marketing",
+"amount": 2874.81,
+"status": "Paid",
+"note": "pro-rata share (60.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Ontime",
 "type": "Commission",
 "mt": false,
@@ -8215,27 +8346,6 @@
 "date": "2026-02-02",
 "desc": "February 2026 - Performance Marketing (ROAS Campaign, Milestone 3)",
 "amount": 11017.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 13546.01,
-"variance": 13546.01,
-"status": "Tracked",
-"lines": [
-{
-"inv": "DIZ - 09",
-"date": "2026-06-10",
-"desc": "February 2026 - Performance Marketing",
-"amount": 13546.01,
 "status": "Paid",
 "note": ""
 }
@@ -8326,18 +8436,6 @@
 ]
 },
 {
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 7685.15,
-"unconfirmed": 7685.15,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "BBW",
 "type": "Commission",
 "mt": false,
@@ -8380,6 +8478,35 @@
 ]
 },
 {
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"d5": 2872.92,
+"unconfirmed": 0.0,
+"tracked": 2872.92,
+"invoiced": 3430.78,
+"variance": 557.86,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "February 2026 - performance marketing",
+"amount": 2356.1,
+"status": "Paid",
+"note": "pro-rata share (22.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "February 2026 - performance marketing",
+"amount": 1074.68,
+"status": "Paid",
+"note": "pro-rata share (22.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Cole Haan",
 "type": "Commission",
 "mt": false,
@@ -8397,6 +8524,35 @@
 "amount": 2320.7,
 "status": "Paid",
 "note": ""
+}
+]
+},
+{
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 1713.0,
+"unconfirmed": 0.0,
+"tracked": 1713.0,
+"invoiced": 2045.63,
+"variance": 332.63,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "February 2026 - performance marketing",
+"amount": 1404.84,
+"status": "Paid",
+"note": "pro-rata share (13.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "February 2026 - performance marketing",
+"amount": 640.79,
+"status": "Paid",
+"note": "pro-rata share (13.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -8485,16 +8641,25 @@
 ]
 },
 {
-"client": "6th Street GZ",
+"client": "Metro Brazil",
 "type": "Commission",
 "mt": false,
-"d5": 2872.92,
-"unconfirmed": 2872.92,
+"d5": 0.0,
+"unconfirmed": 0.0,
 "tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
+"invoiced": 3430.88,
+"variance": 3430.88,
+"status": "Tracked",
+"lines": [
+{
+"inv": "MBR-20",
+"date": "2026-04-13",
+"desc": "February 2026 - &     performance marketing",
+"amount": 3430.88,
+"status": "Paid",
+"note": "· line item read from the invoice PDF"
+}
+]
 },
 {
 "client": "Styli",
@@ -8503,17 +8668,17 @@
 "d5": 1198.16,
 "unconfirmed": 0.0,
 "tracked": 1198.16,
-"invoiced": 1198.16,
-"variance": 0.0,
+"invoiced": 2071.0,
+"variance": 872.84,
 "status": "Tracked",
 "lines": [
 {
 "inv": "STL-61",
 "date": "2026-05-01",
-"desc": "February & March 2026 - Performance Marketing",
-"amount": 1198.16,
+"desc": "February 2026 - &     performance marketing",
+"amount": 2071.0,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "· line item read from the invoice PDF"
 }
 ]
 },
@@ -8549,18 +8714,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Namshi GZ",
-"type": "Commission",
-"mt": false,
-"d5": 1713.0,
-"unconfirmed": 1713.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "LEGO",
@@ -8704,6 +8857,35 @@
 "lines": []
 },
 {
+"client": "Reef",
+"type": "Commission",
+"mt": false,
+"d5": 381.06,
+"unconfirmed": 0.0,
+"tracked": 381.06,
+"invoiced": 455.05,
+"variance": 73.99,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 07",
+"date": "2026-04-01",
+"desc": "February 2026 - performance marketing",
+"amount": 312.51,
+"status": "Paid",
+"note": "pro-rata share (3.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "February 2026 - performance marketing",
+"amount": 142.54,
+"status": "Paid",
+"note": "pro-rata share (3.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Niceone",
 "type": "Commission",
 "mt": false,
@@ -8806,18 +8988,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Reef",
-"type": "Commission",
-"mt": false,
-"d5": 381.06,
-"unconfirmed": 381.06,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Faces Arabylinks",
@@ -9011,12 +9181,12 @@
 ],
 "totals": {
 "d5": 1547988.91,
-"unconfirmed": 27062.83,
-"tracked": 1520926.08,
-"invoiced": 1815924.36,
-"variance": 294998.28,
+"unconfirmed": 14410.7,
+"tracked": 1533578.21,
+"invoiced": 1821790.98,
+"variance": 288212.77,
 "variance_mt": 167905.69,
-"variance_non_mt": 127092.59
+"variance_non_mt": 120307.08
 }
 },
 {
@@ -9333,6 +9503,43 @@
 ]
 },
 {
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 13938.35,
+"unconfirmed": 0.0,
+"tracked": 13938.35,
+"invoiced": 13036.93,
+"variance": -901.42,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 06",
+"date": "2026-03-04",
+"desc": "March 2026- Digital Marketing",
+"amount": 352.65,
+"status": "Paid",
+"note": "pro-rata share (70.5%) of group invoice DigiZag FZ-LLC"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "March 2026 - performance marketing",
+"amount": 8656.42,
+"status": "Paid",
+"note": "pro-rata share (70.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "March 2026 - performance marketing",
+"amount": 4027.86,
+"status": "Paid",
+"note": "pro-rata share (70.5%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "H&M",
 "type": "Commission",
 "mt": false,
@@ -9496,47 +9703,6 @@
 ]
 },
 {
-"client": "Metro Brazil",
-"type": "Commission",
-"mt": false,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 14083.38,
-"variance": 14083.38,
-"status": "Tracked",
-"lines": [
-{
-"inv": "EYE-41",
-"date": "2026-05-06",
-"desc": "March 2026 - Performance Marketing",
-"amount": 6155.48,
-"status": "Paid",
-"note": ""
-},
-{
-"inv": "MBR-20",
-"date": "2026-04-13",
-"desc": "February & March 2026 - Performance Marketing",
-"amount": 7927.9,
-"status": "Paid",
-"note": "FIFO share of multi-month invoice"
-}
-]
-},
-{
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 13938.35,
-"unconfirmed": 13938.35,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Rightbite",
 "type": "ROAS",
 "mt": true,
@@ -9552,6 +9718,35 @@
 "date": "2026-04-21",
 "desc": "March 2026- Performance Marketing ROAS Campaign - Milestone 3",
 "amount": 11017.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Metro Brazil",
+"type": "Commission",
+"mt": false,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 10652.5,
+"variance": 10652.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "MBR-20",
+"date": "2026-04-13",
+"desc": "March 2026 - &     performance marketing",
+"amount": 4497.02,
+"status": "Paid",
+"note": "· line item read from the invoice PDF"
+},
+{
+"inv": "EYE-41",
+"date": "2026-05-06",
+"desc": "March 2026 - Performance Marketing",
+"amount": 6155.48,
 "status": "Paid",
 "note": ""
 }
@@ -9587,23 +9782,60 @@
 ]
 },
 {
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"d5": 3432.46,
+"unconfirmed": 0.0,
+"tracked": 3432.46,
+"invoiced": 3210.48,
+"variance": -221.98,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 06",
+"date": "2026-03-04",
+"desc": "March 2026- Digital Marketing",
+"amount": 86.84,
+"status": "Paid",
+"note": "pro-rata share (17.4%) of group invoice DigiZag FZ-LLC"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "March 2026 - performance marketing",
+"amount": 2131.73,
+"status": "Paid",
+"note": "pro-rata share (17.4%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "March 2026 - performance marketing",
+"amount": 991.9,
+"status": "Paid",
+"note": "pro-rata share (17.4%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "Styli",
 "type": "Commission",
 "mt": false,
 "d5": 1804.31,
 "unconfirmed": 0.0,
 "tracked": 1804.31,
-"invoiced": 3816.57,
-"variance": 2012.26,
+"invoiced": 2943.73,
+"variance": 1139.42,
 "status": "Tracked",
 "lines": [
 {
 "inv": "STL-61",
 "date": "2026-05-01",
-"desc": "February & March 2026 - Performance Marketing",
-"amount": 3816.57,
+"desc": "March 2026 - &     performance marketing",
+"amount": 2943.73,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "· line item read from the invoice PDF"
 }
 ]
 },
@@ -9633,6 +9865,43 @@
 "amount": 3014.98,
 "status": "Paid",
 "note": "FIFO share of multi-month invoice"
+}
+]
+},
+{
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 2332.63,
+"unconfirmed": 0.0,
+"tracked": 2332.63,
+"invoiced": 2181.77,
+"variance": -150.86,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 06",
+"date": "2026-03-04",
+"desc": "March 2026- Digital Marketing",
+"amount": 59.02,
+"status": "Paid",
+"note": "pro-rata share (11.8%) of group invoice DigiZag FZ-LLC"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "March 2026 - performance marketing",
+"amount": 1448.68,
+"status": "Paid",
+"note": "pro-rata share (11.8%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "March 2026 - performance marketing",
+"amount": 674.08,
+"status": "Paid",
+"note": "pro-rata share (11.8%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -9691,18 +9960,6 @@
 ]
 },
 {
-"client": "6th Street GZ",
-"type": "Commission",
-"mt": false,
-"d5": 3432.46,
-"unconfirmed": 3432.46,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Souq.com",
 "type": "Commission",
 "mt": false,
@@ -9722,18 +9979,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Namshi GZ",
-"type": "Commission",
-"mt": false,
-"d5": 2332.63,
-"unconfirmed": 2332.63,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Victoria's Secret",
@@ -9964,27 +10209,6 @@
 ]
 },
 {
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 500.0,
-"variance": 500.0,
-"status": "Tracked",
-"lines": [
-{
-"inv": "DIZ - 06",
-"date": "2026-03-04",
-"desc": "March 2026- Digital Marketing",
-"amount": 500.0,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Allbirds",
 "type": "Commission",
 "mt": false,
@@ -10167,12 +10391,37 @@
 "type": "Commission",
 "mt": false,
 "d5": 59.0,
-"unconfirmed": 59.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
+"unconfirmed": 0.0,
+"tracked": 59.0,
+"invoiced": 55.18,
+"variance": -3.82,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 06",
+"date": "2026-03-04",
+"desc": "March 2026- Digital Marketing",
+"amount": 1.49,
+"status": "Paid",
+"note": "pro-rata share (0.3%) of group invoice DigiZag FZ-LLC"
+},
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "March 2026 - performance marketing",
+"amount": 36.64,
+"status": "Paid",
+"note": "pro-rata share (0.3%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "March 2026 - performance marketing",
+"amount": 17.05,
+"status": "Paid",
+"note": "pro-rata share (0.3%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
 },
 {
 "client": "Mamas & Papas",
@@ -10263,12 +10512,12 @@
 ],
 "totals": {
 "d5": 2169192.32,
-"unconfirmed": 27871.55,
-"tracked": 2141320.77,
-"invoiced": 2511875.05,
-"variance": 370554.28,
+"unconfirmed": 8109.11,
+"tracked": 2161083.21,
+"invoiced": 2525555.69,
+"variance": 364472.48,
 "variance_mt": 218187.96,
-"variance_non_mt": 152366.32
+"variance_non_mt": 146284.52
 }
 },
 {
@@ -10501,6 +10750,35 @@
 ]
 },
 {
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 13432.15,
+"unconfirmed": 0.0,
+"tracked": 13432.15,
+"invoiced": 13360.96,
+"variance": -71.19,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "April 2026 - performance marketing",
+"amount": 10584.78,
+"status": "Paid",
+"note": "pro-rata share (86.2%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "April 2026 - performance marketing",
+"amount": 2776.18,
+"status": "Paid",
+"note": "pro-rata share (86.2%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "DKNY",
 "type": "Commission",
 "mt": false,
@@ -10625,18 +10903,6 @@
 "note": "pro-rata share (14.6%) of group invoice Alshaya LLC"
 }
 ]
-},
-{
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 13432.15,
-"unconfirmed": 13432.15,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Farfetch",
@@ -10810,6 +11076,35 @@
 ]
 },
 {
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 1450.96,
+"unconfirmed": 0.0,
+"tracked": 1450.96,
+"invoiced": 1443.27,
+"variance": -7.69,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "April 2026 - performance marketing",
+"amount": 1143.38,
+"status": "Paid",
+"note": "pro-rata share (9.3%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "April 2026 - performance marketing",
+"amount": 299.89,
+"status": "Paid",
+"note": "pro-rata share (9.3%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "BBW",
 "type": "Commission",
 "mt": false,
@@ -10927,18 +11222,6 @@
 "lines": []
 },
 {
-"client": "Namshi GZ",
-"type": "Commission",
-"mt": false,
-"d5": 1450.96,
-"unconfirmed": 1450.96,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Temu",
 "type": "Commission",
 "mt": false,
@@ -10949,6 +11232,35 @@
 "variance": 0.0,
 "status": "Not invoiced",
 "lines": []
+},
+{
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"d5": 692.0,
+"unconfirmed": 0.0,
+"tracked": 692.0,
+"invoiced": 688.33,
+"variance": -3.67,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 08",
+"date": "2026-06-03",
+"desc": "April 2026 - performance marketing",
+"amount": 545.31,
+"status": "Paid",
+"note": "pro-rata share (4.4%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "April 2026 - performance marketing",
+"amount": 143.02,
+"status": "Paid",
+"note": "pro-rata share (4.4%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
 },
 {
 "client": "Mothercare",
@@ -11033,18 +11345,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Dabdoob GZ",
-"type": "Commission",
-"mt": false,
-"d5": 692.0,
-"unconfirmed": 692.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Victoria's Secret",
@@ -11310,12 +11610,12 @@
 ],
 "totals": {
 "d5": 1366182.73,
-"unconfirmed": 21699.84,
-"tracked": 1344482.89,
-"invoiced": 1531133.27,
-"variance": 186650.38,
+"unconfirmed": 6124.73,
+"tracked": 1360058.0,
+"invoiced": 1546625.83,
+"variance": 186567.83,
 "variance_mt": 153615.57,
-"variance_non_mt": 33034.81
+"variance_non_mt": 32952.26
 }
 },
 {
@@ -11582,6 +11882,35 @@
 ]
 },
 {
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 13409.45,
+"unconfirmed": 0.0,
+"tracked": 13409.45,
+"invoiced": 10502.84,
+"variance": -2906.61,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "May 2026 - performance marketing",
+"amount": 7333.8,
+"status": "Paid",
+"note": "pro-rata share (83.2%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "May 2026 - performance marketing",
+"amount": 3169.04,
+"status": "Paid",
+"note": "pro-rata share (83.2%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
+},
+{
 "client": "VogaCloset",
 "type": "Commission",
 "mt": false,
@@ -11693,18 +12022,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 13409.45,
-"unconfirmed": 13409.45,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Rightbite",
@@ -11831,7 +12148,7 @@
 ]
 },
 {
-"client": "Allbirds MT",
+"client": "Kizik",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -11842,7 +12159,7 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "AYF-02",
+"inv": "AYF-03",
 "date": "2026-05-19",
 "desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
@@ -11873,27 +12190,6 @@
 ]
 },
 {
-"client": "Kizik",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AYF-03",
-"date": "2026-05-19",
-"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
@@ -11907,6 +12203,27 @@
 {
 "inv": "AYF-01",
 "date": "2026-05-13",
+"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Allbirds MT",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AYF-02",
+"date": "2026-05-19",
 "desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -11940,6 +12257,35 @@
 "amount": 8.12,
 "status": "Paid",
 "note": "FIFO share of multi-month invoice pro-rata share (1.6%) of group invoice AL-shaya - Partnerize"
+}
+]
+},
+{
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 1940.99,
+"unconfirmed": 0.0,
+"tracked": 1940.99,
+"invoiced": 1520.26,
+"variance": -420.73,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "May 2026 - performance marketing",
+"amount": 1061.55,
+"status": "Paid",
+"note": "pro-rata share (12.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "May 2026 - performance marketing",
+"amount": 458.71,
+"status": "Paid",
+"note": "pro-rata share (12.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -12040,18 +12386,6 @@
 ]
 },
 {
-"client": "Namshi GZ",
-"type": "Commission",
-"mt": false,
-"d5": 1940.99,
-"unconfirmed": 1940.99,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
-},
-{
 "client": "Anfasic",
 "type": "Commission",
 "mt": false,
@@ -12081,6 +12415,35 @@
 "amount": 352.29,
 "status": "Paid",
 "note": "FIFO share of multi-month invoice"
+}
+]
+},
+{
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"d5": 764.0,
+"unconfirmed": 0.0,
+"tracked": 764.0,
+"invoiced": 598.4,
+"variance": -165.6,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 09",
+"date": "2026-06-10",
+"desc": "May 2026 - performance marketing",
+"amount": 417.84,
+"status": "Paid",
+"note": "pro-rata share (4.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+},
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "May 2026 - performance marketing",
+"amount": 180.56,
+"status": "Paid",
+"note": "pro-rata share (4.7%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -12245,18 +12608,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Dabdoob GZ",
-"type": "Commission",
-"mt": false,
-"d5": 764.0,
-"unconfirmed": 764.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Eyewa",
@@ -12463,12 +12814,12 @@
 ],
 "totals": {
 "d5": 1288031.68,
-"unconfirmed": 28708.34,
-"tracked": 1259323.34,
-"invoiced": 1652786.72,
-"variance": 393463.38,
+"unconfirmed": 12593.9,
+"tracked": 1275437.78,
+"invoiced": 1665408.22,
+"variance": 389970.44,
 "variance_mt": 345735.3,
-"variance_non_mt": 47728.08
+"variance_non_mt": 44235.14
 }
 },
 {
@@ -12714,27 +13065,6 @@
 ]
 },
 {
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 23124.7,
-"variance": 23124.7,
-"status": "Tracked",
-"lines": [
-{
-"inv": "DIZ - 10",
-"date": "2026-10-20",
-"desc": "March till June 2026 - Performance Marketing",
-"amount": 23124.7,
-"status": "Paid",
-"note": "FIFO share of multi-month invoice"
-}
-]
-},
-{
 "client": "Rightbite",
 "type": "ROAS",
 "mt": true,
@@ -12794,6 +13124,27 @@
 "amount": 14589.96,
 "status": "Paid",
 "note": ""
+}
+]
+},
+{
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"d5": 8722.84,
+"unconfirmed": 0.0,
+"tracked": 8722.84,
+"invoiced": 7643.05,
+"variance": -1079.79,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "June 2026 - performance marketing",
+"amount": 7643.05,
+"status": "Paid",
+"note": "pro-rata share (73.6%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -12909,18 +13260,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Noon GZ",
-"type": "Commission",
-"mt": false,
-"d5": 8722.84,
-"unconfirmed": 8722.84,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Goldenscent",
@@ -13068,23 +13407,23 @@
 ]
 },
 {
-"client": "ARTE Madrid",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"d5": 2011.94,
 "unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
+"tracked": 2011.94,
+"invoiced": 1762.89,
+"variance": -249.05,
 "status": "Tracked",
 "lines": [
 {
-"inv": "ARM-01",
-"date": "2026-06-26",
-"desc": "June 2026- Performance Marketing",
-"amount": 3672.5,
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "June 2026 - performance marketing",
+"amount": 1762.89,
 "status": "Paid",
-"note": ""
+"note": "pro-rata share (17.0%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
 }
 ]
 },
@@ -13103,6 +13442,27 @@
 "inv": "TEC - 01",
 "date": "2026-06-04",
 "desc": "June 2026- Performance Marketing (CPL Campaign - Stage 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "ARTE Madrid",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "ARM-01",
+"date": "2026-06-26",
+"desc": "June 2026- Performance Marketing",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -13155,16 +13515,25 @@
 "lines": []
 },
 {
-"client": "Namshi GZ",
+"client": "Dabdoob GZ",
 "type": "Commission",
 "mt": false,
-"d5": 2011.94,
-"unconfirmed": 2011.94,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
+"d5": 1119.0,
+"unconfirmed": 0.0,
+"tracked": 1119.0,
+"invoiced": 980.48,
+"variance": -138.52,
+"status": "Tracked",
+"lines": [
+{
+"inv": "DIZ - 10",
+"date": "2026-10-20",
+"desc": "June 2026 - performance marketing",
+"amount": 980.48,
+"status": "Paid",
+"note": "pro-rata share (9.4%) of group invoice DigiZag FZ-LLC · line item read from the invoice PDF"
+}
+]
 },
 {
 "client": "Temu",
@@ -13311,18 +13680,6 @@
 "note": ""
 }
 ]
-},
-{
-"client": "Dabdoob GZ",
-"type": "Commission",
-"mt": false,
-"d5": 1119.0,
-"unconfirmed": 1119.0,
-"tracked": 0.0,
-"invoiced": 0.0,
-"variance": 0.0,
-"status": "Not invoiced",
-"lines": []
 },
 {
 "client": "Loccitane",
@@ -13559,12 +13916,12 @@
 ],
 "totals": {
 "d5": 996585.81,
-"unconfirmed": 46528.07,
-"tracked": 950057.74,
-"invoiced": 1430230.66,
-"variance": 480172.92,
+"unconfirmed": 34674.29,
+"tracked": 961911.52,
+"invoiced": 1417492.38,
+"variance": 455580.86,
 "variance_mt": 379980.07,
-"variance_non_mt": 100192.85
+"variance_non_mt": 75600.79
 }
 },
 {
@@ -14108,7 +14465,7 @@
 ]
 },
 {
-"client": "JustHype",
+"client": "Nysaa Beauty",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -14119,9 +14476,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "JSH-05",
-"date": "2026-07-08",
-"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"inv": "NYS-01",
+"date": "2026-07-27",
+"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -14150,7 +14507,7 @@
 ]
 },
 {
-"client": "Reefi",
+"client": "Joli",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -14161,8 +14518,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "RFI -01",
-"date": "2026-07-09",
+"inv": "JOL-01",
+"date": "2026-07-29",
+"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "JustHype",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "JSH-05",
+"date": "2026-07-08",
 "desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -14192,7 +14570,7 @@
 ]
 },
 {
-"client": "Nysaa Beauty",
+"client": "Reefi",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -14203,30 +14581,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "NYS-01",
-"date": "2026-07-27",
-"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Joli",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "JOL-01",
-"date": "2026-07-29",
-"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"inv": "RFI -01",
+"date": "2026-07-09",
+"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -16419,27 +16776,6 @@
 "lines": []
 },
 {
-"client": "Wheels Bikes",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "WHB -01",
-"date": "2026-09-21",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Skinora",
 "type": "ROAS",
 "mt": true,
@@ -16461,7 +16797,7 @@
 ]
 },
 {
-"client": "BOND",
+"client": "Wheels Bikes",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -16472,8 +16808,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "BOD -01",
-"date": "2026-09-23",
+"inv": "WHB -01",
+"date": "2026-09-21",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -16503,27 +16839,6 @@
 ]
 },
 {
-"client": "Sulinda",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SLD -01",
-"date": "2026-09-10",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Rite",
 "type": "ROAS",
 "mt": true,
@@ -16537,6 +16852,48 @@
 {
 "inv": "RIT -01",
 "date": "2026-09-27",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "BOND",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "BOD -01",
+"date": "2026-09-23",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sulinda",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SLD -01",
+"date": "2026-09-10",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17510,27 +17867,6 @@
 "lines": []
 },
 {
-"client": "Granroselle",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "GAR -01",
-"date": "2026-10-06",
-"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Waterdrop",
 "type": "ROAS",
 "mt": true,
@@ -17544,27 +17880,6 @@
 {
 "inv": "WMG-01",
 "date": "2026-10-16",
-"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Sobysora",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SBS-01",
-"date": "2026-10-11",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17594,6 +17909,27 @@
 ]
 },
 {
+"client": "Sobysora",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SBS-01",
+"date": "2026-10-11",
+"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Nutrili",
 "type": "ROAS",
 "mt": true,
@@ -17607,6 +17943,27 @@
 {
 "inv": "NST-01",
 "date": "2026-10-21",
+"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Granroselle",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "GAR -01",
+"date": "2026-10-06",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -18127,19 +18484,19 @@
 "type": "Commission",
 "mt": false,
 "d5": 169671.0,
-"unconfirmed": 25300.0,
-"tracked": 144371.0,
-"invoiced": 144371.0,
+"unconfirmed": 0.0,
+"tracked": 169671.0,
+"invoiced": 169671.0,
 "variance": 0.0,
-"status": "Partially invoiced",
+"status": "Tracked",
 "lines": [
 {
 "inv": "LVL-109",
 "date": "2026-12-01",
-"desc": "November 2026- Influencer Marketing, PART -2",
-"amount": 144371.0,
+"desc": "November 2026 - influencer marketing, part -2",
+"amount": 169671.0,
 "status": "Unconfirmed",
-"note": ""
+"note": "· line item read from the invoice PDF"
 }
 ]
 },
@@ -18503,7 +18860,7 @@
 "lines": []
 },
 {
-"client": "Oud Saudi",
+"client": "Reskincare",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18514,8 +18871,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "OUS-01",
-"date": "2026-11-17",
+"inv": "RSC-01",
+"date": "2026-11-30",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -18566,6 +18923,48 @@
 ]
 },
 {
+"client": "Slope Roastery",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SLR-01",
+"date": "2026-11-02",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Oud Saudi",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "OUS-01",
+"date": "2026-11-17",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Alifstores",
 "type": "ROAS",
 "mt": true,
@@ -18587,27 +18986,6 @@
 ]
 },
 {
-"client": "Reskincare",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "RSC-01",
-"date": "2026-11-30",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Sam Edelman",
 "type": "ROAS",
 "mt": true,
@@ -18621,27 +18999,6 @@
 {
 "inv": "AYF -06",
 "date": "2026-11-05",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Slope Roastery",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SLR-01",
-"date": "2026-11-02",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -19123,9 +19480,9 @@
 ],
 "totals": {
 "d5": 2062101.16,
-"unconfirmed": 896810.66,
-"tracked": 1165290.5,
-"invoiced": 1987356.85,
+"unconfirmed": 871510.66,
+"tracked": 1190590.5,
+"invoiced": 2012656.85,
 "variance": 822066.35,
 "variance_mt": 81829.01,
 "variance_non_mt": 740237.34
@@ -19136,73 +19493,73 @@
 "months": [
 {
 "m": "Jan",
-"invoiced": 1491513.42,
-"tracked": 1284522.72,
-"variance": 206990.7,
+"invoiced": 1509196.96,
+"tracked": 1296773.11,
+"variance": 212423.85,
 "variance_mt": 186407.05,
-"variance_non_mt": 20583.65,
-"to_moontech": 196698.88,
-"to_itcan": 10291.83,
+"variance_non_mt": 26016.8,
+"to_moontech": 199415.45,
+"to_itcan": 13008.4,
 "current_moontech": 182562.0,
 "current_itcan": -3721.0
 },
 {
 "m": "Feb",
-"invoiced": 1815924.36,
-"tracked": 1520926.08,
-"variance": 294998.28,
+"invoiced": 1821790.98,
+"tracked": 1533578.21,
+"variance": 288212.77,
 "variance_mt": 167905.69,
-"variance_non_mt": 127092.59,
-"to_moontech": 231451.98,
-"to_itcan": 63546.29,
+"variance_non_mt": 120307.08,
+"to_moontech": 228059.23,
+"to_itcan": 60153.54,
 "current_moontech": 177518.0,
 "current_itcan": -9492.0
 },
 {
 "m": "Mar",
-"invoiced": 2511875.05,
-"tracked": 2141320.77,
-"variance": 370554.28,
+"invoiced": 2525555.69,
+"tracked": 2161083.21,
+"variance": 364472.48,
 "variance_mt": 218187.96,
-"variance_non_mt": 152366.32,
-"to_moontech": 294371.12,
-"to_itcan": 76183.16,
+"variance_non_mt": 146284.52,
+"to_moontech": 291330.22,
+"to_itcan": 73142.26,
 "current_moontech": 292410.0,
 "current_itcan": 74127.0
 },
 {
 "m": "Apr",
-"invoiced": 1531133.27,
-"tracked": 1344482.89,
-"variance": 186650.38,
+"invoiced": 1546625.83,
+"tracked": 1360058.0,
+"variance": 186567.83,
 "variance_mt": 153615.57,
-"variance_non_mt": 33034.81,
-"to_moontech": 170132.98,
-"to_itcan": 16517.4,
+"variance_non_mt": 32952.26,
+"to_moontech": 170091.7,
+"to_itcan": 16476.13,
 "current_moontech": 160793.0,
 "current_itcan": -6917.0
 },
 {
 "m": "May",
-"invoiced": 1652786.72,
-"tracked": 1259323.34,
-"variance": 393463.38,
+"invoiced": 1665408.22,
+"tracked": 1275437.78,
+"variance": 389970.44,
 "variance_mt": 345735.3,
-"variance_non_mt": 47728.08,
-"to_moontech": 369599.34,
-"to_itcan": 23864.04,
+"variance_non_mt": 44235.14,
+"to_moontech": 367852.87,
+"to_itcan": 22117.57,
 "current_moontech": 394345.0,
 "current_itcan": 1680.0
 },
 {
 "m": "Jun",
-"invoiced": 1430230.66,
-"tracked": 950057.74,
-"variance": 480172.92,
+"invoiced": 1417492.38,
+"tracked": 961911.52,
+"variance": 455580.86,
 "variance_mt": 379980.07,
-"variance_non_mt": 100192.85,
-"to_moontech": 430076.49,
-"to_itcan": 50096.43,
+"variance_non_mt": 75600.79,
+"to_moontech": 417780.47,
+"to_itcan": 37800.39,
 "current_moontech": 372205.0,
 "current_itcan": -16192.0
 },
@@ -19256,8 +19613,8 @@
 },
 {
 "m": "Nov",
-"invoiced": 1987356.85,
-"tracked": 1165290.5,
+"invoiced": 2012656.85,
+"tracked": 1190590.5,
 "variance": 822066.35,
 "variance_mt": 81829.01,
 "variance_non_mt": 740237.34,
@@ -19387,6 +19744,15 @@
 },
 {
 "m": 1,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 9366.66,
+"tracked": 6488.82,
+"variance": 2877.84
+},
+{
+"m": 1,
 "client": "Trendyol",
 "type": "Commission",
 "mt": false,
@@ -19459,6 +19825,15 @@
 },
 {
 "m": 1,
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 4531.73,
+"tracked": 3139.39,
+"variance": 1392.34
+},
+{
+"m": 1,
 "client": "Cole Haan",
 "type": "Commission",
 "mt": false,
@@ -19483,6 +19858,15 @@
 "invoiced": 2614.38,
 "tracked": 1751.83,
 "variance": 862.55
+},
+{
+"m": 1,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 2205.64,
+"tracked": 1527.97,
+"variance": 677.67
 },
 {
 "m": 1,
@@ -19519,6 +19903,15 @@
 "invoiced": 1204.65,
 "tracked": 1498.75,
 "variance": -294.1
+},
+{
+"m": 1,
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 1433.71,
+"tracked": 993.21,
+"variance": 440.5
 },
 {
 "m": 1,
@@ -19621,6 +20014,15 @@
 },
 {
 "m": 1,
+"client": "Al Habib",
+"type": "Commission",
+"mt": false,
+"invoiced": 125.59,
+"tracked": 87.0,
+"variance": 38.59
+},
+{
+"m": 1,
 "client": "Triumph",
 "type": "Commission",
 "mt": false,
@@ -19654,6 +20056,15 @@
 "invoiced": 21.25,
 "tracked": 26.44,
 "variance": -5.19
+},
+{
+"m": 1,
+"client": "Reef",
+"type": "Commission",
+"mt": false,
+"invoiced": 20.21,
+"tracked": 14.0,
+"variance": 6.21
 },
 {
 "m": 2,
@@ -19783,6 +20194,15 @@
 },
 {
 "m": 2,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 9177.45,
+"tracked": 7685.15,
+"variance": 1492.3
+},
+{
+"m": 2,
 "client": "Ontime",
 "type": "Commission",
 "mt": false,
@@ -19798,15 +20218,6 @@
 "invoiced": 11017.5,
 "tracked": 3308.34,
 "variance": 7709.16
-},
-{
-"m": 2,
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"invoiced": 13546.01,
-"tracked": 0.0,
-"variance": 13546.01
 },
 {
 "m": 2,
@@ -19864,12 +20275,30 @@
 },
 {
 "m": 2,
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 3430.78,
+"tracked": 2872.92,
+"variance": 557.86
+},
+{
+"m": 2,
 "client": "Cole Haan",
 "type": "Commission",
 "mt": false,
 "invoiced": 2320.7,
 "tracked": 2271.72,
 "variance": 48.98
+},
+{
+"m": 2,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 2045.63,
+"tracked": 1713.0,
+"variance": 332.63
 },
 {
 "m": 2,
@@ -19909,12 +20338,21 @@
 },
 {
 "m": 2,
+"client": "Metro Brazil",
+"type": "Commission",
+"mt": false,
+"invoiced": 3430.88,
+"tracked": 0.0,
+"variance": 3430.88
+},
+{
+"m": 2,
 "client": "Styli",
 "type": "Commission",
 "mt": false,
-"invoiced": 1198.16,
+"invoiced": 2071.0,
 "tracked": 1198.16,
-"variance": 0.0
+"variance": 872.84
 },
 {
 "m": 2,
@@ -19978,6 +20416,15 @@
 "invoiced": 511.37,
 "tracked": 446.58,
 "variance": 64.79
+},
+{
+"m": 2,
+"client": "Reef",
+"type": "Commission",
+"mt": false,
+"invoiced": 455.05,
+"tracked": 381.06,
+"variance": 73.99
 },
 {
 "m": 2,
@@ -20188,6 +20635,15 @@
 },
 {
 "m": 3,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 13036.93,
+"tracked": 13938.35,
+"variance": -901.42
+},
+{
+"m": 3,
 "client": "H&M",
 "type": "Commission",
 "mt": false,
@@ -20251,21 +20707,21 @@
 },
 {
 "m": 3,
-"client": "Metro Brazil",
-"type": "Commission",
-"mt": false,
-"invoiced": 14083.38,
-"tracked": 0.0,
-"variance": 14083.38
-},
-{
-"m": 3,
 "client": "Rightbite",
 "type": "ROAS",
 "mt": true,
 "invoiced": 11017.5,
 "tracked": 93.94,
 "variance": 10923.56
+},
+{
+"m": 3,
+"client": "Metro Brazil",
+"type": "Commission",
+"mt": false,
+"invoiced": 10652.5,
+"tracked": 0.0,
+"variance": 10652.5
 },
 {
 "m": 3,
@@ -20278,12 +20734,21 @@
 },
 {
 "m": 3,
+"client": "6th Street GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 3210.48,
+"tracked": 3432.46,
+"variance": -221.98
+},
+{
+"m": 3,
 "client": "Styli",
 "type": "Commission",
 "mt": false,
-"invoiced": 3816.57,
+"invoiced": 2943.73,
 "tracked": 1804.31,
-"variance": 2012.26
+"variance": 1139.42
 },
 {
 "m": 3,
@@ -20293,6 +20758,15 @@
 "invoiced": 4632.09,
 "tracked": 0.0,
 "variance": 4632.09
+},
+{
+"m": 3,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 2181.77,
+"tracked": 2332.63,
+"variance": -150.86
 },
 {
 "m": 3,
@@ -20395,15 +20869,6 @@
 },
 {
 "m": 3,
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"invoiced": 500.0,
-"tracked": 0.0,
-"variance": 500.0
-},
-{
-"m": 3,
 "client": "Allbirds",
 "type": "Commission",
 "mt": false,
@@ -20464,6 +20929,15 @@
 "invoiced": 137.4,
 "tracked": 0.0,
 "variance": 137.4
+},
+{
+"m": 3,
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 55.18,
+"tracked": 59.0,
+"variance": -3.82
 },
 {
 "m": 3,
@@ -20590,6 +21064,15 @@
 "invoiced": 26439.54,
 "tracked": 26663.82,
 "variance": -224.28
+},
+{
+"m": 4,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 13360.96,
+"tracked": 13432.15,
+"variance": -71.19
 },
 {
 "m": 4,
@@ -20728,6 +21211,15 @@
 },
 {
 "m": 4,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 1443.27,
+"tracked": 1450.96,
+"variance": -7.69
+},
+{
+"m": 4,
 "client": "BBW",
 "type": "Commission",
 "mt": false,
@@ -20770,6 +21262,15 @@
 "invoiced": 939.92,
 "tracked": 939.92,
 "variance": 0.0
+},
+{
+"m": 4,
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 688.33,
+"tracked": 692.0,
+"variance": -3.67
 },
 {
 "m": 4,
@@ -20998,6 +21499,15 @@
 },
 {
 "m": 5,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 10502.84,
+"tracked": 13409.45,
+"variance": -2906.61
+},
+{
+"m": 5,
 "client": "VogaCloset",
 "type": "Commission",
 "mt": false,
@@ -21097,7 +21607,7 @@
 },
 {
 "m": 5,
-"client": "Allbirds MT",
+"client": "Kizik",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21115,7 +21625,7 @@
 },
 {
 "m": 5,
-"client": "Kizik",
+"client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21124,7 +21634,7 @@
 },
 {
 "m": 5,
-"client": "DKNY MT",
+"client": "Allbirds MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21139,6 +21649,15 @@
 "invoiced": 1731.82,
 "tracked": 1766.88,
 "variance": -35.06
+},
+{
+"m": 5,
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 1520.26,
+"tracked": 1940.99,
+"variance": -420.73
 },
 {
 "m": 5,
@@ -21184,6 +21703,15 @@
 "invoiced": 352.29,
 "tracked": 352.29,
 "variance": 0.0
+},
+{
+"m": 5,
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 598.4,
+"tracked": 764.0,
+"variance": -165.6
 },
 {
 "m": 5,
@@ -21394,15 +21922,6 @@
 },
 {
 "m": 6,
-"client": "DigiZag",
-"type": "Commission",
-"mt": false,
-"invoiced": 23124.7,
-"tracked": 0.0,
-"variance": 23124.7
-},
-{
-"m": 6,
 "client": "Rightbite",
 "type": "ROAS",
 "mt": true,
@@ -21427,6 +21946,15 @@
 "invoiced": 14589.96,
 "tracked": 2460.05,
 "variance": 12129.91
+},
+{
+"m": 6,
+"client": "Noon GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 7643.05,
+"tracked": 8722.84,
+"variance": -1079.79
 },
 {
 "m": 6,
@@ -21529,7 +22057,16 @@
 },
 {
 "m": 6,
-"client": "ARTE Madrid",
+"client": "Namshi GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 1762.89,
+"tracked": 2011.94,
+"variance": -249.05
+},
+{
+"m": 6,
+"client": "Jetour",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21538,7 +22075,7 @@
 },
 {
 "m": 6,
-"client": "Jetour",
+"client": "ARTE Madrid",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21553,6 +22090,15 @@
 "invoiced": 3672.5,
 "tracked": 0.0,
 "variance": 3672.5
+},
+{
+"m": 6,
+"client": "Dabdoob GZ",
+"type": "Commission",
+"mt": false,
+"invoiced": 980.48,
+"tracked": 1119.0,
+"variance": -138.52
 },
 {
 "m": 6,
@@ -21889,7 +22435,7 @@
 },
 {
 "m": 7,
-"client": "JustHype",
+"client": "Nysaa Beauty",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21907,7 +22453,16 @@
 },
 {
 "m": 7,
-"client": "Reefi",
+"client": "Joli",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "JustHype",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21925,16 +22480,7 @@
 },
 {
 "m": 7,
-"client": "Nysaa Beauty",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "Joli",
+"client": "Reefi",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22771,15 +23317,6 @@
 },
 {
 "m": 9,
-"client": "Wheels Bikes",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 9,
 "client": "Skinora",
 "type": "ROAS",
 "mt": true,
@@ -22789,7 +23326,7 @@
 },
 {
 "m": 9,
-"client": "BOND",
+"client": "Wheels Bikes",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22807,7 +23344,7 @@
 },
 {
 "m": 9,
-"client": "Sulinda",
+"client": "Rite",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22816,7 +23353,16 @@
 },
 {
 "m": 9,
-"client": "Rite",
+"client": "BOND",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 9,
+"client": "Sulinda",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23167,25 +23713,7 @@
 },
 {
 "m": 10,
-"client": "Granroselle",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 10,
 "client": "Waterdrop",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 10,
-"client": "Sobysora",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23203,7 +23731,25 @@
 },
 {
 "m": 10,
+"client": "Sobysora",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 10,
 "client": "Nutrili",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 10,
+"client": "Granroselle",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23359,8 +23905,8 @@
 "client": "Level Shoes (Inf)",
 "type": "Commission",
 "mt": false,
-"invoiced": 144371.0,
-"tracked": 144371.0,
+"invoiced": 169671.0,
+"tracked": 169671.0,
 "variance": 0.0
 },
 {
@@ -23464,7 +24010,7 @@
 },
 {
 "m": 11,
-"client": "Oud Saudi",
+"client": "Reskincare",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23491,6 +24037,24 @@
 },
 {
 "m": 11,
+"client": "Slope Roastery",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Oud Saudi",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
 "client": "Alifstores",
 "type": "ROAS",
 "mt": true,
@@ -23500,25 +24064,7 @@
 },
 {
 "m": 11,
-"client": "Reskincare",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
 "client": "Sam Edelman",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
-"client": "Slope Roastery",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23769,10 +24315,10 @@
 },
 "channel_total": 1006552.0,
 "plug": 2357.76,
-"variances_split": 10291.83,
+"variances_split": 13008.4,
 "variances_mt": 186407.05,
-"variances": 196698.88,
-"sales": 1200893.12,
+"variances": 199415.45,
+"sales": 1203609.7,
 "costs": {
 "INF MP": 95179.0,
 "Cost Plus": 29780.0,
@@ -23785,8 +24331,8 @@
 "Unassigned Cost (50%)": 1782.0
 },
 "cost_total": 625265.0,
-"gross_profit": 575628.12,
-"gpm": 0.4793,
+"gross_profit": 578344.7,
+"gpm": 0.4805,
 "current_sales": 1189114.0,
 "current_variances": 182562.0,
 "current_gp": 563849.0
@@ -23801,10 +24347,10 @@
 },
 "channel_total": 1155072.0,
 "plug": -1188.45,
-"variances_split": 63546.29,
+"variances_split": 60153.54,
 "variances_mt": 167905.69,
-"variances": 231451.98,
-"sales": 1387712.44,
+"variances": 228059.23,
+"sales": 1384319.69,
 "costs": {
 "INF MP": 123113.0,
 "Cost Plus": 9800.0,
@@ -23817,8 +24363,8 @@
 "Unassigned Cost (50%)": 2431.0
 },
 "cost_total": 638255.0,
-"gross_profit": 749457.44,
-"gpm": 0.5401,
+"gross_profit": 746064.69,
+"gpm": 0.5389,
 "current_sales": 1332590.0,
 "current_variances": 177518.0,
 "current_gp": 694335.0
@@ -23833,10 +24379,10 @@
 },
 "channel_total": 1837322.0,
 "plug": 1010.34,
-"variances_split": 76183.16,
+"variances_split": 73142.26,
 "variances_mt": 218187.96,
-"variances": 294371.12,
-"sales": 2130682.78,
+"variances": 291330.22,
+"sales": 2127641.88,
 "costs": {
 "INF MP": 107808.0,
 "Cost Plus": 93559.0,
@@ -23849,8 +24395,8 @@
 "Unassigned Cost (50%)": 3260.0
 },
 "cost_total": 947492.0,
-"gross_profit": 1183190.78,
-"gpm": 0.5553,
+"gross_profit": 1180149.88,
+"gpm": 0.5547,
 "current_sales": 2129731.0,
 "current_variances": 292410.0,
 "current_gp": 1182239.0
@@ -23865,10 +24411,10 @@
 },
 "channel_total": 1079844.0,
 "plug": -215.86,
-"variances_split": 16517.4,
+"variances_split": 16476.13,
 "variances_mt": 153615.57,
-"variances": 170132.98,
-"sales": 1250192.84,
+"variances": 170091.7,
+"sales": 1250151.56,
 "costs": {
 "INF MP": 82012.0,
 "Cost Plus": 44475.0,
@@ -23881,7 +24427,7 @@
 "Unassigned Cost (50%)": 4181.0
 },
 "cost_total": 609871.0,
-"gross_profit": 640321.84,
+"gross_profit": 640280.56,
 "gpm": 0.5122,
 "current_sales": 1240637.0,
 "current_variances": 160793.0,
@@ -23897,10 +24443,10 @@
 },
 "channel_total": 1171556.0,
 "plug": 96199.16,
-"variances_split": 23864.04,
+"variances_split": 22117.57,
 "variances_mt": 345735.3,
-"variances": 369599.34,
-"sales": 1444956.18,
+"variances": 367852.87,
+"sales": 1443209.71,
 "costs": {
 "INF MP": 82531.0,
 "Cost Plus": 54815.0,
@@ -23913,8 +24459,8 @@
 "Unassigned Cost (50%)": 684.0
 },
 "cost_total": 730670.0,
-"gross_profit": 714286.18,
-"gpm": 0.4943,
+"gross_profit": 712539.71,
+"gpm": 0.4937,
 "current_sales": 1565900.0,
 "current_variances": 394345.0,
 "current_gp": 835229.0
@@ -23929,10 +24475,10 @@
 },
 "channel_total": 781962.0,
 "plug": 5471.09,
-"variances_split": 50096.43,
+"variances_split": 37800.39,
 "variances_mt": 379980.07,
-"variances": 430076.49,
-"sales": 1206567.4,
+"variances": 417780.47,
+"sales": 1194271.37,
 "costs": {
 "INF MP": 65443.0,
 "Cost Plus": 78757.0,
@@ -23945,8 +24491,8 @@
 "Unassigned Cost (50%)": 1148.0
 },
 "cost_total": 528159.0,
-"gross_profit": 678408.4,
-"gpm": 0.5623,
+"gross_profit": 666112.37,
+"gpm": 0.5578,
 "current_sales": 1154167.0,
 "current_variances": 372205.0,
 "current_gp": 626008.0
@@ -24124,10 +24670,10 @@
 },
 "channel_total": 306562.0,
 "plug": 2357.76,
-"variances_split": 10291.83,
+"variances_split": 13008.4,
 "variances_mt": 0.0,
-"variances": 10291.83,
-"sales": 314496.07,
+"variances": 13008.4,
+"sales": 317212.65,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 26732.0,
 "CPX": 65432.0,
@@ -24136,8 +24682,8 @@
 "Unassigned Cost (50%)": 1782.0
 },
 "cost_total": 100102.0,
-"gross_profit": 214394.07,
-"gpm": 0.6817,
+"gross_profit": 217110.65,
+"gpm": 0.6844,
 "current_sales": 302841.0,
 "current_variances": -3721.0,
 "current_gp": 202739.0
@@ -24153,10 +24699,10 @@
 },
 "channel_total": 390540.0,
 "plug": -1188.45,
-"variances_split": 63546.29,
+"variances_split": 60153.54,
 "variances_mt": 0.0,
-"variances": 63546.29,
-"sales": 455274.75,
+"variances": 60153.54,
+"sales": 451881.99,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 43585.0,
 "CPX": 68175.0,
@@ -24165,8 +24711,8 @@
 "Unassigned Cost (50%)": 2431.0
 },
 "cost_total": 121867.0,
-"gross_profit": 333407.75,
-"gpm": 0.7323,
+"gross_profit": 330014.99,
+"gpm": 0.7303,
 "current_sales": 381048.0,
 "current_variances": -9492.0,
 "current_gp": 259181.0
@@ -24182,10 +24728,10 @@
 },
 "channel_total": 333891.0,
 "plug": 1010.34,
-"variances_split": 76183.16,
+"variances_split": 73142.26,
 "variances_mt": 0.0,
-"variances": 76183.16,
-"sales": 409063.82,
+"variances": 73142.26,
+"sales": 406022.92,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 23024.0,
 "CPX": 85883.0,
@@ -24194,8 +24740,8 @@
 "Unassigned Cost (50%)": 3260.0
 },
 "cost_total": 118327.0,
-"gross_profit": 290736.82,
-"gpm": 0.7107,
+"gross_profit": 287695.92,
+"gpm": 0.7086,
 "current_sales": 408018.0,
 "current_variances": 74127.0,
 "current_gp": 289692.0
@@ -24211,10 +24757,10 @@
 },
 "channel_total": 285907.0,
 "plug": -215.86,
-"variances_split": 16517.4,
+"variances_split": 16476.13,
 "variances_mt": 0.0,
-"variances": 16517.4,
-"sales": 302640.27,
+"variances": 16476.13,
+"sales": 302598.99,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 25589.0,
 "CPX": 58842.0,
@@ -24223,7 +24769,7 @@
 "Unassigned Cost (50%)": 4181.0
 },
 "cost_total": 93421.0,
-"gross_profit": 209219.27,
+"gross_profit": 209177.99,
 "gpm": 0.6913,
 "current_sales": 278990.0,
 "current_variances": -6917.0,
@@ -24240,10 +24786,10 @@
 },
 "channel_total": 308874.0,
 "plug": 96199.16,
-"variances_split": 23864.04,
+"variances_split": 22117.57,
 "variances_mt": 0.0,
-"variances": 23864.04,
-"sales": 236538.88,
+"variances": 22117.57,
+"sales": 234792.41,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 23502.0,
 "CPX": 66393.0,
@@ -24252,8 +24798,8 @@
 "Unassigned Cost (50%)": 684.0
 },
 "cost_total": 97805.0,
-"gross_profit": 138733.88,
-"gpm": 0.5865,
+"gross_profit": 136987.41,
+"gpm": 0.5834,
 "current_sales": 310553.0,
 "current_variances": 1680.0,
 "current_gp": 212748.0
@@ -24269,10 +24815,10 @@
 },
 "channel_total": 225566.0,
 "plug": 5471.09,
-"variances_split": 50096.43,
+"variances_split": 37800.39,
 "variances_mt": 0.0,
-"variances": 50096.43,
-"sales": 270191.33,
+"variances": 37800.39,
+"sales": 257895.3,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 22698.0,
 "CPX": 39391.0,
@@ -24281,8 +24827,8 @@
 "Unassigned Cost (50%)": 1148.0
 },
 "cost_total": 72976.0,
-"gross_profit": 197215.33,
-"gpm": 0.7299,
+"gross_profit": 184919.3,
+"gpm": 0.717,
 "current_sales": 209375.0,
 "current_variances": -16192.0,
 "current_gp": 136399.0
@@ -27194,7 +27740,42 @@
 "inv": "DIZ - 05",
 "client": "DigiZag FZ-LLC",
 "desc": "August-September 2025- Performance Marketing",
-"amount": 14749.09,
+"amount": 7812.338233623581,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 05",
+"client": "DigiZag FZ-LLC",
+"desc": "August-September 2025- Performance Marketing",
+"amount": 1839.628538136337,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 05",
+"client": "DigiZag FZ-LLC",
+"desc": "August-September 2025- Performance Marketing",
+"amount": 3779.728290699317,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 05",
+"client": "DigiZag FZ-LLC",
+"desc": "August-September 2025- Performance Marketing",
+"amount": 1195.7940668746057,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 05",
+"client": "DigiZag FZ-LLC",
+"desc": "August-September 2025- Performance Marketing",
+"amount": 16.85556623095265,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 05",
+"client": "DigiZag FZ-LLC",
+"desc": "August-September 2025- Performance Marketing",
+"amount": 104.74530443520575,
 "note": "2025 service month(s) only"
 },
 {
@@ -27473,8 +28054,22 @@
 {
 "inv": "DIZ - 07",
 "client": "DigiZag FZ-LLC",
-"desc": "October 2025- Performance Marketing",
-"amount": 25639.49,
+"desc": "October 2025 - performance marketing",
+"amount": 4214.85385165819,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 07",
+"client": "DigiZag FZ-LLC",
+"desc": "October 2025 - performance marketing",
+"amount": 455.29452430191503,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 07",
+"client": "DigiZag FZ-LLC",
+"desc": "October 2025 - performance marketing",
+"amount": 217.14162403989442,
 "note": "2025 service month(s) only"
 },
 {
@@ -27571,9 +28166,23 @@
 {
 "inv": "DIZ - 08",
 "client": "DigiZag FZ-LLC",
-"desc": "November 2025 till January 2026 - Performance Marketing",
-"amount": 43766.65,
-"note": "span includes 2025 months: 2026 months filled at D5 (FIFO), remainder assigned to 2025"
+"desc": "December 2025 - performance marketing",
+"amount": 8765.88103092853,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 08",
+"client": "DigiZag FZ-LLC",
+"desc": "December 2025 - performance marketing",
+"amount": 2021.8674974396354,
+"note": "2025 service month(s) only"
+},
+{
+"inv": "DIZ - 08",
+"client": "DigiZag FZ-LLC",
+"desc": "December 2025 - performance marketing",
+"amount": 1124.521471631834,
+"note": "2025 service month(s) only"
 },
 {
 "inv": "1401.0",
@@ -27614,8 +28223,43 @@
 "flags": [
 {
 "kind": "override",
+"msg": "LVL-98 Level Shoes- Allied Enterprises LLC: description read as 'January till February 2026- Influencer Marketing' - PDF checked: one campaign line 'January till 15th February 2026' (no month split on the invoice) - FIFO stands: Jan open balance first, remainder to Feb.",
+"inv": "LVL-98"
+},
+{
+"kind": "override",
 "msg": "VOG-72 Vogacloset: description read as 'December 2025 - January 2026 Performance Marketing (Inf Payout)' - Invoice PDF (email 18 Feb 2026) has two lines: Dec 2025 INF payout 19,341.22 and Jan 2026 INF payout 47,712.35. INF payout = performance generated by influencers, not FF.",
 "inv": "VOG-72"
+},
+{
+"kind": "override",
+"msg": "DIZ - 07 DigiZag FZ-LLC: description read as 'October 2025- Performance Marketing' - PDF (email thread 'October 2025 with Pre January-February 2026'): closing Oct 2025 4,887.29 + prepayment for Jan-Feb 2026 20,752.20 (Noon/Namshi/6th Street 55%). Prepayment split equally over the months it covers.",
+"inv": "DIZ - 07"
+},
+{
+"kind": "override",
+"msg": "MBR-20 METRO BRAZIL FZCO: description read as 'February & March 2026 - Performance Marketing' - PDF: Feb 2026 tier 2,588.04 + bonus 842.84 = 3,430.88; Mar 2026 tier 3,315.04 + bonus 1,181.98 = 4,497.02.",
+"inv": "MBR-20"
+},
+{
+"kind": "override",
+"msg": "STL-61 Styli FZE: description read as 'February & March 2026 - Performance Marketing' - PDF: Feb 2026 2,071.00 + Mar 2026 2,943.73.",
+"inv": "STL-61"
+},
+{
+"kind": "override",
+"msg": "DIZ - 08 DigiZag FZ-LLC: description read as 'November 2025 till January 2026 - Performance Marketing' - PDF: closing Dec 2025 11,912.27, closing Jan 2026 7,307.43, prepayment Mar-Apr 2026 24,546.95 (split equally).",
+"inv": "DIZ - 08"
+},
+{
+"kind": "override",
+"msg": "DIZ - 09 DigiZag FZ-LLC: description read as 'February 2026 - Performance Marketing' - PDF: closing Feb 2026 4,732.82 (gross $4,152 less pre $2,863.28) + prepayment May 2026 8,813.19.",
+"inv": "DIZ - 09"
+},
+{
+"kind": "override",
+"msg": "DIZ - 10 DigiZag FZ-LLC: description read as 'March till June 2026 - Performance Marketing' - PDF: closing lines Mar 5,710.88 / Apr 3,219.09 / May 3,808.31 / Jun 10,386.42 (each gross less prepayment).",
+"inv": "DIZ - 10"
 },
 {
 "kind": "override",
@@ -27624,8 +28268,53 @@
 },
 {
 "kind": "override",
+"msg": "LVL-109 Level Shoes- Allied Enterprises LLC: description read as 'November 2026- Influencer Marketing, PART -2' - Revised invoice LVL-109 issued 15 Dec 2026 (calculation discrepancy): 169,671.00 net / 178,154.55 gross, replacing 144,371 / 151,589.55 still shown in the receivables sheet. Equals Level Shoes INF November D5 exactly.",
+"inv": "LVL-109"
+},
+{
+"kind": "override",
 "msg": "VOG-72 Vogacloset: split into 2 line items from the invoice PDF - Invoice PDF (email 18 Feb 2026) has two lines: Dec 2025 INF payout 19,341.22 and Jan 2026 INF payout 47,712.35. INF payout = performance generated by influencers, not FF.",
 "inv": "VOG-72"
+},
+{
+"kind": "override",
+"msg": "DIZ - 07 DigiZag FZ-LLC: split into 3 line items from the invoice PDF - PDF (email thread 'October 2025 with Pre January-February 2026'): closing Oct 2025 4,887.29 + prepayment for Jan-Feb 2026 20,752.20 (Noon/Namshi/6th Street 55%). Prepayment split equally over the months it covers.",
+"inv": "DIZ - 07"
+},
+{
+"kind": "override",
+"msg": "MBR-20 METRO BRAZIL FZCO: split into 2 line items from the invoice PDF - PDF: Feb 2026 tier 2,588.04 + bonus 842.84 = 3,430.88; Mar 2026 tier 3,315.04 + bonus 1,181.98 = 4,497.02.",
+"inv": "MBR-20"
+},
+{
+"kind": "override",
+"msg": "STL-61 Styli FZE: split into 2 line items from the invoice PDF - PDF: Feb 2026 2,071.00 + Mar 2026 2,943.73.",
+"inv": "STL-61"
+},
+{
+"kind": "override",
+"msg": "DIZ - 08 DigiZag FZ-LLC: split into 4 line items from the invoice PDF - PDF: closing Dec 2025 11,912.27, closing Jan 2026 7,307.43, prepayment Mar-Apr 2026 24,546.95 (split equally).",
+"inv": "DIZ - 08"
+},
+{
+"kind": "override",
+"msg": "DIZ - 09 DigiZag FZ-LLC: split into 2 line items from the invoice PDF - PDF: closing Feb 2026 4,732.82 (gross $4,152 less pre $2,863.28) + prepayment May 2026 8,813.19.",
+"inv": "DIZ - 09"
+},
+{
+"kind": "override",
+"msg": "DIZ - 10 DigiZag FZ-LLC: split into 4 line items from the invoice PDF - PDF: closing lines Mar 5,710.88 / Apr 3,219.09 / May 3,808.31 / Jun 10,386.42 (each gross less prepayment).",
+"inv": "DIZ - 10"
+},
+{
+"kind": "override",
+"msg": "LVL-109: invoice PDF total 178,154.55 differs from the receivables sheet total 151,589.55 - the PDF is used; update the receivables sheet",
+"inv": "LVL-109"
+},
+{
+"kind": "override",
+"msg": "LVL-109 Level Shoes- Allied Enterprises LLC: split into 1 line items from the invoice PDF - Revised invoice LVL-109 issued 15 Dec 2026 (calculation discrepancy): 169,671.00 net / 178,154.55 gross, replacing 144,371 / 151,589.55 still shown in the receivables sheet. Equals Level Shoes INF November D5 exactly.",
+"inv": "LVL-109"
 },
 {
 "kind": "refund",
@@ -27818,12 +28507,6 @@
 "msg": "SHY-94 AL-shaya - Partnerize: Dec 2025 - Jan 2026 - Performance Marketing - 7 AED assigned to 2025 months",
 "inv": "SHY-94",
 "amount": 7.48
-},
-{
-"kind": "prior",
-"msg": "DIZ - 08 DigiZag FZ-LLC: November 2025 till January 2026 - Performance Marketing - 43,767 AED assigned to 2025 months",
-"inv": "DIZ - 08",
-"amount": 43766.65
 },
 {
 "kind": "prior",

@@ -275,9 +275,12 @@ def split_lines(inv):
     ratio = inv['net_aed'] / inv['gross'] if inv['gross'] else 1.0
     out = []
     for ln in o['lines']:
-        c = dict(inv); c['desc'] = ln['months'] + ' - ' + re.sub(r'(20\d\d|' + MONTH_RX + r'\b|\s-\s|\btill\b|\bto\b)', ' ', inv['desc'].lower()).strip(' -,'); c['gross'] = ln['amount']; c['net_aed'] = round(ln['amount'] * ratio, 2); c['refund_aed'] = 0.0
+        c = dict(inv)
+        if o.get('net'):                      # line amounts given VAT-exclusive (as printed on the tax invoice)
+            ln = dict(ln); ln['amount'] = ln['amount'] / ratio if ratio else ln['amount']
+        c['desc'] = ln['months'] + ' - ' + re.sub(r'(20\d\d|' + MONTH_RX + r'\b|\s-\s|\btill\b|\bto\b)', ' ', inv['desc'].lower()).strip(' -,'); c['gross'] = ln['amount']; c['net_aed'] = round(ln['amount'] * ratio, 2); c['refund_aed'] = 0.0
         c['override_note'] = 'line item read from the invoice PDF'; out.append(c)
-    if abs(sum(l['amount'] for l in o['lines']) - inv['gross']) > 1: flag('override', f"{inv['inv']}: PDF line items {sum(l['amount'] for l in o['lines']):,.2f} do not add up to the sheet total {inv['gross']:,.2f}", inv=inv['inv'])
+    if abs(sum(c['gross'] for c in out) - inv['gross']) > 1: flag('override', f"{inv['inv']}: invoice PDF total {sum(c['gross'] for c in out):,.2f} differs from the receivables sheet total {inv['gross']:,.2f} - the PDF is used; update the receivables sheet", inv=inv['inv'])
     flag('override', f"{inv['inv']} {inv['client']}: split into {len(out)} line items from the invoice PDF - {o.get('note','')}", inv=inv['inv'])
     return out
 invoices = [c for i in invoices for c in split_lines(i)]
