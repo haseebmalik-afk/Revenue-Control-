@@ -1,6 +1,6 @@
 {
 "meta": {
-"generated": "2026-12-16 23:22 UTC",
+"generated": "2026-12-16 23:36 UTC",
 "as_of": "2026-12-16",
 "months": [
 "Jan",
@@ -8557,27 +8557,6 @@
 ]
 },
 {
-"client": "Sahseh",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SEH-01",
-"date": "2026-02-23",
-"desc": "February 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Lawni",
 "type": "ROAS",
 "mt": true,
@@ -8591,6 +8570,27 @@
 {
 "inv": "DRP-01",
 "date": "2026-02-26",
+"desc": "February 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sahseh",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SEH-01",
+"date": "2026-02-23",
 "desc": "February 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -12148,27 +12148,6 @@
 ]
 },
 {
-"client": "Kizik",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AYF-03",
-"date": "2026-05-19",
-"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "AIZA",
 "type": "ROAS",
 "mt": true,
@@ -12203,6 +12182,27 @@
 {
 "inv": "AYF-01",
 "date": "2026-05-13",
+"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Kizik",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AYF-03",
+"date": "2026-05-19",
 "desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -14486,6 +14486,69 @@
 ]
 },
 {
+"client": "AVANTCHA",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AVA - 01",
+"date": "2026-07-14",
+"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "JustHype",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "JSH-05",
+"date": "2026-07-08",
+"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Reefi",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "RFI -01",
+"date": "2026-07-09",
+"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Under 500",
 "type": "ROAS",
 "mt": true,
@@ -14521,69 +14584,6 @@
 "inv": "JOL-01",
 "date": "2026-07-29",
 "desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "JustHype",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "JSH-05",
-"date": "2026-07-08",
-"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "AVANTCHA",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AVA - 01",
-"date": "2026-07-14",
-"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Reefi",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "RFI -01",
-"date": "2026-07-09",
-"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -15653,27 +15653,6 @@
 ]
 },
 {
-"client": "Laurus Aroma",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "LAM -01",
-"date": "2026-08-24",
-"desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Metro Brazil MT",
 "type": "ROAS",
 "mt": true,
@@ -15686,6 +15665,27 @@
 "lines": [
 {
 "inv": "MTB -01",
+"date": "2026-08-24",
+"desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Laurus Aroma",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "LAM -01",
 "date": "2026-08-24",
 "desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
@@ -16776,7 +16776,7 @@
 "lines": []
 },
 {
-"client": "Skinora",
+"client": "BOND",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -16787,50 +16787,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "SKN -01",
-"date": "2026-09-09",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Wheels Bikes",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "WHB -01",
-"date": "2026-09-21",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "SHAYA",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SHY - 01",
-"date": "2026-09-13",
+"inv": "BOD -01",
+"date": "2026-09-23",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -16860,7 +16818,7 @@
 ]
 },
 {
-"client": "BOND",
+"client": "SHAYA",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -16871,8 +16829,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "BOD -01",
-"date": "2026-09-23",
+"inv": "SHY - 01",
+"date": "2026-09-13",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -16894,6 +16852,48 @@
 {
 "inv": "SLD -01",
 "date": "2026-09-10",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Wheels Bikes",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "WHB -01",
+"date": "2026-09-21",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Skinora",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SKN -01",
+"date": "2026-09-09",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17888,6 +17888,27 @@
 ]
 },
 {
+"client": "Granroselle",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "GAR -01",
+"date": "2026-10-06",
+"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Airalo MT",
 "type": "ROAS",
 "mt": true,
@@ -17943,27 +17964,6 @@
 {
 "inv": "NST-01",
 "date": "2026-10-21",
-"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Granroselle",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "GAR -01",
-"date": "2026-10-06",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -18860,7 +18860,7 @@
 "lines": []
 },
 {
-"client": "Reskincare",
+"client": "Claragroup",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18871,8 +18871,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "RSC-01",
-"date": "2026-11-30",
+"inv": "CLA-01",
+"date": "2026-11-03",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sam Edelman",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AYF -06",
+"date": "2026-11-05",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -18902,7 +18923,7 @@
 ]
 },
 {
-"client": "Claragroup",
+"client": "Oud Saudi",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18913,8 +18934,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "CLA-01",
-"date": "2026-11-03",
+"inv": "OUS-01",
+"date": "2026-11-17",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Reskincare",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "RSC-01",
+"date": "2026-11-30",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -18944,27 +18986,6 @@
 ]
 },
 {
-"client": "Oud Saudi",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "OUS-01",
-"date": "2026-11-17",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Alifstores",
 "type": "ROAS",
 "mt": true,
@@ -18978,27 +18999,6 @@
 {
 "inv": "ALF-01",
 "date": "2026-11-09",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Sam Edelman",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AYF -06",
-"date": "2026-11-05",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -20302,7 +20302,7 @@
 },
 {
 "m": 2,
-"client": "Sahseh",
+"client": "Lawni",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -20311,7 +20311,7 @@
 },
 {
 "m": 2,
-"client": "Lawni",
+"client": "Sahseh",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21607,15 +21607,6 @@
 },
 {
 "m": 5,
-"client": "Kizik",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 5,
 "client": "AIZA",
 "type": "ROAS",
 "mt": true,
@@ -21626,6 +21617,15 @@
 {
 "m": 5,
 "client": "DKNY MT",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 5,
+"client": "Kizik",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22444,16 +22444,7 @@
 },
 {
 "m": 7,
-"client": "Under 500",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "Joli",
+"client": "AVANTCHA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22471,7 +22462,7 @@
 },
 {
 "m": 7,
-"client": "AVANTCHA",
+"client": "Reefi",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22480,7 +22471,16 @@
 },
 {
 "m": 7,
-"client": "Reefi",
+"client": "Under 500",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "Joli",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22867,7 +22867,7 @@
 },
 {
 "m": 8,
-"client": "Laurus Aroma",
+"client": "Metro Brazil MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22876,7 +22876,7 @@
 },
 {
 "m": 8,
-"client": "Metro Brazil MT",
+"client": "Laurus Aroma",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23317,25 +23317,7 @@
 },
 {
 "m": 9,
-"client": "Skinora",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 9,
-"client": "Wheels Bikes",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 9,
-"client": "SHAYA",
+"client": "BOND",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23353,7 +23335,7 @@
 },
 {
 "m": 9,
-"client": "BOND",
+"client": "SHAYA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23363,6 +23345,24 @@
 {
 "m": 9,
 "client": "Sulinda",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 9,
+"client": "Wheels Bikes",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 9,
+"client": "Skinora",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23722,6 +23722,15 @@
 },
 {
 "m": 10,
+"client": "Granroselle",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 10,
 "client": "Airalo MT",
 "type": "ROAS",
 "mt": true,
@@ -23741,15 +23750,6 @@
 {
 "m": 10,
 "client": "Nutrili",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 10,
-"client": "Granroselle",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24010,7 +24010,16 @@
 },
 {
 "m": 11,
-"client": "Reskincare",
+"client": "Claragroup",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Sam Edelman",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24028,7 +24037,16 @@
 },
 {
 "m": 11,
-"client": "Claragroup",
+"client": "Oud Saudi",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Reskincare",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24046,25 +24064,7 @@
 },
 {
 "m": 11,
-"client": "Oud Saudi",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
 "client": "Alifstores",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
-"client": "Sam Edelman",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -28513,6 +28513,269 @@
 "msg": "BLM-75 BLM: Nov-Dec 2025 & Jan-Feb 2026- Performance Marketing - 66,520 AED assigned to 2025 months",
 "inv": "BLM-75",
 "amount": 66519.97
+}
+],
+"pending": [
+{
+"inv": "ADM-04",
+"client": "Admitad International FZ-LLC",
+"date": "2026-01-23",
+"desc": "July 2025 till Jan 2026- Performance Marketing",
+"gross": 74.81,
+"net_aed": 71.25,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "ADM-05",
+"client": "Admitad International FZ-LLC",
+"date": "2026-02-05",
+"desc": "August 2025 till Jan 2026- Performance Marketing",
+"gross": 1134.34,
+"net_aed": 1080.32,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "CHP- 07",
+"client": "New Chic World (HK) Technology Ltd (Chicpoint)",
+"date": "2026-02-09",
+"desc": "December 2025 - January 2026- Performance Marketing",
+"gross": 701.35,
+"net_aed": 667.95,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "LVL-PR-022",
+"client": "Level Shoes- Allied Enterprises LLC",
+"date": "2026-03-23",
+"desc": "Oct-Nov 2025 & Jan 2026 - Performance Marketing",
+"gross": 99505.8,
+"net_aed": 94767.43,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "1396.0",
+"client": "Partnerize- Performance Horizon Group",
+"date": "2026-03-26",
+"desc": "Nov-Dec 2025 & Jan-Feb 2026 - Performance Marketing (iherb Sales)",
+"gross": 10970.83,
+"net_aed": 10448.41,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "1397.0",
+"client": "Partnerize- Performance Horizon Group",
+"date": "2026-04-29",
+"desc": "Feb-Mar 2026 - Performance Marketing (iherb Sales)",
+"gross": 3165.73,
+"net_aed": 3014.98,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "OUN-104",
+"client": "Ounass - Partnerize",
+"date": "2026-05-12",
+"desc": "Nov-Dec 2025 -Jan 2026 - Performance Marketing",
+"gross": 36132.7,
+"net_aed": 34412.1,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "LVL-PR-023",
+"client": "Level Shoes- Allied Enterprises LLC",
+"date": "2026-05-12",
+"desc": "Nov-Dec 2025 & Jan 2026 - Performance Marketing",
+"gross": 98632.52,
+"net_aed": 93935.73,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "SHY-94",
+"client": "AL-shaya - Partnerize",
+"date": "2026-05-12",
+"desc": "Dec 2025 - Jan 2026 - Performance Marketing",
+"gross": 1094.4,
+"net_aed": 1042.29,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "FF-44",
+"client": "Farfetch- Performance Horizon Group",
+"date": "2026-05-12",
+"desc": "Dec 2025 - Jan 2026- Transfer",
+"gross": 5619.44,
+"net_aed": 5619.44,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "LVL-PR-024",
+"client": "Level Shoes- Allied Enterprises LLC",
+"date": "2026-06-22",
+"desc": "Jan & Feb 2026 - Performance Marketing",
+"gross": 34866.89,
+"net_aed": 33206.56,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "SHY-97",
+"client": "AL-shaya - Partnerize",
+"date": "2026-06-22",
+"desc": "Jan - Mar 2026 - Performance Marketing",
+"gross": 585.11,
+"net_aed": 557.25,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "FF-45",
+"client": "Farfetch- Performance Horizon Group",
+"date": "2026-06-22",
+"desc": "Jan & Feb 2026- Transfer",
+"gross": 7139.48,
+"net_aed": 7139.48,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "SQT -14",
+"client": "Squatwolf -Alpha Ecommerce FZ LLC",
+"date": "2026-07-03",
+"desc": "Feb - May 2026- Performance Marketing",
+"gross": 3204.9,
+"net_aed": 3052.29,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "LVL-PR-025",
+"client": "Level Shoes- Allied Enterprises LLC",
+"date": "2026-07-16",
+"desc": "Feb - Mar & Apr 2026 - Performance Marketing",
+"gross": 113529.83,
+"net_aed": 108123.65,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "1400.0",
+"client": "Partnerize- Performance Horizon Group",
+"date": "2026-07-16",
+"desc": "Apr - May 2026 - Performance Marketing (iherb Sales)",
+"gross": 3288.43,
+"net_aed": 3131.84,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "SHY-101",
+"client": "AL-shaya - Partnerize",
+"date": "2026-09-18",
+"desc": "Apr - May 2026 - Performance Marketing",
+"gross": 532.26,
+"net_aed": 506.91,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "LVL-PR-026",
+"client": "Level Shoes- Allied Enterprises LLC",
+"date": "2026-09-18",
+"desc": "Apr - May & Jun 2026 - Performance Marketing",
+"gross": 84309.26,
+"net_aed": 80294.53,
+"source": "no invoice PDF found in Gmail"
+},
+{
+"inv": "FF-47",
+"client": "Farfetch- Performance Horizon Group",
+"date": "2026-09-18",
+"desc": "Mar-May 2026- Transfer",
+"gross": 5305.95,
+"net_aed": 5305.95,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "BLM-75",
+"client": "BLM",
+"date": "2026-09-29",
+"desc": "Nov-Dec 2025 & Jan-Feb 2026- Performance Marketing",
+"gross": 161479.42,
+"net_aed": 153789.92,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "LVL-PR-027",
+"client": "Level Shoes- Allied Enterprises LLC - Partnerize",
+"date": "2026-10-15",
+"desc": "Jun-Jul 2026 - Performance Marketing",
+"gross": 27555.1,
+"net_aed": 26242.95,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "GAP-64",
+"client": "GAP - Partnerize",
+"date": "2026-10-16",
+"desc": "Jan- Apr 2026- Performance Marketing",
+"gross": 2397.04,
+"net_aed": 2282.9,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "MP-71",
+"client": "Mamas & Papas - Partnerize",
+"date": "2026-10-16",
+"desc": "Jan- Apr 2026- Performance Marketing",
+"gross": 15379.36,
+"net_aed": 14647.01,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "BLM-76",
+"client": "BLM - Partnerize",
+"date": "2026-10-16",
+"desc": "Feb- Apr 2026- Performance Marketing",
+"gross": 170602.46,
+"net_aed": 162478.53,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "FF-48",
+"client": "Farfetch- Performance Horizon Group",
+"date": "2026-11-18",
+"desc": "May - July 2026- Transfer",
+"gross": 5668.94,
+"net_aed": 5668.94,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "1403.0",
+"client": "Partnerize- Performance Horizon Group",
+"date": "2026-11-18",
+"desc": "July-September 2026 - Performance Marketing (iherb Sales)",
+"gross": 7082.5,
+"net_aed": 6745.24,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "GAP-65",
+"client": "GAP - Partnerize",
+"date": "2026-11-19",
+"desc": "May- June 2026- Performance Marketing",
+"gross": 1119.3,
+"net_aed": 1066.0,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "MP-72",
+"client": "Mamas & Papas - Partnerize",
+"date": "2026-11-19",
+"desc": "May- June 2026- Performance Marketing",
+"gross": 7422.23,
+"net_aed": 7068.79,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
+},
+{
+"inv": "BLM-77",
+"client": "BLM - Partnerize",
+"date": "2026-11-19",
+"desc": "Apr- May -Jun 2026- Performance Marketing",
+"gross": 127338.5,
+"net_aed": 121274.76,
+"source": "QuickBooks only (Partnerize self-billing, not emailed)"
 }
 ]
 }

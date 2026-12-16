@@ -424,11 +424,19 @@ for mi in range(NM):
                            to_moontech=round(t['variance_mt'] + t['variance_non_mt'] / 2, 2), to_itcan=round(t['variance_non_mt'] / 2, 2),
                            current_moontech=live['moontech']['current']['variances'][mi], current_itcan=live['itcan']['current']['variances'][mi]))
 
+# invoices whose months we could not evidence from the invoice itself (multi-month description, no PDF read)
+pending = []
+for inv in invoices:
+    if inv['cancelled'] or inv.get('override_note'): continue
+    ms, _, _ = parse_months(inv['desc'], inv['date'])
+    if len(ms) > 1 and any(y == 2026 and m <= NM for y, m in ms):
+        pending.append(dict(inv=inv['inv'], client=inv['client'], date=inv['date'], desc=inv['desc'], gross=inv['gross'], net_aed=inv['net_aed'],
+                            source='QuickBooks only (Partnerize self-billing, not emailed)' if 'partnerize' in inv['client'].lower() or 'performance horizon' in inv['client'].lower() or inv['client'] in ('BLM', 'GAP', 'Mamas & Papas') else 'no invoice PDF found in Gmail'))
 data = dict(
     meta=dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), as_of='2026-12-16', months=MON, scope='Jan-Nov 2026', currency='AED (VAT-exclusive)',
               invoices_used=len([i for i in invoices if not i['cancelled']]), rules=__doc__.strip().split('Rules implemented')[1].strip()),
     d5=d5_months, income=income_months, variances=dict(months=var_months, rows=var_rows), bridge=bridge,
-    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, prior_year=prior_year, flags=flags)
+    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, prior_year=prior_year, flags=flags, pending=pending)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(data, open(OUT, 'w'), indent=0, ensure_ascii=False)
 open(OUT.replace('data.json', 'data.js'), 'w').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')
