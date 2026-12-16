@@ -226,7 +226,7 @@ def allot_commission(key, amt, months, inv, partial, share_note):
             if not FULL[key][m]: TRK[key][m] = min(D5[key][m], max(TRK[key][m], INV[key][m]))
         else:
             FULL[key][m] = True; TRK[key][m] = D5[key][m]
-        LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(amt, 2), status=inv['status'], note=tag))
+        LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(amt, 2), status=inv['status'], note=(tag + (' · ' + inv['override_note'] if inv.get('override_note') else '')).strip()))
         return
     # multi-month FIFO
     rem = amt; taken = {}
@@ -244,7 +244,7 @@ def allot_commission(key, amt, months, inv, partial, share_note):
     for m, t in taken.items():
         if t > 0.005:
             LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(t, 2), status=inv['status'],
-                                      note=('FIFO share of multi-month invoice ' + tag).strip()))
+                                      note=('FIFO share of multi-month invoice ' + tag).strip() + (' · ' + inv['override_note'] if inv.get('override_note') else '')))
 
 def allot_roas(key, amt, months, inv, share_note):
     cands = [m for (y, m) in months if y == 2026 and m <= NM]
@@ -267,6 +267,20 @@ def apply_overrides(inv):
         flag('override', f"{inv['inv']} {inv['client']}: description read as '{inv['desc']}' - {o.get('note','')}", inv=inv['inv'])
     return inv
 invoices = [apply_overrides(i) for i in invoices]
+def split_lines(inv):
+    """An override may carry the invoice's own line items ('lines': [{'months':..., 'amount': gross}]) read from the PDF.
+    The invoice is then matched line by line, each line with its own service month(s)."""
+    o = iovr.get(inv['inv'])
+    if not o or 'lines' not in o or (o.get('match_date') and o['match_date'] != inv['date']): return [inv]
+    ratio = inv['net_aed'] / inv['gross'] if inv['gross'] else 1.0
+    out = []
+    for ln in o['lines']:
+        c = dict(inv); c['desc'] = ln['months'] + ' - ' + re.sub(r'(20\d\d|' + MONTH_RX + r'\b|\s-\s|\btill\b|\bto\b)', ' ', inv['desc'].lower()).strip(' -,'); c['gross'] = ln['amount']; c['net_aed'] = round(ln['amount'] * ratio, 2); c['refund_aed'] = 0.0
+        c['override_note'] = 'line item read from the invoice PDF'; out.append(c)
+    if abs(sum(l['amount'] for l in o['lines']) - inv['gross']) > 1: flag('override', f"{inv['inv']}: PDF line items {sum(l['amount'] for l in o['lines']):,.2f} do not add up to the sheet total {inv['gross']:,.2f}", inv=inv['inv'])
+    flag('override', f"{inv['inv']} {inv['client']}: split into {len(out)} line items from the invoice PDF - {o.get('note','')}", inv=inv['inv'])
+    return out
+invoices = [c for i in invoices for c in split_lines(i)]
 def n_months_2026(inv):
     ms, _, _ = parse_months(inv['desc'], inv['date']); return len([1 for y, m in ms if y == 2026 and m <= NM]) + (10 if any(y < 2026 for y, m in ms) else 0)
 # single-month invoices anchor their month; multi-month / prior-year spans fill the remaining open balances afterwards (FIFO)

@@ -1,6 +1,6 @@
 {
 "meta": {
-"generated": "2026-12-16 10:32 UTC",
+"generated": "2026-12-16 23:15 UTC",
 "as_of": "2026-12-16",
 "months": [
 "Jan",
@@ -17,7 +17,7 @@
 ],
 "scope": "Jan-Nov 2026",
 "currency": "AED (VAT-exclusive)",
-"invoices_used": 418,
+"invoices_used": 419,
 "rules": "(Finance rules, Dec 2026):\n  * D5 = client-wise numbers on reporting day. Channel total (Live P&L) - D5 total = plug, split 50/50.\n  * Commission clients: tracked when the service month named in the invoice description is invoiced.\n      - full month invoiced: Tracked = D5, Variance = Invoice - D5 (can be negative)\n      - partial invoice (\"(1-15)\", \"PART-1\", \"(I)\") below D5: Tracked = Invoice, remainder stays Unconfirmed\n      - one invoice for several months: FIFO - oldest open balance first; excess -> last month's variance.\n        Spans that include 2025 months: 2026 months filled FIFO, the excess belongs to 2025 (flagged).\n      - not invoiced: stays Unconfirmed.\n  * ROAS clients (Moon Tech - Entity tab): prepaid; Tracked = D5 once the month ends, Invoice = all invoices\n    for that month (service month from description), refunds reduce Invoice only.\n  * Variances: MT-only rows (ROAS + Ounass) 100% Moontech; others split 50/50 Moontech / ITCAN.\n  * All amounts AED, VAT-exclusive. KSA: SAR incl. 15% VAT -> /1.15 x 0.98. USD/AED pegged 3.6725.\n  * Status 'Unconfirmed' counts as invoiced; cancelled invoices are ignored. Dec-dated invoices for Jan-Nov count."
 },
 "d5": [
@@ -6745,6 +6745,35 @@
 ]
 },
 {
+"client": "VogaCloset",
+"type": "Commission",
+"mt": false,
+"d5": 46959.48,
+"unconfirmed": 0.0,
+"tracked": 46959.48,
+"invoiced": 50695.67,
+"variance": 3736.19,
+"status": "Tracked",
+"lines": [
+{
+"inv": "VOG-72",
+"date": "2026-02-18",
+"desc": "January 2026 - performance marketing (inf payout)",
+"amount": 47712.35,
+"status": "Paid",
+"note": "· line item read from the invoice PDF"
+},
+{
+"inv": "VOG-73",
+"date": "2026-02-23",
+"desc": "January 2026 - Performance Marketing",
+"amount": 2983.32,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Bloomingdales",
 "type": "Commission",
 "mt": false,
@@ -6823,27 +6852,6 @@
 "date": "2026-01-06",
 "desc": "January 2026- Digital Marketing",
 "amount": 28420.0,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "VogaCloset",
-"type": "Commission",
-"mt": false,
-"d5": 46959.48,
-"unconfirmed": 0.0,
-"tracked": 46959.48,
-"invoiced": 2983.32,
-"variance": -43976.16,
-"status": "Tracked",
-"lines": [
-{
-"inv": "VOG-73",
-"date": "2026-02-23",
-"desc": "January 2026 - Performance Marketing",
-"amount": 2983.32,
 "status": "Paid",
 "note": ""
 }
@@ -7851,10 +7859,10 @@
 "d5": 1308398.49,
 "unconfirmed": 23875.77,
 "tracked": 1284522.72,
-"invoiced": 1443801.07,
-"variance": 159278.35,
+"invoiced": 1491513.42,
+"variance": 206990.7,
 "variance_mt": 186407.05,
-"variance_non_mt": -27128.7
+"variance_non_mt": 20583.65
 }
 },
 {
@@ -11844,7 +11852,7 @@
 ]
 },
 {
-"client": "DKNY MT",
+"client": "AIZA",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -11855,9 +11863,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "AYF-01",
-"date": "2026-05-13",
-"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"inv": "AWG - 01",
+"date": "2026-05-25",
+"desc": "May 2026 - Performance Marketing (ROAS Campaign, Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -11886,7 +11894,7 @@
 ]
 },
 {
-"client": "AIZA",
+"client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -11897,9 +11905,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "AWG - 01",
-"date": "2026-05-25",
-"desc": "May 2026 - Performance Marketing (ROAS Campaign, Milestone 1)",
+"inv": "AYF-01",
+"date": "2026-05-13",
+"desc": "May 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -13060,6 +13068,27 @@
 ]
 },
 {
+"client": "ARTE Madrid",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "ARM-01",
+"date": "2026-06-26",
+"desc": "June 2026- Performance Marketing",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Jetour",
 "type": "ROAS",
 "mt": true,
@@ -13095,27 +13124,6 @@
 "inv": "MST - 01",
 "date": "2026-06-04",
 "desc": "June 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "ARTE Madrid",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "ARM-01",
-"date": "2026-06-26",
-"desc": "June 2026- Performance Marketing",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -14100,7 +14108,7 @@
 ]
 },
 {
-"client": "Joli",
+"client": "JustHype",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -14111,8 +14119,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "JOL-01",
-"date": "2026-07-29",
+"inv": "JSH-05",
+"date": "2026-07-08",
+"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Under 500",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "UND-01",
+"date": "2026-07-30",
 "desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -14142,27 +14171,6 @@
 ]
 },
 {
-"client": "JustHype",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "JSH-05",
-"date": "2026-07-08",
-"desc": "July 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "AVANTCHA",
 "type": "ROAS",
 "mt": true,
@@ -14184,27 +14192,6 @@
 ]
 },
 {
-"client": "Under 500",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "UND-01",
-"date": "2026-07-30",
-"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Nysaa Beauty",
 "type": "ROAS",
 "mt": true,
@@ -14218,6 +14205,27 @@
 {
 "inv": "NYS-01",
 "date": "2026-07-27",
+"desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Joli",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "JOL-01",
+"date": "2026-07-29",
 "desc": "July 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -15288,6 +15296,27 @@
 ]
 },
 {
+"client": "Laurus Aroma",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "LAM -01",
+"date": "2026-08-24",
+"desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Metro Brazil MT",
 "type": "ROAS",
 "mt": true,
@@ -15322,27 +15351,6 @@
 {
 "inv": "TAE-01",
 "date": "2026-08-21",
-"desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Laurus Aroma",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "LAM -01",
-"date": "2026-08-24",
 "desc": "August 2026 - Performance Marketing (ROAS Campaign,Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -15919,7 +15927,7 @@
 "desc": "September & October 2026- Influencer Marketing, PART -2",
 "amount": 59823.0,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "FIFO share of multi-month invoice · Per AR note on the cancelled Sep PART-2 invoice: Sep part 2 is included in the Oct invoice. FIFO: Sep open balance first, remainder Oct."
 }
 ]
 },
@@ -16411,27 +16419,6 @@
 "lines": []
 },
 {
-"client": "Skinora",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SKN -01",
-"date": "2026-09-09",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Wheels Bikes",
 "type": "ROAS",
 "mt": true,
@@ -16453,7 +16440,7 @@
 ]
 },
 {
-"client": "Sulinda",
+"client": "Skinora",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -16464,8 +16451,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "SLD -01",
-"date": "2026-09-10",
+"inv": "SKN -01",
+"date": "2026-09-09",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "BOND",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "BOD -01",
+"date": "2026-09-23",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -16495,6 +16503,27 @@
 ]
 },
 {
+"client": "Sulinda",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SLD -01",
+"date": "2026-09-10",
+"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Rite",
 "type": "ROAS",
 "mt": true,
@@ -16508,27 +16537,6 @@
 {
 "inv": "RIT -01",
 "date": "2026-09-27",
-"desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "BOND",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "BOD -01",
-"date": "2026-09-23",
 "desc": "September 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17109,7 +17117,7 @@
 "desc": "September & October 2026- Influencer Marketing, PART -2",
 "amount": 72013.0,
 "status": "Paid",
-"note": "FIFO share of multi-month invoice"
+"note": "FIFO share of multi-month invoice · Per AR note on the cancelled Sep PART-2 invoice: Sep part 2 is included in the Oct invoice. FIFO: Sep open balance first, remainder Oct."
 }
 ]
 },
@@ -17502,7 +17510,7 @@
 "lines": []
 },
 {
-"client": "Airalo MT",
+"client": "Granroselle",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -17513,8 +17521,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "AGP-01",
-"date": "2026-10-26",
+"inv": "GAR -01",
+"date": "2026-10-06",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17544,7 +17552,7 @@
 ]
 },
 {
-"client": "Granroselle",
+"client": "Sobysora",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -17555,8 +17563,29 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "GAR -01",
-"date": "2026-10-06",
+"inv": "SBS-01",
+"date": "2026-10-11",
+"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Airalo MT",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AGP-01",
+"date": "2026-10-26",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -17578,27 +17607,6 @@
 {
 "inv": "NST-01",
 "date": "2026-10-21",
-"desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Sobysora",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SBS-01",
-"date": "2026-10-11",
 "desc": "October 2026- Performance Marketing, ROAS Campaign - Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -18495,7 +18503,7 @@
 "lines": []
 },
 {
-"client": "Slope Roastery",
+"client": "Oud Saudi",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18506,8 +18514,8 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "SLR-01",
-"date": "2026-11-02",
+"inv": "OUS-01",
+"date": "2026-11-17",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -18537,27 +18545,6 @@
 ]
 },
 {
-"client": "Sam Edelman",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AYF -06",
-"date": "2026-11-05",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Claragroup",
 "type": "ROAS",
 "mt": true,
@@ -18571,27 +18558,6 @@
 {
 "inv": "CLA-01",
 "date": "2026-11-03",
-"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Oud Saudi",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "OUS-01",
-"date": "2026-11-17",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -18634,6 +18600,48 @@
 {
 "inv": "RSC-01",
 "date": "2026-11-30",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sam Edelman",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AYF -06",
+"date": "2026-11-05",
+"desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Slope Roastery",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SLR-01",
+"date": "2026-11-02",
 "desc": "November 2026- Performance Marketing (ROAS Campaign - Milestone 1)",
 "amount": 3672.5,
 "status": "Paid",
@@ -19128,13 +19136,13 @@
 "months": [
 {
 "m": "Jan",
-"invoiced": 1443801.07,
+"invoiced": 1491513.42,
 "tracked": 1284522.72,
-"variance": 159278.35,
+"variance": 206990.7,
 "variance_mt": 186407.05,
-"variance_non_mt": -27128.7,
-"to_moontech": 172842.7,
-"to_itcan": -13564.35,
+"variance_non_mt": 20583.65,
+"to_moontech": 196698.88,
+"to_itcan": 10291.83,
 "current_moontech": 182562.0,
 "current_itcan": -3721.0
 },
@@ -19289,6 +19297,15 @@
 },
 {
 "m": 1,
+"client": "VogaCloset",
+"type": "Commission",
+"mt": false,
+"invoiced": 50695.67,
+"tracked": 46959.48,
+"variance": 3736.19
+},
+{
+"m": 1,
 "client": "Bloomingdales",
 "type": "Commission",
 "mt": false,
@@ -19322,15 +19339,6 @@
 "invoiced": 28420.0,
 "tracked": 28420.0,
 "variance": 0.0
-},
-{
-"m": 1,
-"client": "VogaCloset",
-"type": "Commission",
-"mt": false,
-"invoiced": 2983.32,
-"tracked": 46959.48,
-"variance": -43976.16
 },
 {
 "m": 1,
@@ -21098,7 +21106,7 @@
 },
 {
 "m": 5,
-"client": "DKNY MT",
+"client": "AIZA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21116,7 +21124,7 @@
 },
 {
 "m": 5,
-"client": "AIZA",
+"client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21521,6 +21529,15 @@
 },
 {
 "m": 6,
+"client": "ARTE Madrid",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 6,
 "client": "Jetour",
 "type": "ROAS",
 "mt": true,
@@ -21531,15 +21548,6 @@
 {
 "m": 6,
 "client": "Maison Safqa",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 6,
-"client": "ARTE Madrid",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21881,34 +21889,7 @@
 },
 {
 "m": 7,
-"client": "Joli",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "Reefi",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
 "client": "JustHype",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "AVANTCHA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -21926,7 +21907,34 @@
 },
 {
 "m": 7,
+"client": "Reefi",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "AVANTCHA",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
 "client": "Nysaa Beauty",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "Joli",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22313,6 +22321,15 @@
 },
 {
 "m": 8,
+"client": "Laurus Aroma",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 8,
 "client": "Metro Brazil MT",
 "type": "ROAS",
 "mt": true,
@@ -22323,15 +22340,6 @@
 {
 "m": 8,
 "client": "The Ayurveda Experience",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 8,
-"client": "Laurus Aroma",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22763,15 +22771,6 @@
 },
 {
 "m": 9,
-"client": "Skinora",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 9,
 "client": "Wheels Bikes",
 "type": "ROAS",
 "mt": true,
@@ -22781,7 +22780,16 @@
 },
 {
 "m": 9,
-"client": "Sulinda",
+"client": "Skinora",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 9,
+"client": "BOND",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22799,7 +22807,7 @@
 },
 {
 "m": 9,
-"client": "Rite",
+"client": "Sulinda",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22808,7 +22816,7 @@
 },
 {
 "m": 9,
-"client": "BOND",
+"client": "Rite",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23159,7 +23167,7 @@
 },
 {
 "m": 10,
-"client": "Airalo MT",
+"client": "Granroselle",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23177,7 +23185,16 @@
 },
 {
 "m": 10,
-"client": "Granroselle",
+"client": "Sobysora",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 10,
+"client": "Airalo MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23187,15 +23204,6 @@
 {
 "m": 10,
 "client": "Nutrili",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 10,
-"client": "Sobysora",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23456,7 +23464,7 @@
 },
 {
 "m": 11,
-"client": "Slope Roastery",
+"client": "Oud Saudi",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23474,25 +23482,7 @@
 },
 {
 "m": 11,
-"client": "Sam Edelman",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
 "client": "Claragroup",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
-"client": "Oud Saudi",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23511,6 +23501,24 @@
 {
 "m": 11,
 "client": "Reskincare",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Sam Edelman",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Slope Roastery",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23761,10 +23769,10 @@
 },
 "channel_total": 1006552.0,
 "plug": 2357.76,
-"variances_split": -13564.35,
+"variances_split": 10291.83,
 "variances_mt": 186407.05,
-"variances": 172842.7,
-"sales": 1177036.95,
+"variances": 196698.88,
+"sales": 1200893.12,
 "costs": {
 "INF MP": 95179.0,
 "Cost Plus": 29780.0,
@@ -23777,8 +23785,8 @@
 "Unassigned Cost (50%)": 1782.0
 },
 "cost_total": 625265.0,
-"gross_profit": 551771.95,
-"gpm": 0.4688,
+"gross_profit": 575628.12,
+"gpm": 0.4793,
 "current_sales": 1189114.0,
 "current_variances": 182562.0,
 "current_gp": 563849.0
@@ -24116,10 +24124,10 @@
 },
 "channel_total": 306562.0,
 "plug": 2357.76,
-"variances_split": -13564.35,
+"variances_split": 10291.83,
 "variances_mt": 0.0,
-"variances": -13564.35,
-"sales": 290639.9,
+"variances": 10291.83,
+"sales": 314496.07,
 "costs": {
 "MARS (Code 71/ Coupon Rush)": 26732.0,
 "CPX": 65432.0,
@@ -24128,8 +24136,8 @@
 "Unassigned Cost (50%)": 1782.0
 },
 "cost_total": 100102.0,
-"gross_profit": 190537.9,
-"gpm": 0.6556,
+"gross_profit": 214394.07,
+"gpm": 0.6817,
 "current_sales": 302841.0,
 "current_variances": -3721.0,
 "current_gp": 202739.0
@@ -27325,9 +27333,9 @@
 {
 "inv": "VOG-72",
 "client": "Vogacloset",
-"desc": "December 2025 - January 2026 Performance Marketing (Inf Payout)",
-"amount": 67053.57,
-"note": "span includes 2025 months: 2026 months filled at D5 (FIFO), remainder assigned to 2025"
+"desc": "December 2025 - performance marketing (inf payout)",
+"amount": 19341.22,
+"note": "2025 service month(s) only"
 },
 {
 "inv": "EYE-38",
@@ -27606,8 +27614,18 @@
 "flags": [
 {
 "kind": "override",
+"msg": "VOG-72 Vogacloset: description read as 'December 2025 - January 2026 Performance Marketing (Inf Payout)' - Invoice PDF (email 18 Feb 2026) has two lines: Dec 2025 INF payout 19,341.22 and Jan 2026 INF payout 47,712.35. INF payout = performance generated by influencers, not FF.",
+"inv": "VOG-72"
+},
+{
+"kind": "override",
 "msg": "LVL-108 Level Shoes- Allied Enterprises LLC: description read as 'September & October 2026- Influencer Marketing, PART -2' - Per AR note on the cancelled Sep PART-2 invoice: Sep part 2 is included in the Oct invoice. FIFO: Sep open balance first, remainder Oct.",
 "inv": "LVL-108"
+},
+{
+"kind": "override",
+"msg": "VOG-72 Vogacloset: split into 2 line items from the invoice PDF - Invoice PDF (email 18 Feb 2026) has two lines: Dec 2025 INF payout 19,341.22 and Jan 2026 INF payout 47,712.35. INF payout = performance generated by influencers, not FF.",
+"inv": "VOG-72"
 },
 {
 "kind": "refund",
@@ -27722,12 +27740,6 @@
 "msg": "CHP- 07 New Chic World (HK) Technology Ltd (Chicpoint): December 2025 - January 2026- Performance Marketing - 668 AED assigned to 2025 months",
 "inv": "CHP- 07",
 "amount": 667.95
-},
-{
-"kind": "prior",
-"msg": "VOG-72 Vogacloset: December 2025 - January 2026 Performance Marketing (Inf Payout) - 67,054 AED assigned to 2025 months",
-"inv": "VOG-72",
-"amount": 67053.57
 },
 {
 "kind": "prior",
