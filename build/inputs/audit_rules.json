@@ -3,8 +3,21 @@
   "Thresholds for the 'Unusual variances' list on the Ledger audit tab. A client-month is flagged when |Invoice - Tracked| >= min_abs AND |variance| >= min_pct of Tracked (or Tracked is 0 and the invoice alone exceeds min_abs).",
   "Per-client overrides for clients with a known, deliberate buffer: Ounass performance is tracked ~150k below what the client reports and generally outperforms tracking by a further 100-150k a month, so a positive variance up to 'max_pos' is normal; any negative variance is unusual."
  ],
- "default": {"min_abs": 25000, "min_pct": 0.4},
+ "default": {
+  "min_abs": 25000,
+  "min_pct": 0.4
+ },
  "clients": {
-  "Ounass (Perf)": {"max_pos": 400000, "min_neg": -1, "note": "deliberate 150k tracking buffer + typical 100-150k monthly outperformance (higher cancellation rate assumed in tracking)"}
+  "Ounass (Perf)": {
+   "max_pos": 400000,
+   "min_neg": -1,
+   "note": "deliberate 150k tracking buffer + typical 100-150k monthly outperformance (higher cancellation rate assumed in tracking)"
+  }
+ },
+ "lookout": {
+  "cumulative_variance": 30000,
+  "uncollected_after_days": 60,
+  "uncollected_min": 5000,
+  "_doc": "Look out page: flag a client when its Jan-Nov variance (collected vs tracked) exceeds cumulative_variance in either direction, and when a tracked month ended more than uncollected_after_days ago with more than uncollected_min still unconfirmed."
  }
 }

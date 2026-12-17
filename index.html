@@ -38,6 +38,7 @@ tr.sub td{color:var(--muted);background:var(--row)}
 tr.head td{font-weight:600;background:#eef1f5}
 tr.click{cursor:pointer}
 tr.click:hover td{background:#f1f6fd}
+tr.sel td{background:#e8f0fb}
 .neg{color:var(--bad)}.pos{color:var(--good)}
 .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
 .tag.mt{border-color:#b9d3f3;color:#1e5fb0;background:#eef5fd}
@@ -76,7 +77,7 @@ const cls = v => Math.round(v) < 0 ? 'neg' : '';
 const pct = v => (v * 100).toFixed(1) + '%';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sum = (a, f) => a.reduce((s, x) => s + (f ? f(x) : x), 0);
-const TABS = [['d5', 'D5 Numbers'], ['income', 'Consolidated income sheet'], ['var', 'Variances 2026'], ['pnl', 'P&L to Gross Profit'], ['model', 'Moontech revenue model'], ['notes', 'Rules & review'], ['audit', 'Ledger audit']];
+const TABS = [['d5', 'D5 Numbers'], ['income', 'Consolidated income sheet'], ['var', 'Variances 2026'], ['look', 'Look out'], ['pnl', 'P&L to Gross Profit'], ['model', 'Moontech revenue model'], ['notes', 'Rules & review'], ['audit', 'Ledger audit']];
 let state = { tab: 'd5', m: NM - 1, q: '', mt: 'all', open: {} };
 document.getElementById('asof').textContent = `Jan–Nov 2026 · AED, VAT-exclusive · ledgers read ${D.meta.as_of} · built ${D.meta.generated}`;
 
@@ -103,6 +104,7 @@ function monthPills(withYtd) {
   return `<div class="pills">${MON.map((m, i) => `<button class="${state.m === i ? 'on' : ''}" onclick="setM(${i})">${m}</button>`).join('')}${withYtd ? `<button class="${state.m === -1 ? 'on' : ''}" onclick="setM(-1)">YTD</button>` : ''}</div>`;
 }
 function setM(i) { state.m = i; render(); }
+function pickMonth(i) { state.m = i; render(); const el = document.getElementById('varclients'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function setQ(v) { state.q = v.toLowerCase(); render(true); }
 function setMt(v) { state.mt = v; render(); }
 const tag = r => (r.type === 'ROAS' ? '<span class="tag roas">ROAS</span>' : '') + (r.mt && r.type !== 'ROAS' ? '<span class="tag mt">MT only</span>' : '');
@@ -177,11 +179,11 @@ function viewVar() {
   return `<div class="card"><h2>Variances 2026 — one page</h2>
   <p class="note">Invoice vs Tracked by month. Moontech-only rows (ROAS clients + Ounass) flow 100% to Moontech; every other client's variance is split 50/50 between Moontech and ITCAN (CPX & MARS). "Live sheet" columns show what the current P&L carries.</p>
   <div class="scroll" style="max-height:none"><table><thead><tr><th class="l">Month</th><th>Invoiced</th><th>Tracked</th><th>Variance</th><th>of which MT-only</th><th>of which shared</th><th>→ Moontech</th><th>→ ITCAN</th><th class="muted">Live sheet Moontech</th><th class="muted">Live sheet ITCAN</th><th>Δ Moontech</th><th>Δ ITCAN</th></tr></thead><tbody>
-  ${V.map(v => `<tr><td class="l">${v.m}</td><td>${fmt(v.invoiced)}</td><td>${fmt(v.tracked)}</td><td class="${cls(v.variance)}"><b>${fmt(v.variance)}</b></td><td class="${cls(v.variance_mt)}">${fmt(v.variance_mt)}</td><td class="${cls(v.variance_non_mt)}">${fmt(v.variance_non_mt)}</td><td class="${cls(v.to_moontech)}">${fmt(v.to_moontech)}</td><td class="${cls(v.to_itcan)}">${fmt(v.to_itcan)}</td><td class="muted">${fmt(v.current_moontech)}</td><td class="muted">${fmt(v.current_itcan)}</td><td class="${cls(v.to_moontech - v.current_moontech)}">${fmt(v.to_moontech - v.current_moontech)}</td><td class="${cls(v.to_itcan - v.current_itcan)}">${fmt(v.to_itcan - v.current_itcan)}</td></tr>`).join('')}
+  ${V.map((v, i) => `<tr class="click ${state.m === i ? 'sel' : ''}" onclick="pickMonth(${i})" title="Show the clients behind this month"><td class="l"><b>${v.m}</b></td><td>${fmt(v.invoiced)}</td><td>${fmt(v.tracked)}</td><td class="${cls(v.variance)}"><b>${fmt(v.variance)}</b></td><td class="${cls(v.variance_mt)}">${fmt(v.variance_mt)}</td><td class="${cls(v.variance_non_mt)}">${fmt(v.variance_non_mt)}</td><td class="${cls(v.to_moontech)}">${fmt(v.to_moontech)}</td><td class="${cls(v.to_itcan)}">${fmt(v.to_itcan)}</td><td class="muted">${fmt(v.current_moontech)}</td><td class="muted">${fmt(v.current_itcan)}</td><td class="${cls(v.to_moontech - v.current_moontech)}">${fmt(v.to_moontech - v.current_moontech)}</td><td class="${cls(v.to_itcan - v.current_itcan)}">${fmt(v.to_itcan - v.current_itcan)}</td></tr>`).join('')}
   <tr class="total"><td class="l">YTD</td><td>${fmt(tot('invoiced'))}</td><td>${fmt(tot('tracked'))}</td><td class="${cls(tot('variance'))}">${fmt(tot('variance'))}</td><td>${fmt(tot('variance_mt'))}</td><td>${fmt(tot('variance_non_mt'))}</td><td>${fmt(tot('to_moontech'))}</td><td>${fmt(tot('to_itcan'))}</td><td class="muted">${fmt(tot('current_moontech'))}</td><td class="muted">${fmt(tot('current_itcan'))}</td><td class="${cls(tot('to_moontech') - tot('current_moontech'))}">${fmt(tot('to_moontech') - tot('current_moontech'))}</td><td class="${cls(tot('to_itcan') - tot('current_itcan'))}">${fmt(tot('to_itcan') - tot('current_itcan'))}</td></tr>
   </tbody></table></div>
   <div style="margin-top:16px">${barChart('vchart', MON, [V.map(v => v.to_moontech), V.map(v => v.to_itcan)], ['#257de0', '#f47230'], ['Variance to Moontech', 'Variance to ITCAN'])}</div></div>
-  <div class="card"><h2>Variances by client</h2><p class="note">Invoice − Tracked per client. Pick a month or YTD.</p>
+  <div class="card" id="varclients"><h2>Where ${state.m >= 0 ? MON[state.m] + ' 2026' : 'YTD'} variances come from</h2><p class="note">Invoice − Tracked per client for the month selected above (click a month row, or use the pills). Moontech-only rows carry 100% to Moontech; the rest is split 50/50.</p>
   <div class="toolbar">${monthPills(true)}<input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"></div>
   <div class="scroll"><table><thead><tr><th class="l">Client</th><th class="l">Type</th><th>Invoiced</th><th>Tracked</th><th>Variance</th><th>→ Moontech</th><th>→ ITCAN</th></tr></thead><tbody>
   ${cl.map(r => `<tr><td class="l">${esc(r.client)}${tag(r)}</td><td class="l muted">${r.type}</td><td>${fmt(r.invoiced)}</td><td>${fmt(r.tracked)}</td><td class="${cls(r.variance)}"><b>${fmt(r.variance)}</b></td><td class="${cls(r.variance)}">${fmt(r.mt ? r.variance : r.variance / 2)}</td><td class="${cls(r.variance)}">${fmt(r.mt ? 0 : r.variance / 2)}</td></tr>`).join('')}
@@ -238,6 +240,20 @@ function viewModel() {
   </tbody></table></div></div>`;
 }
 
+// ---------------- 6b. look out
+function viewLook() {
+  const L = (D.audit && D.audit.lookout) || []; const cum = L.filter(x => x.kind.startsWith('Cumulative')); const unc = L.filter(x => x.kind.startsWith('Tracked'));
+  const row = x => `<tr><td class="l">${esc(x.client)}${x.type === 'ROAS' ? '<span class="tag roas">ROAS</span>' : ''}</td><td>${fmt(x.tracked)}</td><td>${fmt(x.invoiced)}</td><td class="${cls(x.amount)}"><b>${fmt(x.amount)}</b></td><td class="l muted" style="white-space:normal">${esc(x.detail)}</td></tr>`;
+  return `<div class="card"><h2>Look out</h2>
+  <p class="note"><b>Objective (locked):</b> collect what we track, and post what we track accurately. Month-to-month irregularities that net out over the year (e.g. Bloomingdales Apr/May) are fine; this page lists only where the objective is not being met. Thresholds in <code>build/inputs/audit_rules.json</code>: cumulative variance ≥ 30k in either direction; tracked months older than 60 days with more than 5k still unbilled. Ounass performance is exempt from the cumulative test (deliberate buffer) unless it turns negative.</p></div>
+  <div class="card"><h2>Cumulative variance above 30k — collected ≠ tracked (${cum.length} clients)</h2>
+  <p class="note">Positive = we collected more than we tracked (tracking too prudent or billing above validations); negative = we collected less than we tracked (posting too high, or cancellations/discounts at validation).</p>
+  <div class="scroll"><table><thead><tr><th class="l">Client</th><th>Tracked YTD</th><th>Invoiced YTD</th><th>Variance YTD</th><th class="l">By month</th></tr></thead><tbody>${cum.map(row).join('')}</tbody></table></div></div>
+  <div class="card"><h2>Tracked but not collected (${unc.length} clients · ${fmt(sum(unc, x => x.amount))} AED)</h2>
+  <p class="note">Revenue booked on reporting day for months that ended more than 60 days ago and still have no invoice against them. Either the invoice is late, or the posting should not have been made.</p>
+  <div class="scroll"><table><thead><tr><th class="l">Client</th><th>Tracked YTD</th><th>Invoiced YTD</th><th>Unbilled (aged)</th><th class="l">Months</th></tr></thead><tbody>${unc.map(row).join('')}</tbody></table></div></div>`;
+}
+
 // ---------------- 7. ledger audit
 function viewAudit() {
   const A = D.audit || { sheet_vs_ledger: [], vat: [], excluded: [] }; const S = A.sheet_vs_ledger;
@@ -274,7 +290,7 @@ function viewNotes() {
 }
 
 function render(keep) {
-  nav(); const v = { d5: viewD5, income: viewIncome, var: viewVar, pnl: viewPnl, model: viewModel, notes: viewNotes, audit: viewAudit }[state.tab]();
+  nav(); const v = { d5: viewD5, income: viewIncome, var: viewVar, pnl: viewPnl, model: viewModel, notes: viewNotes, audit: viewAudit, look: viewLook }[state.tab]();
   const el = document.getElementById('view'); const sc = keep ? el.querySelector('.scroll')?.scrollTop : 0; const active = document.activeElement; const isSearch = active && active.classList.contains('search'); const pos = isSearch ? active.selectionStart : 0;
   el.innerHTML = v; if (keep) { const s = el.querySelector('.scroll'); if (s) s.scrollTop = sc || 0; if (isSearch) { const i = el.querySelector('.search'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 }

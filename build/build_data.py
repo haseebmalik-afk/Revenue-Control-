@@ -506,6 +506,30 @@ for mi, mm in enumerate(income_months):
         unusual.append(dict(m=MON[mi], client=r['client'], type=r['type'], d5=r['d5'], tracked=t, invoiced=i, variance=v, pct=(v / t if t else None), why=why, note=''))
 unusual.sort(key=lambda x: -abs(x['variance']))
 audit['unusual'] = unusual
+# ---------------- Look out: are we collecting what we track, and posting what we track?
+LOOK_CUM = arules.get('lookout', {}).get('cumulative_variance', 30000)
+LOOK_AGE_DAYS = arules.get('lookout', {}).get('uncollected_after_days', 60)
+LOOK_MIN_UNC = arules.get('lookout', {}).get('uncollected_min', 5000)
+asof = dt.date(2026, 12, 16)
+lookout = []
+byc = defaultdict(lambda: dict(tracked=0.0, invoiced=0.0, variance=0.0, d5=0.0, months=[], unc=[], type='', mt=False))
+for mi, mm in enumerate(income_months):
+    for r in mm['rows']:
+        c = byc[r['client']]; c['type'] = r['type']; c['mt'] = r['mt']
+        for k in ('tracked', 'invoiced', 'variance', 'd5'): c[k] += r[k]
+        if abs(r['variance']) > 0.5: c['months'].append((MON[mi], round(r['variance'])))
+        m_end = dt.date(2026, mi + 1, 1) + dt.timedelta(days=32); m_end = m_end.replace(day=1) - dt.timedelta(days=1)
+        if r['unconfirmed'] > LOOK_MIN_UNC and (asof - m_end).days > LOOK_AGE_DAYS: c['unc'].append((MON[mi], round(r['unconfirmed']), (asof - m_end).days))
+for client, c in byc.items():
+    rule = arules['clients'].get(client)
+    if (abs(c['variance']) >= LOOK_CUM and not rule) or (rule and c['variance'] < rule.get('min_neg', 0)):
+        lookout.append(dict(kind='Cumulative variance above threshold', client=client, type=c['type'], amount=round(c['variance'], 2), tracked=round(c['tracked'], 2), invoiced=round(c['invoiced'], 2),
+                            detail=('collected MORE than tracked' if c['variance'] > 0 else 'collected LESS than tracked') + ' - by month: ' + ', '.join(f"{m} {v:+,}" for m, v in c['months'])))
+    if c['unc']:
+        lookout.append(dict(kind='Tracked but not collected', client=client, type=c['type'], amount=round(sum(v for _, v, _ in c['unc']), 2), tracked=round(c['tracked'], 2), invoiced=round(c['invoiced'], 2),
+                            detail='months ended more than %d days ago with no invoice: ' % LOOK_AGE_DAYS + ', '.join(f"{m} {v:,} ({d}d)" for m, v, d in c['unc'])))
+lookout.sort(key=lambda x: (x['kind'], -abs(x['amount'])))
+audit['lookout'] = lookout
 vt = defaultdict(lambda: dict(n=0, net=0.0, vat=defaultdict(float), entity=set()))
 for i in invoices:
     if i['cancelled'] or i.get('kind') == 'creditmemo': continue
