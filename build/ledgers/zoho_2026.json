@@ -1,0 +1,590 @@
+[
+ {
+  "num": "1179",
+  "date": "2026-01-06",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1180",
+  "date": "2026-01-08",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 34344.72,
+  "sub": 29864.97,
+  "tax": 4479.75,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nNovember 2025",
+    "amt": 29864.97,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1181",
+  "date": "2026-01-28",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "overdue",
+  "total": 19085.54,
+  "sub": 16596.12,
+  "tax": 2489.42,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nDecember 2025",
+    "amt": 16596.12,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1182",
+  "date": "2026-02-03",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1184",
+  "date": "2026-03-02",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 22004.64,
+  "sub": 19134.47,
+  "tax": 2870.17,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nJanuary 2026",
+    "amt": 19134.47,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1183",
+  "date": "2026-03-02",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1185",
+  "date": "2026-04-01",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "overdue",
+  "total": 22151.17,
+  "sub": 19261.89,
+  "tax": 2889.28,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nFebruary 2026",
+    "amt": 19261.89,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1186",
+  "date": "2026-04-01",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1187",
+  "date": "2026-04-21",
+  "cust": "Sahseh Digital Marketing LLC",
+  "status": "paid",
+  "total": 63353.03,
+  "sub": 55089.59,
+  "tax": 8263.44,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "G Suite Basic\nجي-سليب بيسك\nDecember 2023,2024 & 2025",
+    "amt": 55089.59,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1188",
+  "date": "2026-04-28",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 52671.52,
+  "sub": 45801.32,
+  "tax": 6870.2,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nMarch 2026",
+    "amt": 45801.32,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1189",
+  "date": "2026-05-01",
+  "cust": "Manassah Trading LTD",
+  "status": "paid",
+  "total": 4466.99,
+  "sub": 3884.34,
+  "tax": 582.65,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Google Workspace Business Starter\nJanuary 2023 till December 2025",
+    "amt": 3884.34,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1190",
+  "date": "2026-05-04",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1191",
+  "date": "2026-05-06",
+  "cust": "Sa'ed Establishment to Provide Meals",
+  "status": "overdue",
+  "total": 1900.95,
+  "sub": 1653.0,
+  "tax": 247.95,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Sales \n مبيعات\nGoogle Workspace Business Starter \nJanuary 2023 till December 2025",
+    "amt": 1653.0,
+    "taxp": 15,
+    "name": ""
+   }
+  ]
+ },
+ {
+  "num": "1193",
+  "date": "2026-05-06",
+  "cust": "Manassah Trading LTD",
+  "status": "paid",
+  "total": 696.85,
+  "sub": 605.96,
+  "tax": 90.89,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Google Workspace Business Starter\nJanuary 2026 till April 2026",
+    "amt": 605.96,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1192",
+  "date": "2026-05-06",
+  "cust": "Sahseh Digital Marketing LLC",
+  "status": "paid",
+  "total": 13177.62,
+  "sub": 11458.8,
+  "tax": 1718.82,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "G Suite Basic\nجي-سليب بيسك\nJanuary - April 2026",
+    "amt": 11458.8,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1194",
+  "date": "2026-05-07",
+  "cust": "Sa'ed Establishment to Provide Meals",
+  "status": "overdue",
+  "total": 278.75,
+  "sub": 242.39,
+  "tax": 36.36,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Sales \n مبيعات\nGoogle Workspace Business Starter \nJanuary 2026 till April 2026",
+    "amt": 242.39,
+    "taxp": 15,
+    "name": ""
+   }
+  ]
+ },
+ {
+  "num": "1195",
+  "date": "2026-06-02",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1198",
+  "date": "2026-07-01",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 22347.95,
+  "sub": 19433.0,
+  "tax": 2914.95,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nMay 2026",
+    "amt": 19433.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1197",
+  "date": "2026-07-01",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 31025.99,
+  "sub": 26979.12,
+  "tax": 4046.87,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nApril 2026",
+    "amt": 26979.12,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1196",
+  "date": "2026-07-01",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1199",
+  "date": "2026-08-04",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 5867.35,
+  "sub": 5102.04,
+  "tax": 765.31,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nCoupon Rush - Bundled Basic Pacakage -MARS\nAugust 2026",
+    "amt": 5102.04,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1200",
+  "date": "2026-08-04",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1201",
+  "date": "2026-08-12",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 21889.88,
+  "sub": 19034.68,
+  "tax": 2855.2,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nJune 2026",
+    "amt": 19034.68,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1203",
+  "date": "2026-09-02",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "paid",
+  "total": 20223.42,
+  "sub": 17585.58,
+  "tax": 2637.84,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nJuly 2026",
+    "amt": 17585.58,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1202",
+  "date": "2026-09-02",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1204",
+  "date": "2026-09-28",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "overdue",
+  "total": 29196.58,
+  "sub": 25388.33,
+  "tax": 3808.25,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nAugust 2026",
+    "amt": 25388.33,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1205",
+  "date": "2026-10-01",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1206",
+  "date": "2026-10-28",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "overdue",
+  "total": 19896.87,
+  "sub": 17301.63,
+  "tax": 2595.24,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nSeptember 2026",
+    "amt": 17301.63,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1207",
+  "date": "2026-11-02",
+  "cust": "Emkan Finance Co.",
+  "status": "paid",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ },
+ {
+  "num": "1208",
+  "date": "2026-11-17",
+  "cust": "Sahseh Digital Marketing LLC",
+  "status": "paid",
+  "total": 11500.0,
+  "sub": 10000.0,
+  "tax": 1500.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Hackathon Project\nمشروع هاكاثون\nNovember 2026",
+    "amt": 10000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1210",
+  "date": "2026-12-01",
+  "cust": "Mumzworld Arabia Company for Business Services",
+  "status": "overdue",
+  "total": 5821.32,
+  "sub": 5062.02,
+  "tax": 759.3,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "Performance Marketing\nOctober 2026",
+    "amt": 5062.02,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ]
+ },
+ {
+  "num": "1209",
+  "date": "2026-12-01",
+  "cust": "Emkan Finance Co.",
+  "status": "overdue",
+  "total": 33350.0,
+  "sub": 29000.0,
+  "tax": 4350.0,
+  "cur": "SAR",
+  "lines": [
+   {
+    "desc": "(recurring - Digital Marketing fixed fee, service month = invoice month)",
+    "amt": 29000.0,
+    "taxp": 15,
+    "name": "Sales"
+   }
+  ],
+  "assumed": true
+ }
+]

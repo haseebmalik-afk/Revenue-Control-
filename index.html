@@ -76,9 +76,9 @@ const cls = v => Math.round(v) < 0 ? 'neg' : '';
 const pct = v => (v * 100).toFixed(1) + '%';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sum = (a, f) => a.reduce((s, x) => s + (f ? f(x) : x), 0);
-const TABS = [['d5', 'D5 Numbers'], ['income', 'Consolidated income sheet'], ['var', 'Variances 2026'], ['pnl', 'P&L to Gross Profit'], ['model', 'Moontech revenue model'], ['notes', 'Rules & review']];
+const TABS = [['d5', 'D5 Numbers'], ['income', 'Consolidated income sheet'], ['var', 'Variances 2026'], ['pnl', 'P&L to Gross Profit'], ['model', 'Moontech revenue model'], ['notes', 'Rules & review'], ['audit', 'Ledger audit']];
 let state = { tab: 'd5', m: NM - 1, q: '', mt: 'all', open: {} };
-document.getElementById('asof').textContent = `Jan–Nov 2026 · AED, VAT-exclusive · receivables as of ${D.meta.as_of} · built ${D.meta.generated}`;
+document.getElementById('asof').textContent = `Jan–Nov 2026 · AED, VAT-exclusive · ledgers read ${D.meta.as_of} · built ${D.meta.generated}`;
 
 function nav() {
   document.getElementById('nav').innerHTML = TABS.map(([k, n]) => `<button class="${state.tab === k ? 'on' : ''}" onclick="go('${k}')">${n}</button>`).join('');
@@ -142,7 +142,7 @@ function viewIncome() {
   const shown = rows.filter(r => matchQ(r.client) && (state.mt === 'all' || (state.mt === 'mt' ? r.mt : !r.mt)));
   const line = (l, i) => `<tr class="lines"><td></td><td class="l" colspan="3">${l.mon ? '<b>' + l.mon + '</b> · ' : ''}${esc(l.inv)} · ${esc(l.date || '')} · ${esc(l.desc)}${l.note ? ' <i>— ' + esc(l.note) + '</i>' : ''}</td><td colspan="3" class="l muted">${esc(l.status)}</td><td class="${cls(l.amount)}">${fmt(l.amount)}</td><td></td><td></td></tr>`;
   return `<div class="card"><h2>Consolidated income sheet as of today · ${label}</h2>
-  <p class="note">D5 adjusted for everything invoiced since (receivables tabs 2026, KSA-Entity, Moon Tech-Entity). Unconfirmed + Tracked always equals D5; Variance = Invoice − Tracked. Click a row to see the invoices behind it.</p>
+  <p class="note">D5 adjusted for everything invoiced since, read line by line from QuickBooks (ITCAN UAE, Al Taathir UAE, Moontech) and Zoho Books (ITCAN KSA). Unconfirmed + Tracked always equals D5; Variance = Invoice − Tracked. Click a row to see the invoices behind it.</p>
   <div class="toolbar">${monthPills(true)}<input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"><select onchange="setMt(this.value)"><option value="all" ${state.mt==='all'?'selected':''}>All clients</option><option value="mt" ${state.mt==='mt'?'selected':''}>Moontech-only (ROAS + Ounass)</option><option value="non" ${state.mt==='non'?'selected':''}>Shared 50/50 clients</option></select><span class="muted small">${shown.length} rows</span></div>
   <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Client</th><th class="l">Type</th><th class="l">Status</th><th>D5</th><th>Unconfirmed</th><th>Tracked</th><th>Invoiced</th><th>Variance</th><th>Var. to Moontech</th><th>Var. to ITCAN</th></tr></thead><tbody>
   ${shown.map((r, i) => { const id = label + '|' + r.client; const open = state.open[id]; return `<tr class="click" onclick="toggle('${esc(id).replace(/'/g, "\\'")}')"><td class="l muted">${i + 1}</td><td class="l">${esc(r.client)}${tag(r)}</td><td class="l muted">${r.type}</td><td class="l muted">${r.status}</td><td>${fmt(r.d5)}</td><td>${fmt(r.unconfirmed)}</td><td>${fmt(r.tracked)}</td><td>${fmt(r.invoiced)}</td><td class="${cls(r.variance)}"><b>${fmt(r.variance)}</b></td><td class="${cls(r.variance)}">${fmt(r.mt ? r.variance : r.variance / 2)}</td><td class="${cls(r.variance)}">${fmt(r.mt ? 0 : r.variance / 2)}</td></tr>${open ? (r.lines.length ? r.lines.map(line).join('') : '<tr class="lines"><td></td><td class="l" colspan="10">No invoice for this month yet.</td></tr>') : ''}`; }).join('')}
@@ -238,15 +238,31 @@ function viewModel() {
   </tbody></table></div></div>`;
 }
 
+// ---------------- 7. ledger audit
+function viewAudit() {
+  const A = D.audit || { sheet_vs_ledger: [], vat: [], excluded: [] }; const S = A.sheet_vs_ledger;
+  const kinds = ['Not in receivables sheet', 'Amount differs', 'VAT treatment differs', 'In sheet, not in ledger'];
+  const vatRows = A.vat.filter(r => matchQ(r.client));
+  const tr = x => `<tr><td class="l">${esc(x.inv)}</td><td class="l">${esc(x.client)}</td><td class="l">${esc(x.date || '')}</td><td class="l muted">${esc(x.ledger || '')}</td><td>${x.ledger_net == null ? '–' : fmt(x.ledger_net)}</td><td>${x.sheet_net == null ? '–' : fmt(x.sheet_net)}</td><td class="${cls((x.ledger_net || 0) - (x.sheet_net || 0))}">${fmt((x.ledger_net || 0) - (x.sheet_net || 0))}</td><td class="l muted">${esc(x.vat || '')}</td></tr>`;
+  return `<div class="card"><h2>Ledger audit — QuickBooks (ITCAN UAE, Al Taathir UAE, Moontech) + Zoho Books (ITCAN KSA) vs the receivables sheet</h2>
+  <p class="note">The dashboard is built from the ledgers. This page shows where the receivables sheet (as exported on ${D.meta.as_of}) differs from them. Net = VAT-exclusive AED.</p>
+  ${kinds.map(k => { const rows = S.filter(x => x.kind === k); if (!rows.length) return ''; return `<details ${k !== 'VAT treatment differs' ? 'open' : ''}><summary>${k} (${rows.length} · ${fmt(sum(rows, x => (x.ledger_net || 0) - (x.sheet_net || 0)))} AED net difference)</summary><div class="scroll"><table><thead><tr><th class="l">Invoice</th><th class="l">Client</th><th class="l">Date</th><th class="l">Ledger</th><th>Ledger net</th><th>Sheet net</th><th>Δ</th><th class="l">VAT code</th></tr></thead><tbody>${rows.sort((a, b) => Math.abs((b.ledger_net || 0) - (b.sheet_net || 0)) - Math.abs((a.ledger_net || 0) - (a.sheet_net || 0))).map(tr).join('')}</tbody></table></div></details>`; }).join('')}</div>
+  <div class="card"><h2>VAT treatment by client (from the ledger tax codes)</h2><p class="note">Net invoiced Jan–Dec 2026 lines by tax code. SR = standard rated 5% (UAE) / 15% (KSA); ZR = zero rated (exports); credit notes excluded.</p>
+  <div class="toolbar"><input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"></div>
+  <div class="scroll"><table><thead><tr><th class="l">Ledger customer</th><th class="l">Entity</th><th>Lines</th><th>Net AED</th><th class="l">Treatment (net by code)</th></tr></thead><tbody>${vatRows.map(r => `<tr><td class="l">${esc(r.client)}</td><td class="l muted">${esc(r.entity)}</td><td>${r.lines}</td><td>${fmt(r.net)}</td><td class="l">${Object.entries(r.treatment).map(([k, v]) => `<span class="tag">${esc(k)}: ${fmt(v)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>Excluded from revenue (${A.excluded.length})</h2><p class="note">Ledger lines that are not performance / influencer / digital revenue.</p>
+  <div class="scroll"><table><thead><tr><th class="l">Invoice</th><th class="l">Customer</th><th class="l">Date</th><th class="l">Description</th><th>Net AED</th><th class="l">Reason</th></tr></thead><tbody>${A.excluded.map(x => `<tr><td class="l">${esc(x.inv)}</td><td class="l">${esc(x.client)}</td><td class="l">${esc(x.date)}</td><td class="l">${esc(x.desc)}</td><td>${fmt(x.net_aed)}</td><td class="l muted">${esc(x.reason)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
 // ---------------- 6. notes
 function viewNotes() {
   const F = D.flags; const kinds = [...new Set(F.map(f => f.kind))];
   const P = D.pending || [];
   return `<div class="card"><h2>Pending evidence (${P.length} invoices · ${fmt(sum(P, p => p.net_aed))} AED net)</h2>
-  <p class="note">Multi-month invoices whose month split could not be read from the invoice itself. They are booked on the FIFO rule (oldest open balance first) until the QuickBooks line items are provided. Everything else on the dashboard is evidenced by the receivables sheet or an invoice PDF read from email.</p>
+  <p class="note">Ledger lines that name several months in one line (no per-month split in the ledger). They are booked on the FIFO rule (oldest open balance first). Everything else is matched line by line from QuickBooks / Zoho.</p>
   <div class="scroll"><table><thead><tr><th class="l">Invoice</th><th class="l">Client</th><th class="l">Date</th><th class="l">Description</th><th>Net AED</th><th class="l">Why pending</th></tr></thead><tbody>${P.map(p => `<tr><td class="l">${esc(p.inv)}</td><td class="l">${esc(p.client)}</td><td class="l">${esc(p.date)}</td><td class="l">${esc(p.desc)}</td><td>${fmt(p.net_aed)}</td><td class="l muted">${esc(p.source)}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="card"><h2>Rules applied</h2><ul class="rules">${D.meta.rules.split('\n').filter(l => l.trim()).map(l => `<li>${esc(l.replace(/^\s*[*-]\s*/, ''))}</li>`).join('')}</ul>
-  <p class="note" style="margin-top:10px">Assumptions to confirm: Souq.com is treated as a separate client with VAT stripped (not in the VAT-exclusive list); Alshaya LLC and Al Yasra group invoices are allocated pro rata to the brands' D5; ROAS invoices are matched on the service month in their description; refunds are netted against the month of the refunded invoice.</p></div>
+  <p class="note" style="margin-top:10px">Assumptions to confirm: DigiZag pays for the dashboard's "GZ" clients (allocated pro rata to Noon GZ / Namshi GZ / 6th Street GZ / Dabdoob GZ); ROAS milestone invoices without a month in the line are booked to the invoice month; credit notes are netted against the month named on them (or their own month if none); Emkaan's recurring Zoho invoice is the month it is dated.</p></div>
   <div class="card"><h2>Review list (${F.length})</h2><p class="note">Items the build could not settle by rule. Fix them in <code>build/inputs/invoice_overrides.json</code> or <code>client_map.json</code> and rebuild.</p>
   ${kinds.map(k => `<details ${k === 'prior' || k === 'unmapped' ? 'open' : ''}><summary>${({ prior: 'Invoices spanning 2025 months', refund: 'Refunds', cancelled: 'Cancelled invoices (ignored)', dec: 'December 2026 service (outside scope)', override: 'Manual overrides applied', unmapped: 'Unmapped clients', parse: 'No service month in description', group: 'Group invoices without brand D5' })[k] || k} (${F.filter(f => f.kind === k).length})</summary>${F.filter(f => f.kind === k).map(f => `<div class="flag">${esc(f.msg)}</div>`).join('')}</details>`).join('')}</div>
   <div class="card"><h2>Amounts assigned to 2025 service months (${fmt(sum(D.prior_year, p => p.amount))} AED)</h2><p class="note">Invoices (or the FIFO remainder of invoices) whose description names 2025 months. They are outside the 2026 P&L.</p>
@@ -254,7 +270,7 @@ function viewNotes() {
 }
 
 function render(keep) {
-  nav(); const v = { d5: viewD5, income: viewIncome, var: viewVar, pnl: viewPnl, model: viewModel, notes: viewNotes }[state.tab]();
+  nav(); const v = { d5: viewD5, income: viewIncome, var: viewVar, pnl: viewPnl, model: viewModel, notes: viewNotes, audit: viewAudit }[state.tab]();
   const el = document.getElementById('view'); const sc = keep ? el.querySelector('.scroll')?.scrollTop : 0; const active = document.activeElement; const isSearch = active && active.classList.contains('search'); const pos = isSearch ? active.selectionStart : 0;
   el.innerHTML = v; if (keep) { const s = el.querySelector('.scroll'); if (s) s.scrollTop = sc || 0; if (isSearch) { const i = el.querySelector('.search'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
 }

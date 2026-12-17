@@ -5,7 +5,8 @@
 Inputs (build/inputs/):
   roi/2026-MM.txt         ROI dashboard client extract per month (D5 / reporting-day numbers)
   d5_overrides.json       reporting-day values not taken from the ROI extract (Ounass, Level Shoes INF)
-  invoices_2026.json      normalised receivables export (run extract_receivables.py <xlsx> first)
+  invoices_2026.json      invoice LINES from the ledgers (run extract_ledgers.py; QuickBooks x3 + Zoho KSA). extract_receivables.py
+                          produces the same file from the receivables sheet and is kept only for the audit comparison
   client_map.json         receivables client/brand -> dashboard client, group allocations, ROAS duals
   live_pnl.json           static channel lines + cost lines from the Live P&L tabs
 
@@ -20,8 +21,10 @@ Rules implemented (Finance rules, Dec 2026):
   * ROAS clients (Moon Tech - Entity tab): prepaid; Tracked = D5 once the month ends, Invoice = all invoices
     for that month (service month from description), refunds reduce Invoice only.
   * Variances: MT-only rows (ROAS + Ounass) 100% Moontech; others split 50/50 Moontech / ITCAN.
-  * All amounts AED, VAT-exclusive. KSA: SAR incl. 15% VAT -> /1.15 x 0.98. USD/AED pegged 3.6725.
-  * Status 'Unconfirmed' counts as invoiced; cancelled invoices are ignored. Dec-dated invoices for Jan-Nov count.
+  * All amounts AED, VAT-exclusive, taken from the ledger line (QuickBooks line amounts are net; Zoho sub-total is net). SAR -> AED 0.98.
+  * Service month and brand are read from each ledger line (Alshaya and Al Yasra invoices carry one line per brand and month).
+  * Every posted invoice in the ledger counts, whatever the receivables sheet says; credit notes reduce Invoice only. Dec-dated invoices for Jan-Nov count.
+  * Intercompany invoices and KSA non-performance income (software resale, projects) are excluded.
 """
 import json, re, os, glob, datetime as dt
 from collections import defaultdict, OrderedDict
@@ -146,7 +149,14 @@ def is_mt(client): return is_roas(client) or client in MT_ONLY   # variances 100
 def parse_months(desc, inv_date):
     """Return (sorted list of (year, month), partial_flag, note). Months named in the description; year taken from the
     next year token; '-', 'till', 'to' between two months = range."""
-    s = desc.lower().replace('–', '-').replace('—', '-')
+    s = desc.lower().replace('–', '-').replace('—', '-').replace('fenruary', 'february').replace('spetember', 'september').replace('sept ', 'sep ')
+    # numeric dates: 'Push Date: 6/24/2026' (m/d/yyyy) or '30.06.2025 - 14.01.2026' (d.m.yyyy)
+    nd = [(int(y), int(m)) for m, d_, y in re.findall(r'\b(\d{1,2})/(\d{1,2})/(20\d\d)\b', s)] + [(int(y), int(m)) for d_, m, y in re.findall(r'\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b', s)]
+    if nd and not re.search(MONTH_RX, s):
+        lo, hi = min(nd), max(nd); months = []; cur = lo
+        while cur <= hi:
+            months.append(cur); cur = (cur[0] + (cur[1] == 12), cur[1] % 12 + 1)
+        return months, False, ''
     toks = []
     for mo in re.finditer(r'(20\d\d)|' + MONTH_RX + r'\b|(-|\btill\b|\bto\b|\bthrough\b)', s):
         if mo.group(1): toks.append(('Y', int(mo.group(1))))
@@ -182,8 +192,19 @@ def parse_months(desc, inv_date):
         y, mth = int(inv_date[:4]), int(inv_date[5:7]); months = [(y, mth)]; note = 'no service month in description - invoice date used'
     return months, partial, note
 
+LEDGER = any(i['tab'].startswith('QBO') or i['tab'] == 'Zoho KSA' for i in invoices)
+def map_ledger(inv):
+    key = inv.get('brand') or inv['client']
+    if inv.get('brand') and key in cmap['ledger_brands']: tgt = cmap['ledger_brands'][key]
+    elif inv['tab'] == 'QBO Moontech' and inv['client'] in cmap.get('ledger_customers_moontech_dual', {}): tgt = cmap['ledger_customers_moontech_dual'][inv['client']]
+    elif key in cmap['ledger_customers']: tgt = cmap['ledger_customers'][key]
+    else:
+        flag('unmapped', f"ledger customer/brand '{key}' ({inv['tab']}) not in client_map - kept under its own name", inv=inv['inv']); tgt = key
+    if inv['tab'] == 'QBO Moontech' and isinstance(tgt, str): roas_clients.add(tgt)
+    return tgt
 def map_invoice(inv):
-    """-> list of (row_key, amount, share_note) ; group invoices allocated later."""
+    """-> dashboard client (str) or {'group': [...]} for pro-rata allocation."""
+    if inv['tab'].startswith('QBO') or inv['tab'] == 'Zoho KSA': return map_ledger(inv)
     if inv['tab'] == 'Moon Tech - Entity':
         tgt = cmap['receivables_moontech_brand'].get(inv.get('brand', ''))
         if tgt is None:
@@ -198,9 +219,11 @@ def map_invoice(inv):
         flag('unmapped', f"receivables client '{inv['client']}' not in client_map - kept under its own name", inv=inv['inv']); tgt = inv['client']
     return tgt
 
-def stream_for(client, desc):
+def stream_for(client, desc, item=None):
     if client not in INF_SPLIT: return 'all'
-    return 'inf' if 'influencer' in desc.lower() else 'perf'
+    if item: return 'inf' if 'influencer' in item.lower() else 'perf'
+    d = desc.lower()
+    return 'inf' if ('influencer marketing' in d or 'influencer name' in d or '(inf)' in d) else 'perf'
 
 # state
 TRK = defaultdict(lambda: [0.0] * (NM + 1))
@@ -218,6 +241,10 @@ def allot_commission(key, amt, months, inv, partial, share_note):
     if not m26:
         if has_dec: flag('dec', f"{inv['inv']} {inv['client']}: December 2026 service - outside Jan-Nov scope", inv=inv['inv'], amount=amt)
         elif has_prior: prior_year.append(dict(inv=inv['inv'], client=inv['client'], desc=inv['desc'], amount=amt, note='2025 service month(s) only'))
+        return
+    if amt < 0:
+        m = m26[-1]; INV[key][m] += amt
+        LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(amt, 2), status='Credit memo', note='credit note - reduces Invoice only'))
         return
     if len(m26) == 1 and not has_prior:
         m = m26[0]; INV[key][m] += amt
@@ -254,14 +281,14 @@ def allot_roas(key, amt, months, inv, share_note):
         return
     m = cands[0]
     INV[key][m] += amt
-    LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(amt, 2), status=inv['status'], note=share_note))
+    LINES[key][m].append(dict(inv=inv['inv'], date=inv['date'], desc=inv['desc'], amount=round(amt, 2), status=('Credit memo' if amt < 0 else inv['status']), note=(share_note + (' credit note - reduces Invoice only' if amt < 0 else '')).strip()))
     if inv.get('refund_aed'):
         INV[key][m] -= inv['refund_aed']
         LINES[key][m].append(dict(inv=inv['inv'] + ' refund', date=inv.get('refund_date'), desc='Refund (VAT excl.)', amount=round(-inv['refund_aed'], 2), status='Refund', note='reduces Invoice only'))
         flag('refund', f"{inv['inv']} {inv['client']}: refund {inv['refund_aed']:,.0f} AED netted against {MON[m-1]} invoice", inv=inv['inv'], amount=-inv['refund_aed'])
 
 def apply_overrides(inv):
-    o = iovr.get(inv['inv'])
+    o = iovr.get(f"{inv['inv']}#{inv.get('line')}") or iovr.get(inv['inv'])
     if o and (not o.get('match_date') or o['match_date'] == inv['date']):
         inv = dict(inv); inv['desc'] = o.get('desc', inv['desc']); inv['override_note'] = o.get('note', '')
         flag('override', f"{inv['inv']} {inv['client']}: description read as '{inv['desc']}' - {o.get('note','')}", inv=inv['inv'])
@@ -270,7 +297,7 @@ invoices = [apply_overrides(i) for i in invoices]
 def split_lines(inv):
     """An override may carry the invoice's own line items ('lines': [{'months':..., 'amount': gross}]) read from the PDF.
     The invoice is then matched line by line, each line with its own service month(s)."""
-    o = iovr.get(inv['inv'])
+    o = iovr.get(f"{inv['inv']}#{inv.get('line')}") or iovr.get(inv['inv'])
     if not o or 'lines' not in o or (o.get('match_date') and o['match_date'] != inv['date']): return [inv]
     ratio = inv['net_aed'] / inv['gross'] if inv['gross'] else 1.0
     out = []
@@ -287,6 +314,8 @@ invoices = [c for i in invoices for c in split_lines(i)]
 def n_months_2026(inv):
     ms, _, _ = parse_months(inv['desc'], inv['date']); return len([1 for y, m in ms if y == 2026 and m <= NM]) + (10 if any(y < 2026 for y, m in ms) else 0)
 # single-month invoices anchor their month; multi-month / prior-year spans fill the remaining open balances afterwards (FIFO)
+excluded_other = [i for i in invoices if i.get('kind') == 'other']
+invoices = [i for i in invoices if i.get('kind') != 'other']
 for inv in sorted(invoices, key=lambda i: (n_months_2026(i) > 1, i['date'] or '9999', i['inv'])):
     if inv['cancelled']:
         flag('cancelled', f"{inv['inv']} {inv['client']}: cancelled - ignored ({inv['amend'] or inv['status']})", inv=inv['inv'], amount=inv['net_aed']); continue
@@ -311,7 +340,7 @@ for inv in sorted(invoices, key=lambda i: (n_months_2026(i) > 1, i['date'] or '9
     if is_roas(client):
         allot_roas(row_key(client, 'all'), amt, months, inv, '')
     else:
-        allot_commission(row_key(client, stream_for(client, inv['desc'])), amt, months, inv, partial, '')
+        allot_commission(row_key(client, stream_for(client, inv['desc'], inv.get('item'))), amt, months, inv, partial, '')
 
 # close out months: commission full-month invoiced -> tracked = D5; partial below D5 -> tracked = invoice; ROAS -> tracked = D5
 keys = set(D5) | set(INV)
@@ -424,19 +453,48 @@ for mi in range(NM):
                            to_moontech=round(t['variance_mt'] + t['variance_non_mt'] / 2, 2), to_itcan=round(t['variance_non_mt'] / 2, 2),
                            current_moontech=live['moontech']['current']['variances'][mi], current_itcan=live['itcan']['current']['variances'][mi]))
 
-# invoices whose months we could not evidence from the invoice itself (multi-month description, no PDF read)
+# invoices whose months we could not evidence from the line itself (several months on one ledger line, no override)
 pending = []
 for inv in invoices:
-    if inv['cancelled'] or inv.get('override_note'): continue
+    if inv['cancelled'] or inv.get('override_note') or inv.get('kind') == 'other': continue
     ms, _, _ = parse_months(inv['desc'], inv['date'])
     if len(ms) > 1 and any(y == 2026 and m <= NM for y, m in ms):
         pending.append(dict(inv=inv['inv'], client=inv['client'], date=inv['date'], desc=inv['desc'], gross=inv['gross'], net_aed=inv['net_aed'],
-                            source='QuickBooks only (Partnerize self-billing, not emailed)' if 'partnerize' in inv['client'].lower() or 'performance horizon' in inv['client'].lower() or inv['client'] in ('BLM', 'GAP', 'Mamas & Papas') else 'no invoice PDF found in Gmail'))
+                            source='one ledger line covering several months - FIFO rule applied'))
+
+# ---------------- ledger audit: receivables sheet vs ledgers, VAT treatment, exclusions
+audit = dict(sheet_vs_ledger=[], vat=[], excluded=[], interco=[])
+try:
+    sheet = json.load(open(os.path.join(INP, 'invoices_2026_receivables_sheet.json')))
+    normn = lambda v: re.sub(r'[\s\-]+', '', str(v)).upper().replace('.0', '')
+    led = defaultdict(lambda: dict(net=0.0, gross=0.0, client='', date='', tab='', vat=set(), num=''))
+    for i in invoices + excluded_other:
+        if i['tab'] == 'Moon Tech - Entity' or i['tab'] in ('2026', 'KSA- Entity'): continue
+        k = normn(i['inv']); L = led[k]; L['net'] += i['net_aed']; L['gross'] += i['gross']; L['client'] = i['client']; L['date'] = i['date']; L['tab'] = i['tab']; L['vat'].add(i['vat']); L['num'] = i['inv']
+    sh = {}
+    for i in sheet:
+        k = normn(i['inv']); sh.setdefault(k, dict(net=0.0, gross=0.0, client=i['client'], date=i['date'], tab=i['tab'])); sh[k]['net'] += i['net_aed']; sh[k]['gross'] += i['gross']
+    for k, L in led.items():
+        if k not in sh: audit['sheet_vs_ledger'].append(dict(kind='Not in receivables sheet', inv=L['num'], client=L['client'], date=L['date'], ledger=L['tab'], ledger_net=round(L['net'], 2), sheet_net=None))
+        else:
+            S = sh[k]
+            if abs(S['gross'] - L['gross']) > 1 and L['tab'] != 'Zoho KSA': audit['sheet_vs_ledger'].append(dict(kind='Amount differs', inv=L['num'], client=L['client'], date=L['date'], ledger=L['tab'], ledger_net=round(L['net'], 2), sheet_net=round(S['net'], 2), ledger_gross=round(L['gross'], 2), sheet_gross=round(S['gross'], 2)))
+            elif abs(S['net'] - L['net']) > 1: audit['sheet_vs_ledger'].append(dict(kind='VAT treatment differs', inv=L['num'], client=L['client'], date=L['date'], ledger=L['tab'], ledger_net=round(L['net'], 2), sheet_net=round(S['net'], 2), vat=', '.join(sorted(str(v) for v in L['vat']))))
+    for k, S in sh.items():
+        if k not in led: audit['sheet_vs_ledger'].append(dict(kind='In sheet, not in ledger', inv=k, client=S['client'], date=S['date'], ledger=S['tab'], ledger_net=None, sheet_net=round(S['net'], 2)))
+except FileNotFoundError:
+    pass
+vt = defaultdict(lambda: dict(n=0, net=0.0, vat=defaultdict(float), entity=set()))
+for i in invoices:
+    if i['cancelled'] or i.get('kind') == 'creditmemo': continue
+    V = vt[i['client']]; V['n'] += 1; V['net'] += i['net_aed']; V['vat'][str(i['vat'])] += i['net_aed']; V['entity'].add(i['entity'])
+audit['vat'] = sorted([dict(client=c, entity=', '.join(sorted(v['entity'])), lines=v['n'], net=round(v['net'], 2), treatment={k: round(x, 2) for k, x in v['vat'].items()}) for c, v in vt.items()], key=lambda r: -abs(r['net']))
+audit['excluded'] = [dict(inv=i['inv'], client=i['client'], date=i['date'], desc=i['desc'], net_aed=i['net_aed'], reason='KSA non-performance income (software resale / project) - not performance revenue') for i in excluded_other]
 data = dict(
     meta=dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), as_of='2026-12-16', months=MON, scope='Jan-Nov 2026', currency='AED (VAT-exclusive)',
-              invoices_used=len([i for i in invoices if not i['cancelled']]), rules=__doc__.strip().split('Rules implemented')[1].strip()),
+              invoices_used=len([i for i in invoices if not i['cancelled']]), source='QuickBooks Online (ITCAN UAE, Al Taathir UAE, Moontech) + Zoho Books (ITCAN KSA)', rules=__doc__.strip().split('Rules implemented')[1].strip()),
     d5=d5_months, income=income_months, variances=dict(months=var_months, rows=var_rows), bridge=bridge,
-    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, prior_year=prior_year, flags=flags, pending=pending)
+    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, prior_year=prior_year, flags=flags, pending=pending, audit=audit)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(data, open(OUT, 'w'), indent=0, ensure_ascii=False)
 open(OUT.replace('data.json', 'data.js'), 'w').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')
