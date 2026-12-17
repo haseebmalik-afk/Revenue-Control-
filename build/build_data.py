@@ -417,6 +417,7 @@ bridge = [dict(m=MON[mi], channel_total=round(ch_tot[mi], 2), d5_total=income_mo
 # Moontech revenue model (Moontech channels only)
 def base_name(c): return re.sub(r'\s+MT$', '', c)
 model = defaultdict(lambda: defaultdict(lambda: {'Moon': 0.0, 'INF MP': 0.0, 'Cost Plus': 0.0}))
+OUN_EXCESS = defaultdict(float)
 for m in range(1, NM + 1):
     agg = defaultdict(lambda: defaultdict(float)); mtflag = {}
     for k in D5:
@@ -431,6 +432,7 @@ for m in range(1, NM + 1):
             rm = moon / (moon + infmp) if (moon + infmp) > 0 else 0.6
             moon_v, inf_v = perf_trk * rm, perf_trk * (1 - rm)
             excess = INV[kp][m] - TRK[kp][m] if m <= 9 else 0.0         # Jan-Sep closed at invoiced value; Oct/Nov carried at tracked
+            OUN_EXCESS[m] = excess
             moon_v += 0.6 * excess; inf_v += 0.4 * excess; cp_v = D5[ki][m]
         else:
             if abs(un) >= 0.005:
@@ -444,6 +446,25 @@ for m in range(1, NM + 1):
 mt_clients = sorted(model, key=lambda g: -sum(sum(v.values()) for v in model[g].values()))
 mt_model = [dict(client=g, mt=bool(any(is_mt(k[0]) for k in D5 if base_name(k[0]) == g)), months={str(m): model[g][m] for m in range(1, NM + 1) if m in model[g]},
                  total=round(sum(sum(v.values()) for v in model[g].values()), 2)) for g in mt_clients]
+
+# Moontech model -> Moontech P&L reconciliation (per month)
+mt_reco = []
+for mi in range(NM):
+    m = mi + 1
+    model_tot = sum(sum(model[g][m].values()) for g in model if m in model[g])
+    oun_x = OUN_EXCESS.get(m, 0.0)
+    d5_mt = model_tot - oun_x
+    ch_mt = pnl_mt[mi]['channel_total']
+    rows = income_months[mi]['rows']
+    v_roas = sum(r['variance'] for r in rows if r['type'] == 'ROAS')
+    v_oun = sum(r['variance'] for r in rows if r['client'].startswith('Ounass'))
+    v_mt_other = income_months[mi]['totals']['variance_mt'] - v_roas - v_oun
+    v_shared = income_months[mi]['totals']['variance_non_mt'] / 2
+    pl = pnl_mt[mi]['sales']
+    mt_reco.append(dict(m=MON[mi], model=round(model_tot, 2), ounass_reverse=round(-oun_x, 2), d5_mt=round(d5_mt, 2), channel_gap=round(ch_mt - d5_mt, 2), plug_share=round(-plug[mi] / 2, 2),
+                        roas_lag=round(v_roas, 2), ounass_adj=round(v_oun, 2), mt_other=round(v_mt_other, 2), shared_adj=round(v_shared, 2), pnl=round(pl, 2),
+                        check=round(d5_mt + (ch_mt - d5_mt) - plug[mi] / 2 + v_roas + v_oun + v_mt_other + v_shared - pl, 2),
+                        roas_billed=round(sum(r['invoiced'] for r in rows if r['type'] == 'ROAS'), 2), roas_tracked=round(sum(r['tracked'] for r in rows if r['type'] == 'ROAS'), 2)))
 
 # variances summary
 var_months = []
@@ -540,7 +561,7 @@ data = dict(
     meta=dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), as_of='2026-12-16', months=MON, scope='Jan-Nov 2026', currency='AED (VAT-exclusive)',
               invoices_used=len([i for i in invoices if not i['cancelled']]), source='QuickBooks Online (ITCAN UAE, Al Taathir UAE, Moontech) + Zoho Books (ITCAN KSA)', rules=__doc__.strip().split('Rules implemented')[1].strip()),
     d5=d5_months, income=income_months, variances=dict(months=var_months, rows=var_rows), bridge=bridge,
-    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, prior_year=prior_year, flags=flags, pending=pending, audit=audit)
+    pnl=dict(moontech=pnl_mt, itcan=pnl_it), mt_model=mt_model, mt_reco=mt_reco, prior_year=prior_year, flags=flags, pending=pending, audit=audit)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(data, open(OUT, 'w'), indent=0, ensure_ascii=False)
 open(OUT.replace('data.json', 'data.js'), 'w').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')

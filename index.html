@@ -237,7 +237,40 @@ function viewModel() {
   ${rows.map((r, i) => { const t = rowTot(r); const open = state.open['mdl|' + r.client]; return `<tr class="click" onclick="toggle('mdl|${esc(r.client).replace(/'/g, "\\'")}')"><td class="l muted">${i + 1}</td><td class="l"><b>${esc(r.client)}</b>${r.mt ? '<span class="tag mt">MT</span>' : ''}</td>${t.map(cell).join('')}<td><b>${fmt(sum(t))}</b></td></tr>${open ? CH.map(c => `<tr class="sub"><td></td><td class="l">${c}</td>${MON.map((_, mi) => cell(r.months[mi + 1] ? r.months[mi + 1][c] : 0)).join('')}${cell(sum(MON, (_, mi) => r.months[mi + 1] ? r.months[mi + 1][c] : 0))}</tr>`).join('') : ''}`; }).join('')}
   ${CH.map(c => `<tr class="sub"><td></td><td class="l">Total ${c}</td>${tot[c].map(cell).join('')}${cell(sum(tot[c]))}</tr>`).join('')}
   <tr class="total"><td></td><td class="l">Total Moontech</td>${MON.map((_, mi) => cell(CH.reduce((s, c) => s + tot[c][mi], 0))).join('')}${cell(CH.reduce((s, c) => s + sum(tot[c]), 0))}</tr>
-  </tbody></table></div></div>`;
+  </tbody></table></div></div>
+  ${mtReco()}`;
+}
+function mtReco() {
+  const R = D.mt_reco || []; if (!R.length) return '';
+  const line = (label, k, c = '') => `<tr class="${c}"><td class="l">${label}</td>${R.map(r => `<td class="${cls(r[k])}">${fmt(r[k])}</td>`).join('')}<td class="${cls(sum(R, r => r[k]))}">${fmt(sum(R, r => r[k]))}</td></tr>`;
+  return `<div class="card"><h2>Reconciliation — client-wise tracked revenue to Moontech P&L sales</h2>
+  <p class="note">Starts from the Moontech revenue model above and walks to the Moontech Sales figure on this dashboard's P&L tab (the corrected read, not the live sheet). Every line is computed; the check row must be zero.</p>
+  <div class="scroll" style="max-height:none"><table><thead><tr><th class="l">AED</th>${MON.map(m => `<th>${m}</th>`).join('')}<th>YTD</th></tr></thead><tbody>
+  ${line('Total revenue tracked client-wise (Moontech model)', 'model', 'total')}
+  ${line('less: Ounass carried at invoiced value in the model (back to tracked)', 'ounass_reverse')}
+  ${line('= Moontech channels, client-wise on reporting day (D5)', 'd5_mt', 'sub')}
+  ${line('Channel lines booked above / (below) client-wise, Moontech channels', 'channel_gap')}
+  ${line('Plug borne by Moontech (50% of group plug)', 'plug_share')}
+  ${line('ROAS lag effect (prepaid billing − tracked, incl. refunds)', 'roas_lag')}
+  ${line('Ounass invoicing adjustments (validation vs tracked, perf + FF)', 'ounass_adj')}
+  ${line('Other Moontech-only invoicing adjustments', 'mt_other')}
+  ${line('Performance invoicing adjustments – shared clients, Moontech 50%', 'shared_adj')}
+  ${line('= Moontech Sales (Revenue Control P&L)', 'pnl', 'total')}
+  <tr><td class="l muted">check (should be 0)</td>${R.map(r => `<td class="muted">${fmt(r.check)}</td>`).join('')}<td class="muted">${fmt(sum(R, r => r.check))}</td></tr>
+  <tr class="head"><td class="l" colspan="${NM + 2}">ROAS detail</td></tr>
+  ${line('ROAS billed in month (prepaid milestones, net of credit notes)', 'roas_billed')}
+  ${line('ROAS tracked in month (D5, month ended)', 'roas_tracked')}
+  </tbody></table></div>
+  <details open><summary>Definitions</summary><ul class="rules">
+  <li><b>Total revenue tracked client-wise</b> — the Moontech revenue model total: Moon (Postpaid), INF MP (Prepaid) and Cost Plus (influencer FF) per client, unassigned spread pro rata. Ounass is carried at its <i>invoiced</i> value once invoiced (Jan–Sep) because those figures feed client segmentation and the KPIs in the Moontech monthly model; Oct–Nov at tracked.</li>
+  <li><b>Ounass back to tracked</b> — removes the Ounass excess so the next line is a pure reporting-day (D5) figure. It is added back below as "Ounass invoicing adjustments", so Jan–Sep the two lines offset.</li>
+  <li><b>Channel lines above/(below) client-wise</b> — the day-5 channel lines on the Live P&L (Moon, INF MP, Cost Plus, Unassigned 50%) minus the client-wise D5 for the same channels: the part of the reporting gap that actually arose on Moontech's channels.</li>
+  <li><b>Plug borne by Moontech</b> — the group plug (all channel lines − all client-wise D5) is split 50/50 between Moontech and ITCAN regardless of where it arose; this is Moontech's half, negative. The two plug lines together show how much of the Moontech P&L is the 50/50 convention rather than Moontech's own gap.</li>
+  <li><b>ROAS lag effect</b> — ROAS clients prepay milestones (invoice first, track later): the month's ROAS billing net of credit notes/refunds minus the ROAS tracking that lands in the same month. Positive when prepayments run ahead of delivery, negative when tracked delivery catches up without a new invoice. Over a campaign's life it nets to zero apart from refunds.</li>
+  <li><b>Ounass invoicing adjustments</b> — Ounass invoice (performance + influencer FF) minus tracked; 100% Moontech. Tracking is deliberately ~150k below the client's data and usually outperforms by a further 100–150k, so a steady positive here is expected.</li>
+  <li><b>Performance invoicing adjustments – shared clients</b> — for every commission client that is not Moontech-only, invoice minus tracked (validation results plus any tracking/posting correction), of which Moontech takes 50%.</li>
+  <li><b>Moontech Sales</b> — channel lines − plug share + variances, as on the P&L to Gross Profit tab of this dashboard.</li>
+  </ul></details></div>`;
 }
 
 // ---------------- 6b. look out
