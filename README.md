@@ -51,3 +51,25 @@ build/inputs/
 
 ## Rules implemented
 See the docstring of `build/build_data.py` (also shown on the Rules & review tab).
+
+## Close-out to-do (to consolidate once the process is agreed)
+
+Open decisions
+1. Allocation basis for the P&L: keep 50/50 plug + 50/50 shared variances, or per-unit plug + variances by each client's D5 channel mix.
+2. Sephora November (+739k): confirm with the client team that both November invoices are November service.
+3. Confirm mappings: DigiZag → GZ clients (Noon/Namshi/6th Street/Dabdoob); KSA Sahseh / Manassah / Sa'ed excluded as non-performance income.
+4. Tracked-but-unbilled items (Bloomingdales Jul–Sep, Level Shoes Perf Aug–Sep, Noon GZ Jul–Sep, Izil Jan): late invoices or reversals?
+5. Receivables sheet corrections: SQT-11 amount, LVL-109 revised, NST-02 blank, Dec-issued invoices (NAY-26, SHY-106, LOC-57), The Body Shop (TBS) never tracked, credit notes.
+
+Skills to build (each one = a repeatable Claude run against this repo)
+- **D5 skill** — on day 5/6: take the ROI dashboard extract for the month, write `build/inputs/roi/2026-MM.txt`, apply the D5 overrides rule, add the month's channel lines + costs to `live_pnl.json`, rebuild, report plug and the D5 list.
+- **Invoicing vs D5 skill** — pull QuickBooks ×3 (+ credit notes) via Composio and Zoho KSA, run `extract_ledgers.py`, rebuild; report new variances, unusual variances, Look-out changes.
+- **QuickBooks vs receivables sheet skill** — re-export the receivables sheet, run `extract_receivables.py`, rebuild; report missing / amount / VAT differences for the AR team to fix.
+- **Moontech revenue model skill** — refresh the Moontech model and its reconciliation to the Moontech P&L (runs after the two above); feeds the monthly model and client segmentation.
+- **Publish step** — commit + push (Pages redeploys); optional Slack summary.
+- Schedule: WD6 (after D5 posting) for the full chain; weekly or daily for the invoicing and sheet checks.
+
+Other
+- Enable GitHub Pages (Settings → Pages → main / root).
+- Correct the live P&L sheet (plug and variances) from the dashboard, or retire the hard-coded plug in favour of the dashboard figures.
+- Lock the final rules in `build_data.py` and this README; save the conclusions to memory.
