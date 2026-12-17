@@ -462,7 +462,7 @@ for mi in range(NM):
     v_shared = income_months[mi]['totals']['variance_non_mt'] / 2
     pl = pnl_mt[mi]['sales']
     mt_reco.append(dict(m=MON[mi], model=round(model_tot, 2), ounass_reverse=round(-oun_x, 2), d5_mt=round(d5_mt, 2), channel_gap=round(ch_mt - d5_mt, 2), plug_share=round(-plug[mi] / 2, 2),
-                        roas_lag=round(v_roas, 2), ounass_adj=round(v_oun, 2), mt_other=round(v_mt_other, 2), shared_adj=round(v_shared, 2), pnl=round(pl, 2),
+                        roas_lag=round(v_roas, 2), ounass_adj=round(v_oun - oun_x, 2), mt_other=round(v_mt_other, 2), shared_adj=round(v_shared, 2), pnl=round(pl, 2),
                         check=round(d5_mt + (ch_mt - d5_mt) - plug[mi] / 2 + v_roas + v_oun + v_mt_other + v_shared - pl, 2),
                         roas_billed=round(sum(r['invoiced'] for r in rows if r['type'] == 'ROAS'), 2), roas_tracked=round(sum(r['tracked'] for r in rows if r['type'] == 'ROAS'), 2)))
 

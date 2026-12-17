@@ -1,6 +1,6 @@
 {
 "meta": {
-"generated": "2026-12-17 01:04 UTC",
+"generated": "2026-12-17 01:06 UTC",
 "as_of": "2026-12-16",
 "months": [
 "Jan",
@@ -8846,27 +8846,6 @@
 ]
 },
 {
-"client": "Bookmypet",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "BMP-01",
-"date": "2026-02-24",
-"desc": "ROAS Campaign / Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Lawni",
 "type": "ROAS",
 "mt": true,
@@ -8881,27 +8860,6 @@
 "inv": "DRP-01",
 "date": "2026-02-26",
 "desc": "ROAS Campaign / Milestone 1  / ",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Sahseh",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SEH-01",
-"date": "2026-02-23",
-"desc": "ROAS Campaign / Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -8943,6 +8901,48 @@
 {
 "inv": "ALM-01",
 "date": "2026-02-25",
+"desc": "ROAS Campaign / Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Bookmypet",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "BMP-01",
+"date": "2026-02-24",
+"desc": "ROAS Campaign / Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sahseh",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SEH-01",
+"date": "2026-02-23",
 "desc": "ROAS Campaign / Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -10399,27 +10399,6 @@
 ]
 },
 {
-"client": "Studio Earth",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SEC-01",
-"date": "2026-03-02",
-"desc": "ROAS Campaign / Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Numero eSIM",
 "type": "ROAS",
 "mt": true,
@@ -10433,6 +10412,27 @@
 {
 "inv": "SMT-01",
 "date": "2026-03-13",
+"desc": "ROAS Campaign / Milestone 1",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Studio Earth",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SEC-01",
+"date": "2026-03-02",
 "desc": "ROAS Campaign / Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
@@ -12957,27 +12957,6 @@
 ]
 },
 {
-"client": "AIZA",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AWG - 01",
-"date": "2026-05-25",
-"desc": "ROAS Campaign / Milestone 1 / May 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
@@ -13013,6 +12992,27 @@
 "inv": "AYF -03",
 "date": "2026-05-19",
 "desc": "Performance Marketing / ROAS Campaign - Kizik  / Milestone 1 / May 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "AIZA",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AWG - 01",
+"date": "2026-05-25",
+"desc": "ROAS Campaign / Milestone 1 / May 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -14386,27 +14386,6 @@
 ]
 },
 {
-"client": "ARTE Madrid",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "ARM-01",
-"date": "2026-06-26",
-"desc": "ROAS Campaign / Milestone 1 / June 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Khan El Kaser",
 "type": "ROAS",
 "mt": true,
@@ -14424,27 +14403,6 @@
 "amount": -3672.5,
 "status": "Credit memo",
 "note": "credit note - reduces Invoice only"
-}
-]
-},
-{
-"client": "Maison Safqa",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "MST - 01",
-"date": "2026-06-04",
-"desc": "RAOS Campaign / Milestone 1",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
 }
 ]
 },
@@ -14484,6 +14442,48 @@
 "inv": "TEC - 01",
 "date": "2026-06-04",
 "desc": "CPL Campaign / 1st Stage / June 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "ARTE Madrid",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "ARM-01",
+"date": "2026-06-26",
+"desc": "ROAS Campaign / Milestone 1 / June 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Maison Safqa",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "MST - 01",
+"date": "2026-06-04",
+"desc": "RAOS Campaign / Milestone 1",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -15670,6 +15670,48 @@
 ]
 },
 {
+"client": "Under 500",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "UND -01",
+"date": "2026-07-30",
+"desc": "ROAS Campaign / Milestone 1 / July 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "AVANTCHA",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "AVA - 01",
+"date": "2026-07-14",
+"desc": "ROAS Campaign  / Milestone 1 / July 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Ejalo Beauty",
 "type": "ROAS",
 "mt": true,
@@ -15683,6 +15725,27 @@
 {
 "inv": "EJA -01",
 "date": "2026-07-31",
+"desc": "ROAS Campaign / Milestone 1 / July 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Reefi",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "RFI -01",
+"date": "2026-07-09",
 "desc": "ROAS Campaign / Milestone 1 / July 2026",
 "amount": 3672.5,
 "status": "Paid",
@@ -15712,27 +15775,6 @@
 ]
 },
 {
-"client": "Under 500",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "UND -01",
-"date": "2026-07-30",
-"desc": "ROAS Campaign / Milestone 1 / July 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Joli",
 "type": "ROAS",
 "mt": true,
@@ -15754,27 +15796,6 @@
 ]
 },
 {
-"client": "AVANTCHA",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "AVA - 01",
-"date": "2026-07-14",
-"desc": "ROAS Campaign  / Milestone 1 / July 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Nysaa Beauty",
 "type": "ROAS",
 "mt": true,
@@ -15788,27 +15809,6 @@
 {
 "inv": "NYS - 01",
 "date": "2026-07-27",
-"desc": "ROAS Campaign / Milestone 1 / July 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Reefi",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "RFI -01",
-"date": "2026-07-09",
 "desc": "ROAS Campaign / Milestone 1 / July 2026",
 "amount": 3672.5,
 "status": "Paid",
@@ -17069,7 +17069,7 @@
 ]
 },
 {
-"client": "Laurus Aroma",
+"client": "The Ayurveda Experience",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -17080,9 +17080,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "LAM -01",
-"date": "2026-08-24",
-"desc": "Roas Campaign  / Milestone 1 / August 2026",
+"inv": "TAE - 01",
+"date": "2026-08-21",
+"desc": "ROAS Campaign  / Milestone 1 / August 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -17111,7 +17111,7 @@
 ]
 },
 {
-"client": "The Ayurveda Experience",
+"client": "Laurus Aroma",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -17122,9 +17122,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "TAE - 01",
-"date": "2026-08-21",
-"desc": "ROAS Campaign  / Milestone 1 / August 2026",
+"inv": "LAM -01",
+"date": "2026-08-24",
+"desc": "Roas Campaign  / Milestone 1 / August 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -18343,27 +18343,6 @@
 "lines": []
 },
 {
-"client": "BOND",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "BOD -01",
-"date": "2026-09-23",
-"desc": "ROAS Campaign / Milestone 1 / Spetember 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
 "client": "Purenbio F&S",
 "type": "ROAS",
 "mt": true,
@@ -18406,7 +18385,7 @@
 ]
 },
 {
-"client": "SHAYA",
+"client": "BOND",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18417,9 +18396,30 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "SHY - 01",
-"date": "2026-09-13",
-"desc": "ROAS Campaign  / Milestone 1 / September 2026",
+"inv": "BOD -01",
+"date": "2026-09-23",
+"desc": "ROAS Campaign / Milestone 1 / Spetember 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Wheels Bikes",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "WHB -01",
+"date": "2026-09-21",
+"desc": "ROAS Campaign / Milestone 1 / September 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -18469,7 +18469,7 @@
 ]
 },
 {
-"client": "Wheels Bikes",
+"client": "SHAYA",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -18480,9 +18480,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "WHB -01",
-"date": "2026-09-21",
-"desc": "ROAS Campaign / Milestone 1 / September 2026",
+"inv": "SHY - 01",
+"date": "2026-09-13",
+"desc": "ROAS Campaign  / Milestone 1 / September 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -19640,6 +19640,48 @@
 "lines": []
 },
 {
+"client": "Nutrili",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "NST -01",
+"date": "2026-10-21",
+"desc": "ROAS Campaign / Milestone 1 / October 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Sobysora",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "SBS -01",
+"date": "2026-10-11",
+"desc": "ROAS Campaign  / Milestone 1 / October 2026",
+"amount": 3672.5,
+"status": "Paid",
+"note": ""
+}
+]
+},
+{
 "client": "Waterdrop",
 "type": "ROAS",
 "mt": true,
@@ -19674,48 +19716,6 @@
 {
 "inv": "AGP -01",
 "date": "2026-10-26",
-"desc": "ROAS Campaign / Milestone 1 / October 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Sobysora",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "SBS -01",
-"date": "2026-10-11",
-"desc": "ROAS Campaign  / Milestone 1 / October 2026",
-"amount": 3672.5,
-"status": "Paid",
-"note": ""
-}
-]
-},
-{
-"client": "Nutrili",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "NST -01",
-"date": "2026-10-21",
 "desc": "ROAS Campaign / Milestone 1 / October 2026",
 "amount": 3672.5,
 "status": "Paid",
@@ -20659,7 +20659,7 @@
 "lines": []
 },
 {
-"client": "Alifstores",
+"client": "Claragroup",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -20670,11 +20670,32 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "ALF -01",
-"date": "2026-11-09",
-"desc": "ROAS Campaign  / Milestone 1 / November 2026",
+"inv": "CLA-01",
+"date": "2026-11-03",
+"desc": "ROAS Campaign / Milestone 1 / November 2026",
 "amount": 3672.5,
 "status": "Paid",
+"note": ""
+}
+]
+},
+{
+"client": "Reskincare",
+"type": "ROAS",
+"mt": true,
+"d5": 0.0,
+"unconfirmed": 0.0,
+"tracked": 0.0,
+"invoiced": 3672.5,
+"variance": 3672.5,
+"status": "Tracked",
+"lines": [
+{
+"inv": "RSC -01",
+"date": "2026-11-30",
+"desc": "ROAS Campaign  / Milestone 1 / November 2026",
+"amount": 3672.5,
+"status": "Open",
 "note": ""
 }
 ]
@@ -20722,7 +20743,7 @@
 ]
 },
 {
-"client": "Reskincare",
+"client": "Alifstores",
 "type": "ROAS",
 "mt": true,
 "d5": 0.0,
@@ -20733,30 +20754,9 @@
 "status": "Tracked",
 "lines": [
 {
-"inv": "RSC -01",
-"date": "2026-11-30",
+"inv": "ALF -01",
+"date": "2026-11-09",
 "desc": "ROAS Campaign  / Milestone 1 / November 2026",
-"amount": 3672.5,
-"status": "Open",
-"note": ""
-}
-]
-},
-{
-"client": "Claragroup",
-"type": "ROAS",
-"mt": true,
-"d5": 0.0,
-"unconfirmed": 0.0,
-"tracked": 0.0,
-"invoiced": 3672.5,
-"variance": 3672.5,
-"status": "Tracked",
-"lines": [
-{
-"inv": "CLA-01",
-"date": "2026-11-03",
-"desc": "ROAS Campaign / Milestone 1 / November 2026",
 "amount": 3672.5,
 "status": "Paid",
 "note": ""
@@ -22158,25 +22158,7 @@
 },
 {
 "m": 2,
-"client": "Bookmypet",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 2,
 "client": "Lawni",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 2,
-"client": "Sahseh",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22195,6 +22177,24 @@
 {
 "m": 2,
 "client": "Alma",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 2,
+"client": "Bookmypet",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 2,
+"client": "Sahseh",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22698,7 +22698,7 @@
 },
 {
 "m": 3,
-"client": "Studio Earth",
+"client": "Numero eSIM",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -22707,7 +22707,7 @@
 },
 {
 "m": 3,
-"client": "Numero eSIM",
+"client": "Studio Earth",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -23634,15 +23634,6 @@
 },
 {
 "m": 5,
-"client": "AIZA",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 5,
 "client": "DKNY MT",
 "type": "ROAS",
 "mt": true,
@@ -23653,6 +23644,15 @@
 {
 "m": 5,
 "client": "Kizik",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 5,
+"client": "AIZA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24138,30 +24138,12 @@
 },
 {
 "m": 6,
-"client": "ARTE Madrid",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 6,
 "client": "Khan El Kaser",
 "type": "ROAS",
 "mt": true,
 "invoiced": -3672.5,
 "tracked": 0.0,
 "variance": -3672.5
-},
-{
-"m": 6,
-"client": "Maison Safqa",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
 },
 {
 "m": 6,
@@ -24175,6 +24157,24 @@
 {
 "m": 6,
 "client": "Jetour",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 6,
+"client": "ARTE Madrid",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 6,
+"client": "Maison Safqa",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24606,34 +24606,7 @@
 },
 {
 "m": 7,
-"client": "Ejalo Beauty",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "JustHype",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
 "client": "Under 500",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 7,
-"client": "Joli",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24651,7 +24624,7 @@
 },
 {
 "m": 7,
-"client": "Nysaa Beauty",
+"client": "Ejalo Beauty",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -24661,6 +24634,33 @@
 {
 "m": 7,
 "client": "Reefi",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "JustHype",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "Joli",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 7,
+"client": "Nysaa Beauty",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -25101,7 +25101,7 @@
 },
 {
 "m": 8,
-"client": "Laurus Aroma",
+"client": "The Ayurveda Experience",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -25119,7 +25119,7 @@
 },
 {
 "m": 8,
-"client": "The Ayurveda Experience",
+"client": "Laurus Aroma",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -25578,15 +25578,6 @@
 },
 {
 "m": 9,
-"client": "BOND",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 9,
 "client": "Purenbio F&S",
 "type": "ROAS",
 "mt": true,
@@ -25605,7 +25596,16 @@
 },
 {
 "m": 9,
-"client": "SHAYA",
+"client": "BOND",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 9,
+"client": "Wheels Bikes",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -25632,7 +25632,7 @@
 },
 {
 "m": 9,
-"client": "Wheels Bikes",
+"client": "SHAYA",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -26055,16 +26055,7 @@
 },
 {
 "m": 10,
-"client": "Waterdrop",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 10,
-"client": "Airalo MT",
+"client": "Nutrili",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -26082,7 +26073,16 @@
 },
 {
 "m": 10,
-"client": "Nutrili",
+"client": "Waterdrop",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 10,
+"client": "Airalo MT",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -26379,7 +26379,16 @@
 },
 {
 "m": 11,
-"client": "Alifstores",
+"client": "Claragroup",
+"type": "ROAS",
+"mt": true,
+"invoiced": 3672.5,
+"tracked": 0.0,
+"variance": 3672.5
+},
+{
+"m": 11,
+"client": "Reskincare",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -26406,16 +26415,7 @@
 },
 {
 "m": 11,
-"client": "Reskincare",
-"type": "ROAS",
-"mt": true,
-"invoiced": 3672.5,
-"tracked": 0.0,
-"variance": 3672.5
-},
-{
-"m": 11,
-"client": "Claragroup",
+"client": "Alifstores",
 "type": "ROAS",
 "mt": true,
 "invoiced": 3672.5,
@@ -29814,7 +29814,7 @@
 "channel_gap": -10751.96,
 "plug_share": -2357.76,
 "roas_lag": 5667.54,
-"ounass_adj": 194359.39,
+"ounass_adj": 0.0,
 "mt_other": -0.0,
 "shared_adj": 26827.81,
 "pnl": 1231048.99,
@@ -29830,7 +29830,7 @@
 "channel_gap": -7409.4,
 "plug_share": 1188.45,
 "roas_lag": 21573.79,
-"ounass_adj": 156872.94,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 58233.94,
 "pnl": 1392941.12,
@@ -29846,7 +29846,7 @@
 "channel_gap": 3063.85,
 "plug_share": -1010.34,
 "roas_lag": 5236.46,
-"ounass_adj": 205077.66,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 74180.65,
 "pnl": 2120806.44,
@@ -29862,7 +29862,7 @@
 "channel_gap": -7769.31,
 "plug_share": 215.86,
 "roas_lag": 4268.68,
-"ounass_adj": 164036.88,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 42617.9,
 "pnl": 1290983.32,
@@ -29878,7 +29878,7 @@
 "channel_gap": 173183.34,
 "plug_share": -96199.16,
 "roas_lag": -5607.52,
-"ounass_adj": 350343.44,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": -6781.39,
 "pnl": 1413311.37,
@@ -29894,7 +29894,7 @@
 "channel_gap": 3512.09,
 "plug_share": -5471.09,
 "roas_lag": 8056.25,
-"ounass_adj": 361455.48,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 24744.21,
 "pnl": 1170746.84,
@@ -29910,7 +29910,7 @@
 "channel_gap": 3473.14,
 "plug_share": -124.31,
 "roas_lag": 43660.62,
-"ounass_adj": 357800.81,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 13630.82,
 "pnl": 1312804.93,
@@ -29926,7 +29926,7 @@
 "channel_gap": -3651.04,
 "plug_share": 6141.63,
 "roas_lag": 58295.53,
-"ounass_adj": 353990.31,
+"ounass_adj": -0.0,
 "mt_other": 0.0,
 "shared_adj": 9273.58,
 "pnl": 1186078.05,
@@ -29942,7 +29942,7 @@
 "channel_gap": -3608.05,
 "plug_share": 7961.41,
 "roas_lag": 22248.76,
-"ounass_adj": 347095.82,
+"ounass_adj": 0.0,
 "mt_other": 0.0,
 "shared_adj": 16859.1,
 "pnl": 1295240.08,
