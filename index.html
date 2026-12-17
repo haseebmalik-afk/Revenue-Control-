@@ -230,14 +230,15 @@ function viewModel() {
   const tot = {}; CH.forEach(c => tot[c] = Array(NM).fill(0)); D.mt_model.forEach(r => { for (let m = 1; m <= NM; m++) { const v = r.months[m]; if (v) CH.forEach(c => tot[c][m - 1] += v[c]); } });
   const rowTot = r => { const a = Array(NM).fill(0); for (let m = 1; m <= NM; m++) if (r.months[m]) a[m - 1] = CH.reduce((s, c) => s + r.months[m][c], 0); return a; };
   const cell = v => `<td class="${cls(v)}">${fmt(v)}</td>`;
-  return `${mtReco()}<div class="card"><h2>Revenue model Moontech 2026 — till November 2026 — client-wise</h2>
+  return `<div class="card"><h2>Revenue model Moontech 2026 — till November 2026 — client-wise</h2>
   <p class="note">Moontech channels only (Moon = Postpaid, INF MP = Prepaid, Cost Plus = influencer fixed fee), client-wise on a tracked basis. Dashboard "Unassigned" is spread pro rata between Moon and INF MP. Ounass Jan–Sep is carried at invoiced value (excess over tracked split 60% Moon / 40% INF MP); Oct–Nov at tracked values with FF as Cost Plus. Click a client to expand by channel.</p>
   <div class="toolbar"><input class="search" placeholder="Search client…" value="${esc(state.q)}" oninput="setQ(this.value)"><span class="muted small">${rows.length} clients</span></div>
   <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Client</th>${MON.map(m => `<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>
   ${rows.map((r, i) => { const t = rowTot(r); const open = state.open['mdl|' + r.client]; return `<tr class="click" onclick="toggle('mdl|${esc(r.client).replace(/'/g, "\\'")}')"><td class="l muted">${i + 1}</td><td class="l"><b>${esc(r.client)}</b>${r.mt ? '<span class="tag mt">MT</span>' : ''}</td>${t.map(cell).join('')}<td><b>${fmt(sum(t))}</b></td></tr>${open ? CH.map(c => `<tr class="sub"><td></td><td class="l">${c}</td>${MON.map((_, mi) => cell(r.months[mi + 1] ? r.months[mi + 1][c] : 0)).join('')}${cell(sum(MON, (_, mi) => r.months[mi + 1] ? r.months[mi + 1][c] : 0))}</tr>`).join('') : ''}`; }).join('')}
   ${CH.map(c => `<tr class="sub"><td></td><td class="l">Total ${c}</td>${tot[c].map(cell).join('')}${cell(sum(tot[c]))}</tr>`).join('')}
   <tr class="total"><td></td><td class="l">Total Moontech</td>${MON.map((_, mi) => cell(CH.reduce((s, c) => s + tot[c][mi], 0))).join('')}${cell(CH.reduce((s, c) => s + sum(tot[c]), 0))}</tr>
-  </tbody></table></div></div>`;
+  </tbody></table></div></div>
+  ${mtReco()}`;
 }
 function mtReco() {
   const R = D.mt_reco || []; if (!R.length) return '';
