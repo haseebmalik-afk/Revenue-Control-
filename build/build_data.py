@@ -484,6 +484,28 @@ try:
         if k not in led: audit['sheet_vs_ledger'].append(dict(kind='In sheet, not in ledger', inv=k, client=S['client'], date=S['date'], ledger=S['tab'], ledger_net=None, sheet_net=round(S['net'], 2)))
 except FileNotFoundError:
     pass
+arules = json.load(open(os.path.join(INP, 'audit_rules.json')))
+unusual = []
+for mi, mm in enumerate(income_months):
+    for r in mm['rows']:
+        v, t, i = r['variance'], r['tracked'], r['invoiced']
+        rule = arules['clients'].get(r['client'])
+        if rule:
+            if v > rule['max_pos']: why = f"+{v:,.0f} is above the {rule['max_pos']:,.0f} that the known buffer explains"
+            elif v < rule.get('min_neg', 0): why = 'negative variance on a client that is tracked with a prudence buffer - invoice below tracked'
+            else: continue
+            unusual.append(dict(m=MON[mi], client=r['client'], type=r['type'], d5=r['d5'], tracked=t, invoiced=i, variance=v, pct=(v / t if t else None), why=why, note=rule.get('note', '')))
+            continue
+        d = arules['default']
+        if abs(v) < d['min_abs']: continue
+        if t and abs(v) < d['min_pct'] * abs(t): continue
+        if r['type'] == 'ROAS' and v < 0 and abs(i) < 0.005: why = 'ROAS month ended with no invoice - tracked revenue not billed'
+        elif not t: why = 'invoiced with nothing tracked on reporting day (client/month missing from D5)'
+        elif v > 0: why = f"invoice {v / t:.0%} above tracked"
+        else: why = f"invoice {abs(v) / t:.0%} below tracked"
+        unusual.append(dict(m=MON[mi], client=r['client'], type=r['type'], d5=r['d5'], tracked=t, invoiced=i, variance=v, pct=(v / t if t else None), why=why, note=''))
+unusual.sort(key=lambda x: -abs(x['variance']))
+audit['unusual'] = unusual
 vt = defaultdict(lambda: dict(n=0, net=0.0, vat=defaultdict(float), entity=set()))
 for i in invoices:
     if i['cancelled'] or i.get('kind') == 'creditmemo': continue
